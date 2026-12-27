@@ -9,7 +9,7 @@
   // 나보다 먼저 닿을 수 있는 칸 가운데 나에게서 가장 먼 곳으로
   const away = (o, n) => { const p = Field.p, [M, B] = flood(o, o.x, o.y), [P] = flood({}, p.x, p.y); const dp = (k) => P[k] ?? (Math.abs(k.split(',')[0] - p.x) + Math.abs(k.split(',')[1] - p.y)); let best = null, bs = dp(o.x + ',' + o.y); for (const k in M) { if (!M[k] || M[k] > n) continue; const s = dp(k) - M[k] * .1; if (s <= bs + .5 && best === null) continue; if (best !== null && s <= bs) continue; const L = []; let c = k, ok = 1; while (B[c]) { L.unshift(B[c][1]); if (dp(c) <= 1) ok = 0; c = B[c][0]; } if (ok) { best = L; bs = s; } } return best; };
   const step = (o) => { const d = o.leg.shift(); if (!d) return; const [a, b] = VEC[d]; if (!free(o, o.x + a, o.y + b)) { o.leg = []; return; } o.face = d; o.x += a; o.y += b; o.fv = o.mv = 1; o.dist = 0; sync(); };
-  Field.update = function (dt) { up.call(this, dt); if (!this.p || !on() || !run()) return; const p = this.p, fast = Input.run && p.mv;
+  Field.update = function (dt) { up.call(this, dt); if (!this.p || !on() || !run()) return; const p = this.p, fast = isRun() && p.mv;
     for (const o of this.extra) { if (!o.flee) continue;
       if (o.fv) { const [a, b] = VEC[o.face], sp = o.sp * T * dt; o.px += a * sp; o.py += b * sp; o.dist += sp; if (o.dist < T) continue; o.px = o.x * T; o.py = o.y * T; o.fv = o.mv = 0; if (o.leg.length && !this.busy) step(o); if (!o.fv) { o.leg = []; o.rest = .45; } continue; }
       if (this.busy) continue; if ((o.rest = (o.rest || 0) - dt) > 0) continue; const d = Math.abs(p.x - o.x) + Math.abs(p.y - o.y), r = fast && (o.r || 0) < RUN;

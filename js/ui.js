@@ -5,7 +5,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); const e = t.content.firstElementChild; e.remove(); return e; };
 const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 0xac00; if (c < 0 || c > 11171) return w + b; const j = c % 28; return w + (j && !(a === '으로' && j === 8) ? a : b); }; // 받침에 맞는 조사
-const OPT = { snd: 1, bgm: 1, fast: 0, sky: 1 };
+const OPT = { snd: 1, bgm: 1, fast: 0, sky: 1 }, isRun = () => !!Input.run !== !!OPT.run; // 늘 달리기를 켜면 누르는 동안 걷는다
 try { Object.assign(OPT, JSON.parse(localStorage.getItem('eco-kr-opt') || '{}')); } catch { /* 저장을 못 쓰는 브라우저 */ }
 const saveOpt = () => { try { localStorage.setItem('eco-kr-opt', JSON.stringify(OPT)); } catch { /* 없음 */ } };
 

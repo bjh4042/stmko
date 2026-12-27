@@ -76,7 +76,7 @@ const Field = {
   },
   update(dt) {
     const p = this.p; this.t += dt; if (!p) return; Live.update(this, dt); if ((this.lb = (this.lb || 0) + dt) > 30) this.label();
-    if (p.mv) { const sp = (p.push ? 3 : Input.run ? 9.5 : 5.6) * T * dt, [a, b] = VEC[p.face]; p.px += a * sp; p.py += b * sp; p.dist += sp; if (p.dist >= T) { p.px = p.x * T; p.py = p.y * T; p.mv = p.push = 0; this.arrive(); } }
+    if (p.mv) { const sp = (p.push ? 3 : isRun() ? 9.5 : 5.6) * T * dt, [a, b] = VEC[p.face]; p.px += a * sp; p.py += b * sp; p.dist += sp; if (p.dist >= T) { p.px = p.x * T; p.py = p.y * T; p.mv = p.push = 0; this.arrive(); } }
     if (this.auto && !p.mv) { if (this.busy || Battle.on) this.auto = null; else this.autoStep(); }
     if (!p.mv && !this.busy && Input.dir && !Input.stack.length && !Battle.on) { const d = Input.dir; if (p.face !== d && !p.quick) { p.face = d; p.turn = .07; } else if (!(p.turn > 0)) { const [a, b] = VEC[d]; p.face = d; if (!this.blocked(p.x + a, p.y + b, 1) || window.Way?.shove(d)) { p.x += a; p.y += b; p.mv = 1; p.dist = 0; p.foot++; } else p.idle = 1; } p.quick = 1; } else if (!Input.dir) p.quick = 0; if (p.turn > 0) p.turn -= dt;
     if (!this.busy && !Battle.on) { this.next -= dt; if (this.next <= 0) { this.next = 20 / 3 + rnd() * 7; this.spawn(); } for (const w of this.wild) this.roam(w, dt); }
@@ -84,7 +84,7 @@ const Field = {
   roam(w, dt) {
     w.t += dt; if (w.hold) return; const p = this.p, dx = p.x - w.x, dy = p.y - w.y, d = Math.abs(dx) + Math.abs(dy);
     if (w.mv) { const [a, b] = VEC[w.face], sp = 1.7 * T * dt; w.px += a * sp; w.py += b * sp; w.dist += sp; if (w.dist >= T) { w.px = w.x * T; w.py = w.y * T; w.mv = 0; } return; }
-    if (w.l.behavior === '숨음' && d <= 3 && Input.run && p.mv) { w.gone = (w.gone || 0) + dt * 3; if (w.gone > 1) this.wild = this.wild.filter((q) => q !== w); return; }
+    if (w.l.behavior === '숨음' && d <= 3 && isRun() && p.mv) { w.gone = (w.gone || 0) + dt * 3; if (w.gone > 1) this.wild = this.wild.filter((q) => q !== w); return; }
     w.wait -= dt; if (w.wait > 0) return; w.wait = 1.2 + rnd() * 3; let dir = DIRS[(rnd() * 4) | 0]; if (w.l.behavior === '다가옴' && d < 6 && d > 1 && rnd() < .7) dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up'; w.face = dir; if (d <= 1) return;
     const [a, b] = VEC[dir], x = w.x + a, y = w.y + b; if (this.fits(w.l, x, y) && !this.entAt(x, y) && !this.wild.some((q) => q !== w && q.x === x && q.y === y) && !(p.x === x && p.y === y)) { w.x = x; w.y = y; w.mv = 1; w.dist = 0; }
   },
