@@ -1,5 +1,5 @@
 // 놀이 상태, 생태몬 한 마리, 저장
-const mapOf = (id) => DATA.maps.maps.find((m) => m.id === id), kindOf = (id) => mapOf(id)?.kind || id, musicOf = (id) => { const m = mapOf(id); return !m ? 'town' : id === 'lab' || /lab$/.test(id) ? 'lab' : /station$/.test(id) ? 'station' : m.indoor ? 'indoor' : id === 'cave' ? 'cave' : ['busan', 'ulsan', 'gyeongju', 'daegu', 'dokdo'].includes(id) ? id : id === 'daejeon' || id === 'sejong' ? 'town' : id === 'busan' || id === 'ulsan' || id === 'gyeongju' || id === 'daegu' ? 'town' : id === 'cave' ? 'forest' : kindOf(id); }; // kind: 다른 고장의 지도가 따르는 바닥·소리 갈래
+const mapOf = (id) => DATA.maps.maps.find((m) => m.id === id), kindOf = (id) => mapOf(id)?.kind || id, musicOf = (id) => { const m = mapOf(id); return !m ? 'town' : id === 'lab' || /lab$/.test(id) ? 'lab' : /station$/.test(id) ? 'station' : m.indoor ? 'indoor' : id === 'cave' ? 'cave' : ['busan', 'ulsan', 'gyeongju', 'daegu', 'dokdo'].includes(id) ? id : id === 'daejeon' || id === 'sejong' || (window.NSPEC && NSPEC.some((r) => r.town[0] === id)) ? 'town' : id === 'busan' || id === 'ulsan' || id === 'gyeongju' || id === 'daegu' ? 'town' : id === 'cave' ? 'forest' : kindOf(id); }; // kind: 다른 고장의 지도가 따르는 바닥·소리 갈래
 const MON = Object.fromEntries(DATA.monsters.map((m) => [m.family, m])), MOVE = Object.fromEntries(DATA.moves.map((m) => [m.id, m])), ITEM = Object.fromEntries(DATA.items.list.map((i) => [i.id, i])), MAPS = Object.fromEntries(DATA.maps.maps.map((m) => [m.id, m]));
 const TYPE = { 햇살: '#d98a1f', 숲: '#3c7d42', 꽃: '#cf5a86', 민물: '#3a86b8', 바다: '#23558f', 흙돌: '#8a6a45', 하늘: '#6f8fc4', 밤: '#4b4380', 가시: '#8c3f6a', 얼음: '#2f98a8', 기본: '#77706a' };
 const STAT = { hp: '체력', str: '힘', def: '단단함', spi: '기운', res: '끈기', spd: '날쌤' };
@@ -7,7 +7,7 @@ const SAVE = 'eco-kr-save-', rnd = Math.random;
 // 진화: 친구마다 sg(0부터)가 자란 단계다. nameOf·baseOf·pic은 계통 이름(1단계)이나 친구(자란 단계)를 받는다
 const stOf = (x) => (typeof x === 'string' ? MON[x].stages[0] : MON[x.f].stages[x.sg || 0]), nameOf = (x) => stOf(x).name, baseOf = (x) => stOf(x).base;
 const sgAt = (f, lv) => { let g = 0; const st = MON[f].stages; while (st[g + 1] && st[g].evolve && lv >= st[g].evolve.favorite) g++; return g; };
-const pic = (x, s) => { const f = typeof x === 'string' ? x : x.f, g = typeof x === 'string' ? 0 : x.sg || 0; return g && s !== 'w' ? U(`img/e${MON[f].no}_${g + 1}${s === 'b' ? 'b' : ''}.webp`) : U(`img/m${MON[f].no}_${s}.webp`); };
+const pic = (x, s) => { const f = typeof x === 'string' ? x : x.f, g = typeof x === 'string' ? 0 : x.sg || 0, no = (window.TMPM && TMPM[MON[f].no]) || MON[f].no; return g && s !== 'w' ? U(`img/e${no}_${g + 1}${s === 'b' ? 'b' : ''}.webp`) : U(`img/m${no}_${s}.webp`); }; // TMPM: 그림이 아직 없는 계통은 같은 속성의 앞 계통 그림을 잠깐 빌린다(nation_spec.js)
 const SZ = { 소: '소형', 중: '중형', 대: '대형' }, sizeOf = (x) => stOf(x).size, isMyth = (x) => ['전설', '신화'].includes(MON[typeof x === 'string' ? x : x.f].cls); // 전설·신화급은 몸집·속성과 상관없이 길잡이 기술을 모두 배운다(사용자 12-26 11:49). // 몸집(tools/sizes.py)
 const TYIC = { 햇살: 'sun', 숲: 'forest', 꽃: 'flower', 민물: 'fresh', 바다: 'sea', 흙돌: 'rock', 하늘: 'sky', 밤: 'night', 얼음: 'ice', 가시: 'thorn', 기본: 'basic' };
 const tyTag = (t) => `<span class="ty" style="background:${TYPE[t]}">${TYIC[t] ? `<img class="tyi" src="${U(`img/i_t_${TYIC[t]}.webp`)}" alt="">` : ''}${t}</span>`;
@@ -33,7 +33,7 @@ const HOOK = { vis: [], spark: [], beaten: [] }, hookRun = (L, self, a) => { for
 const myTop = () => (S && S.party && S.party.length ? Math.max(...S.party.map((m) => m.lv)) : 0);
 const fitLv = (lv, k = 0) => { const t = myTop(); if (!t || !F('opening_done')) return lv; const j = k ? 0 : (Math.random() * 3) | 0, hi = t - [3, 2, 0][k] - j, lo = t + [1, 2, 3][k] - (j > 1 ? 1 : 0); return Math.max(2, Math.min(capNow() + (k === 2 ? 2 : 0), lv < hi ? hi : lv > lo ? lo : lv)); };
 const capNow = () => Math.min(60, 22 + 3 * badges()); // 증표 하나마다 3씩 더 자란다(사용자 확정)
-const badges = () => (F('badge_gyeongnam') ? 1 : 0) + (F('badge_busan') ? 1 : 0) + (F('badge_ulsan') ? 1 : 0) + (F('badge_gb') ? 1 : 0) + (F('badge_dg') ? 1 : 0) + (F('badge_dj') ? 1 : 0) + (F('badge_sj') ? 1 : 0);
+const badges = () => (F('badge_gyeongnam') ? 1 : 0) + (F('badge_busan') ? 1 : 0) + (F('badge_ulsan') ? 1 : 0) + (F('badge_gb') ? 1 : 0) + (F('badge_dg') ? 1 : 0) + (F('badge_dj') ? 1 : 0) + (F('badge_sj') ? 1 : 0) + (window.NAT_ON && window.NSPEC ? NSPEC.filter((r) => F('badge_' + r.p)).length : 0);
 const alive = () => S.party.some((m) => m.hp > 0);
 const isNight = () => Sky.dark(window.Field?.map?.id || S.map) > .5;
 const newState = () => ({ version: 1, slot: 1, name: '나', gender: 'boy', rival: { name: '친구', gender: 'girl' }, starter: null, party: [], box: [], bag: {}, money: 0, flags: {}, dex: {}, map: 'town', x: MAPS.town.start[0], y: MAPS.town.start[1], face: 'up', tv: MAPS.town.rev, rest: { map: 'town', x: MAPS.town.start[0], y: MAPS.town.start[1] }, night: null, wx: null, time: 0, lost: {} });

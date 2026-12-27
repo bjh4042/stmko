@@ -40,3 +40,8 @@
 // 마을 회복 센터와 골목 주민(2026-12-27). 자료는 pilot/tools/towns.py
 Object.assign(SPR, { healer: 'guide', t_res_b: 'v2', t_res_u: 'v3', t_res_g: 'v1', t_res_d: 'v4', t_res_j: 'v2' });
 Story.healer = async function () { await say('회복 센터 선생님', '어서 와요. 함께 다니는 친구들을 쉬게 해 줄까요?', { keep: true }); const c = await pick(['쉬어 가기', '보관함', '그만두기']); closeTalk(); if (c === 0) { await fade(true); healAll(); S.rest = { map: Field.map.id, x: Field.p.x, y: Field.p.y }; Sound.fx('heal'); await wait(500); await fade(false); toast('모두 기운을 되찾았어요!'); await sayN('회복 센터 선생님', '모두 기운을 되찾았어요. 조심히 다녀와요!'); save(true); } else if (c === 1) await boxScreen(); };
+// 숨은 물건(사용자 12-27): 벤치·우체통·가로등 곁에 누가 흘리고 간 것. 두 칸 안에 가면 옅게 반짝이고, 한 번 주우면 다시 나오지 않는다. 자리는 pilot/tools/hid.py
+{ const near = (e) => Math.abs(Field.p.x - e.x) + Math.abs(Field.p.y - e.y) <= 2, pickUp = async function (e) { if (F(e.id)) return say('', '누가 쉬어 가는 자리다. 깨끗하다.'); setF(e.id); Sound.fx('item'); if (e.item === '냥40') { S.money += 40; await say('', '누가 흘리고 간 40냥을 주웠다.'); } else { give(e.item, 1); await say('', `누가 흘리고 간 ${josa(e.item, '을', '를')} 주웠다.`); } save(true); };
+  for (const m of DATA.maps.maps) for (const e of m.entities) if (e.id.startsWith('hid_')) Story[e.id] = pickUp;
+  HOOK.vis.push((e) => { if (e.id.startsWith('hid_')) return true; });
+  HOOK.spark.push(function (e) { if (e.id.startsWith('hid_')) return !F(e.id) && near(e); }); }
