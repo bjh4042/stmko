@@ -30,7 +30,7 @@ const lvShift = (map) => { const h = S && S.home, r = RGN[map]; if (!h || h === 
 // 상대 레벨을 내 친구들 레벨에 맞춘다(사용자 12-27 13:41). 내가 많이 앞서면 따라 올라오고, 많이 뒤처지면 내려온다. k: 0 들판, 1 겨루는 사람, 2 지킴이
 // 고장 파일들이 끼워 넣는 판정(보이는가·반짝이는가·이미 겨뤘는가). 나중에 넣은 것부터 묻고, 답이 없으면(undefined) 앞의 것으로 넘어간다.
 const HOOK = { vis: [], spark: [], beaten: [] }, hookRun = (L, self, a) => { for (let i = L.length - 1; i >= 0; i--) { const r = L[i].apply(self, a); if (r !== undefined) return r; } };
-const myTop = () => (S && S.party && S.party.length ? Math.max(...S.party.map((m) => m.lv)) : 0);
+const myTop = () => { if (!(S && S.party && S.party.length)) return 0; const L = S.party.map((m) => m.lv).sort((a, b) => b - a).slice(0, 3); return Math.round((L[0] + L.reduce((a, b) => a + b, 0) / L.length) / 2); }; // 가장 센 친구와 앞 셋의 평균 사이(한 마리만 키운 아이에게 너무 세지 않게)
 const fitLv = (lv, k = 0) => { const t = myTop(); if (!t || !F('opening_done')) return lv; const j = k ? 0 : (Math.random() * 3) | 0, hi = t - [3, 2, 0][k] - j, lo = t + [1, 2, 3][k] - (j > 1 ? 1 : 0); return Math.max(2, Math.min(capNow() + (k === 2 ? 2 : 0), lv < hi ? hi : lv > lo ? lo : lv)); };
 const capNow = () => Math.min(60, 22 + 3 * badges()); // 증표 하나마다 3씩 더 자란다(사용자 확정)
 const badges = () => (F('badge_gyeongnam') ? 1 : 0) + (F('badge_busan') ? 1 : 0) + (F('badge_ulsan') ? 1 : 0) + (F('badge_gb') ? 1 : 0) + (F('badge_dg') ? 1 : 0) + (F('badge_dj') ? 1 : 0) + (F('badge_sj') ? 1 : 0) + (window.NAT_ON && window.NSPEC ? NSPEC.filter((r) => F('badge_' + r.p)).length : 0);

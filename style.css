@@ -384,3 +384,8 @@ body.bigtext .talk{font-size:24px;line-height:1.55}body.bigtext .pick button{fon
 .ty .tyi{width:1.25em!important;height:1.25em!important;vertical-align:-.25em;margin:0 3px 0 -5px;display:inline-block;object-fit:contain;flex:none}
 
 .gcode{width:100%;box-sizing:border-box;margin:8px 0;padding:10px;border:3px solid #8a5a34;border-radius:12px;background:#fffaf0;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#3a2a1c;word-break:break-all;resize:none;user-select:text;-webkit-user-select:text}
+.mgbox{position:absolute;inset:0;z-index:60;background:rgba(40,28,16,.55);display:flex;align-items:center;justify-content:center}
+.mgin{background:#fffaf0;border:4px solid #8a5a34;border-radius:18px;padding:10px 14px;display:flex;flex-direction:column;gap:6px;max-width:96%;max-height:96%}
+.mgin b{font-size:22px;color:#5a3a20}.mgh{font-size:15px;color:#3a2a1c}
+.mgin canvas{width:min(640px,86vw);height:auto;max-height:62vh;border-radius:12px;border:2px solid #c9b48a;touch-action:none}
+.mgf{display:flex;align-items:center;gap:12px;font-size:15px;color:#3a2a1c}.mgf .mgg{flex:1;text-align:center;color:#7a5a3a}.mgf .btn{padding:4px 12px}
