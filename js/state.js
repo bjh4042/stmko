@@ -1,5 +1,5 @@
 // 놀이 상태, 생태몬 한 마리, 저장
-const mapOf = (id) => DATA.maps.maps.find((m) => m.id === id), kindOf = (id) => mapOf(id)?.kind || id, musicOf = (id) => { const m = mapOf(id); return !m ? 'town' : id === 'lab' || /lab$/.test(id) ? 'lab' : /station$/.test(id) ? 'station' : m.indoor ? 'indoor' : id === 'cave' ? 'cave' : ['busan', 'ulsan', 'gyeongju', 'daegu', 'dokdo'].includes(id) ? id : id === 'daejeon' ? 'town' : id === 'busan' || id === 'ulsan' || id === 'gyeongju' || id === 'daegu' ? 'town' : id === 'cave' ? 'forest' : kindOf(id); }; // kind: 다른 고장의 지도가 따르는 바닥·소리 갈래
+const mapOf = (id) => DATA.maps.maps.find((m) => m.id === id), kindOf = (id) => mapOf(id)?.kind || id, musicOf = (id) => { const m = mapOf(id); return !m ? 'town' : id === 'lab' || /lab$/.test(id) ? 'lab' : /station$/.test(id) ? 'station' : m.indoor ? 'indoor' : id === 'cave' ? 'cave' : ['busan', 'ulsan', 'gyeongju', 'daegu', 'dokdo'].includes(id) ? id : id === 'daejeon' || id === 'sejong' ? 'town' : id === 'busan' || id === 'ulsan' || id === 'gyeongju' || id === 'daegu' ? 'town' : id === 'cave' ? 'forest' : kindOf(id); }; // kind: 다른 고장의 지도가 따르는 바닥·소리 갈래
 const MON = Object.fromEntries(DATA.monsters.map((m) => [m.family, m])), MOVE = Object.fromEntries(DATA.moves.map((m) => [m.id, m])), ITEM = Object.fromEntries(DATA.items.list.map((i) => [i.id, i])), MAPS = Object.fromEntries(DATA.maps.maps.map((m) => [m.id, m]));
 const TYPE = { 햇살: '#d98a1f', 숲: '#3c7d42', 꽃: '#cf5a86', 민물: '#3a86b8', 바다: '#23558f', 흙돌: '#8a6a45', 하늘: '#6f8fc4', 밤: '#4b4380', 가시: '#8c3f6a', 얼음: '#2f98a8', 기본: '#77706a' };
 const STAT = { hp: '체력', str: '힘', def: '단단함', spi: '기운', res: '끈기', spd: '날쌤' };
@@ -27,8 +27,11 @@ const give = (id, n = 1) => { S.bag[id] = (S.bag[id] || 0) + n; if (S.bag[id] <=
 const F = (k) => !!S.flags[k], setF = (...k) => k.forEach((x) => (S.flags[x] = 1));
 const RGN = { forest: 'gn', wetland: 'gn', field: 'gn', coast: 'gn', cave: 'gn', busan: 'busan', eulsuk: 'busan', igidae: 'busan', dokdo: 'busan', ulsan: 'ulsan', daesup: 'ulsan', bangudae: 'ulsan', gyeongju: 'gb', cheomseong: 'gb', gampo: 'gb' }, NLV = { gn: 3, busan: 11, ulsan: 14, gb: 18 }, TLV = [3, 8, 13, 18], BK = (r) => (r === 'gn' ? 'badge_gyeongnam' : 'badge_' + r);
 const lvShift = (map) => { const h = S && S.home, r = RGN[map]; if (!h || h === 'gn' || !r) return 0; const o = S.order || [h], i = o.indexOf(r); return TLV[Math.min(TLV.length - 1, i < 0 ? o.length : i)] - NLV[r]; };
+// 상대 레벨을 내 친구들 레벨에 맞춘다(사용자 12-27 13:41). 내가 많이 앞서면 따라 올라오고, 많이 뒤처지면 내려온다. k: 0 들판, 1 겨루는 사람, 2 지킴이
+const myTop = () => (S && S.party && S.party.length ? Math.max(...S.party.map((m) => m.lv)) : 0);
+const fitLv = (lv, k = 0) => { const t = myTop(); if (!t || !F('opening_done')) return lv; const j = k ? 0 : (Math.random() * 3) | 0, hi = t - [3, 2, 0][k] - j, lo = t + [1, 2, 3][k] - (j > 1 ? 1 : 0); return Math.max(2, Math.min(capNow() + (k === 2 ? 2 : 0), lv < hi ? hi : lv > lo ? lo : lv)); };
 const capNow = () => Math.min(60, 22 + 3 * badges()); // 증표 하나마다 3씩 더 자란다(사용자 확정)
-const badges = () => (F('badge_gyeongnam') ? 1 : 0) + (F('badge_busan') ? 1 : 0) + (F('badge_ulsan') ? 1 : 0) + (F('badge_gb') ? 1 : 0) + (F('badge_dg') ? 1 : 0) + (F('badge_dj') ? 1 : 0);
+const badges = () => (F('badge_gyeongnam') ? 1 : 0) + (F('badge_busan') ? 1 : 0) + (F('badge_ulsan') ? 1 : 0) + (F('badge_gb') ? 1 : 0) + (F('badge_dg') ? 1 : 0) + (F('badge_dj') ? 1 : 0) + (F('badge_sj') ? 1 : 0);
 const alive = () => S.party.some((m) => m.hp > 0);
 const isNight = () => Sky.dark(window.Field?.map?.id || S.map) > .5;
 const newState = () => ({ version: 1, slot: 1, name: '나', gender: 'boy', rival: { name: '친구', gender: 'girl' }, starter: null, party: [], box: [], bag: {}, money: 0, flags: {}, dex: {}, map: 'town', x: MAPS.town.start[0], y: MAPS.town.start[1], face: 'up', tv: MAPS.town.rev, rest: { map: 'town', x: MAPS.town.start[0], y: MAPS.town.start[1] }, night: null, wx: null, time: 0, lost: {} });

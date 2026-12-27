@@ -3,8 +3,8 @@
 const Gear = (() => {
   const SONGS = [['title', '생태몬스터 주제곡'], ['town', '벚꽃 기찻길 마을'], ['forest', '숲의 노래'], ['wetland', '물안개 늪'], ['field', '들판 산책'], ['coast', '파도 소리 해안길'], ['cave', '동굴의 물방울'], ['lab', '연구소의 오후'], ['indoor', '포근한 집 안'], ['station', '설레는 기차역'],
     ['busan', '부산 항구의 아침', 'busan'], ['ulsan', '태화강 고래 노래', 'ulsan'], ['gyeongju', '별 헤는 서라벌', 'gyeongju'], ['daegu', '사과꽃 오후', 'daegu'], ['dokdo', '독도의 바람', 'dokdo'], ['bond', '인연의 실'], ['event', '수상한 발소리'], ['restore', '되살아난 보금자리'], ['final', '끝까지 함께', '!'], ['ending', '다시 만날 날', '!']];
-  const OPEN = { busan: 'busan_open', ulsan: 'ulsan_open', gyeongju: 'gb_open', daegu: 'dg_open', daejeon: 'dj_open', dokdo: 'dokdo_open' }, titleOf = (id) => SONGS.find((s) => s[0] === id)?.[1] || '';
-  const songs = () => { const here = musicOf(Field.map?.id), L = SONGS.filter(([id, , k]) => id === here || !k || (k === '!' ? F('ending_seen') : S.been?.[k] || F(OPEN[k]) || S.home === { busan: 'busan', ulsan: 'ulsan', gyeongju: 'gb', daegu: 'dg', daejeon: 'dj' }[k])); return [...L.filter((s) => s[0] === here), ...L.filter((s) => s[0] !== here)]; };
+  const OPEN = { busan: 'busan_open', ulsan: 'ulsan_open', gyeongju: 'gb_open', daegu: 'dg_open', daejeon: 'dj_open', sejong: 'sj_open', dokdo: 'dokdo_open' }, titleOf = (id) => SONGS.find((s) => s[0] === id)?.[1] || '';
+  const songs = () => { const here = musicOf(Field.map?.id), L = SONGS.filter(([id, , k]) => id === here || !k || (k === '!' ? F('ending_seen') : S.been?.[k] || F(OPEN[k]) || S.home === { busan: 'busan', ulsan: 'ulsan', gyeongju: 'gb', daegu: 'dg', daejeon: 'dj', sejong: 'sj' }[k])); return [...L.filter((s) => s[0] === here), ...L.filter((s) => s[0] !== here)]; };
   // 대결·사건처럼 잠깐 바뀌는 음악. 이것 말고 다른 음악이 불리면 지도가 바뀐 것이니 라디오 곡을 끈다.
   const TEMP = new Set(['', 'wild', 'trainer', 'leader', 'rival', 'agent', 'legend', 'bond', 'event', 'restore', 'ending']), m0 = Sound.music; Sound.radio = null;
   Sound.music = function (n) { const r = this.radio; if (r) { if (n === r.base) n = r.song; else if (!TEMP.has(n)) this.radio = null; } return m0.call(this, n); };

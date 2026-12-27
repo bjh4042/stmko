@@ -51,7 +51,7 @@ const Live = {
   },
   // 지도마다 다른 움직임: 숲은 떨어지는 잎과 빛, 늪은 물안개(되살린 뒤에는 반짝임), 들판은 억새 씨, 바닷가는 물거품. 실제 동물은 그리지 않는다
   amb(F, g, cx, cy, vw, vh) {
-    const id = kindOf(F.map.id), t = F.t; if (!Sky.outdoor(F.map.id) || id === 'town' || F.map.id === 'busan' || F.map.id === 'ulsan' || F.map.id === 'gyeongju' || F.map.id === 'daegu' || F.map.id === 'daejeon') return; const wx = Sky.now(F.map.id).k, wet = wx === 'rain' || wx === 'heavy' || wx === 'snow', W = vw + 80, H = vh + 80, md = (v, m) => ((v % m) + m) % m;
+    const id = kindOf(F.map.id), t = F.t; if (!Sky.outdoor(F.map.id) || id === 'town' || F.map.id === 'busan' || F.map.id === 'ulsan' || F.map.id === 'gyeongju' || F.map.id === 'daegu' || F.map.id === 'daejeon' || F.map.id === 'sejong') return; const wx = Sky.now(F.map.id).k, wet = wx === 'rain' || wx === 'heavy' || wx === 'snow', W = vw + 80, H = vh + 80, md = (v, m) => ((v % m) + m) % m;
     const bird = (x, y, s, col, a) => { const f = Math.sin(t * 7 + x * .01) * s * .55; g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = Math.max(1.4, s * .16); g.lineCap = 'round'; g.beginPath(); g.moveTo(x - s, y - f); g.quadraticCurveTo(x - s * .4, y - s * .35 - f * .3, x, y); g.quadraticCurveTo(x + s * .4, y - s * .35 - f * .3, x + s, y - f); g.stroke(); };
     g.save();
     if (id === 'forest' && !wet) { for (let i = 0; i < 14; i++) { const s = i * 71.7, x = cx - 40 + md(s * 5.1 + Math.sin(t * .7 + i) * 30 + t * (6 + i % 4 * 3), W), y = cy - 40 + md(s * 3.3 + t * (14 + i % 5 * 5), H), r = t * (1 + i % 3 * .4) + i; g.save(); g.translate(x, y); g.rotate(r); g.scale(1, .5 + Math.sin(r * 1.6) * .4); g.globalAlpha = .8; g.fillStyle = ['#8fbf5a', '#c9b24e', '#6fa24c'][i % 3]; g.beginPath(); g.ellipse(0, 0, 4.6, 2.2, 0, 0, 7); g.fill(); g.restore(); }
