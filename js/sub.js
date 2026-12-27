@@ -45,3 +45,10 @@ Story.healer = async function () { await say('회복 센터 선생님', '어서 
   for (const m of DATA.maps.maps) for (const e of m.entities) if (e.id.startsWith('hid_')) Story[e.id] = pickUp;
   HOOK.vis.push((e) => { if (e.id.startsWith('hid_')) return true; });
   HOOK.spark.push(function (e) { if (e.id.startsWith('hid_')) return !F(e.id) && near(e); }); }
+
+// 전통놀이 아이(사용자 12-27): 고장마다 놀이가 다르다. 놀이는 mg.js, 자리는 pilot/tools/play.py
+{ const PL = { play_gn: ['줄다리기하는 아이', 'tug', '줄다리기', 'kid'], play_bs: ['딱지 치는 아이', 'ddakji', '딱지치기', 'boykid'], play_us: ['굴렁쇠 굴리는 아이', 'hoop', '굴렁쇠 굴리기', 'kid'], play_gb: ['널뛰는 아이', 'neol', '널뛰기', 'girl'], play_dg: ['사방치기하는 아이', 'sabang', '사방치기', 'girl'] };
+  window.playKid = async function (n, kind, name, key, intro) { if (F(key + '_done')) { await say(n, `${name}, 또 할래?`, { keep: true }); const c = await pick(['한다', '다음에']); closeTalk(); if (c === 0) { const w = await MG.play(kind); await say(n, w ? '와, 또 졌네! 넌 정말 잘한다.' : '이번엔 내가 이겼다! 또 놀자.'); } return; }
+    setF(key + '_on'); await say(n, intro); if (!(await MG.play(kind))) return say(n, '다음에 또 하자! 언제든 와.'); setF(key + '_done'); S.money += 40; give('식혜', 2); Sound.fx('item'); await say(n, '졌다! 같이 노니까 진짜 재밌다.'); await say('', '함께 논 기념으로 40냥과 식혜 2개를 받았다.'); save(true); };
+  for (const [id, [n, kind, name, spr]] of Object.entries(PL)) { SPR[id] = spr; Story[id] = function (e) { return playKid(n, kind, name, 'q_' + id, e.text); }; }
+  const ql = window.questList; window.questList = function () { const q = ql(); for (const [id, v] of Object.entries(PL)) if (F('q_' + id + '_on')) q.push({ kind: '전통놀이', name: v[2], text: F('q_' + id + '_done') ? `${v[0]}와 ${v[2]}를 했다.` : `${v[0]}와 ${v[2]}를 해서 이겨 보자.`, done: F('q_' + id + '_done') }); return q; }; }
