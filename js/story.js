@@ -22,7 +22,7 @@ function gnGoal() {
   if (!S) return ''; if (!F('met_rival')) return `${josa(S.rival.name, '과', '와')} 이야기해 보자`; if (!F('searching')) return '연구소로 들어가자'; if (!F('opening_done')) return `놀란 생태몬 찾기 ${O4().filter((s) => F('found_' + s)).length} / 4`;
   if (!F('learned_main')) return Field.map?.id === 'wetland' ? '보리와 할아버지의 말을 듣고 안내판을 읽은 뒤 문익점 연구원에게 가자' : '북쪽 숲길을 지나 우포늪으로 가자'; if (!F('agent1_done')) return '늪 동쪽 길을 막은 사람을 만나 보자'; if (!F('agent2_done')) return '수문 앞의 행동대원에게서 열쇠를 되찾자';
   if (!F('wetland_restored')) return `물높이 맞추기: ${[['gate', '수문'], ['paddy', '마른 논'], ['shore', '얕은 물가']].map(([k, n]) => (F(k + '_ok') ? n + ' ✓' : n)).join(' · ')}`; if (!F('badge_gyeongnam')) return '늪 북쪽 나루에서 기다리는 지킴이 논개와 겨루자'; if (!F('ending_seen')) return '남쪽 나루의 보리에게 가 보자'; if (!F('hangyeol_seen')) return '우포늪 남쪽 길로 나가 보자';
-  if (!F('protect_on')) return '문익점 연구원의 부탁을 들어 보자'; if (!F('protect_done')) { const n = rest3().filter((s) => F('safe_' + s)).length; return n < rest3().length ? `보금자리 지키기 ${n} / ${rest3().length}` : '문익점 연구원에게 돌아가자'; } return (window.busanGoal && busanGoal()) || '경남 시범판을 모두 마쳤어요! 남은 부탁과 수첩을 채워 보자';
+  if (!F('protect_on')) return '문익점 연구원의 부탁을 들어 보자'; if (!F('protect_done')) { const n = rest3().filter((s) => F('safe_' + s)).length; return n < rest3().length ? `보금자리 지키기 ${n} / ${rest3().length}` : '문익점 연구원에게 돌아가자'; } return (window.busanGoal && busanGoal()) || '경남 오픈 베타을 모두 마쳤어요! 남은 부탁과 수첩을 채워 보자';
 }
 function questList() {
   const far = S.home && S.home !== 'gn' && F('opening_done'); const q = far ? [{ kind: '메인', name: '고장의 증표를 찾아서', text: goalText(), done: Object.keys(HOME).every((r) => F(BK(r))) }] : [{ kind: '메인', name: '따오미가 내려앉을 물', text: goalText(), done: F('ending_seen') }]; if (!F('opening_done')) return q;
