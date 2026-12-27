@@ -3,7 +3,7 @@ Object.assign(SPR, { jangyeongsil: 'jangyeongsil', b_kid: 'kid', b_aunt: 'baunt'
 Object.assign(FACE, { '박차정 지킴이': 'bakchajeong', '장영실 연구원': 'jangyeongsil', '어묵 가게 주인': 'eomuk', '새 좋아하는 학생': 'bird' });
 ['bakchajeong', 'jangyeongsil', 'eomuk', 'bstaff'].forEach((k) => FULL.add(k));
 const NETS = ['net1', 'net2', 'net3'], LIGHTS = ['light1', 'light2', 'light3'];
-window.busanVisible = (e) => { if (e.id === 'b_agent1') return !F('b_agent1_done'); if (NETS.includes(e.id)) return !F('got_' + e.id); return undefined; };
+HOOK.vis.push((e) => { if (e.id === 'b_agent1') return !F('b_agent1_done'); if (NETS.includes(e.id)) return !F('got_' + e.id); }); window.busanVisible = (e) => hookRun(HOOK.vis, null, [e]);
 // 그물과 등대 기둥은 이야기 진행에 따라 사라지거나 켜진다
 window.propLive = (n, x, y) => { const e = mapOf(Field.map?.id)?.entities.find((q) => q.x === x && q.y === y); if (n === 'lighton' && e?.id.startsWith('flood')) return { live: (d) => (F('off_' + e.id) ? { ...d, n: 'lightoff', s: DATA.layers.size.lightoff } : d) }; if (n === 'net' && e) return { live: (d) => (F('got_' + e.id) ? null : d) }; if (n === 'lightoff' && e) return { live: (d) => (S.flags['on_' + e.id] || F('lights_ok') ? { ...d, n: 'lighton', s: DATA.layers.size.lighton } : d) }; return undefined; };
 window.busanGoal = () => { if (!F('busan_open')) return F('ending_seen') ? '벚꽃역에서 기차를 타면 부산으로 갈 수 있어요' : ''; if (!F('b_told')) return '부산 생태 연구소의 장영실 연구원과 이야기해 보자'; if (!F('eulsuk_restored')) { const n = NETS.filter((k) => F('got_' + k)).length; return n < 3 ? `을숙도 갈대밭의 그물 걷기 ${n} / 3` : '을숙도 나무 길의 행동대원과 겨루자'; } if (!F('lights_ok')) return '이기대 바닷길의 등대 불빛 셋을 밝히자'; if (!F('badge_busan')) return '이기대의 박차정 지킴이와 겨루자'; return (window.ulsanGoal && ulsanGoal()) || '부산편을 마쳤어요! 수첩을 채우며 다음 고장을 기다려요'; };
@@ -29,6 +29,6 @@ Object.assign(Story, {
   async bakchajeong() { const n = '박차정 지킴이'; if (F('badge_busan')) return sayN(n, '동쪽 바다 끝 독도에는 안용복 지킴이가 있어. 저기 선착장의 안내원에게 말하면 배를 탈 수 있을 거야.'); if (!F('eulsuk_restored')) return sayN(n, '을숙도에 눈고니가 못 내려앉는다더구나. 그쪽부터 살펴봐 주겠니?'); if (!F('lights_ok')) return sayN(n, '누가 바닷길 등대 불빛을 뒤섞어 놓았어. 기둥 셋을 모두 밝혀 주겠니?');
     await sayN(n, TR.bakchajeong.before); const r = await duel('bakchajeong'); if (r !== 'win') return; setF('badge_busan', 'beat_bakchajeong'); Sound.fx('badge'); await badgeShow('busan', 1); await sayN(n, TR.bakchajeong.after); await say('', '부산의 증표와 방위 조각의 둘째 조각을 받았다!'); give('색동쌈지', 2); await say('', '색동쌈지 2개도 받았다.'); save(true); },
 });
-{ const sp = Story.spark, bt = Story.beaten;
-  Story.spark = function (e) { if (NETS.includes(e.id)) return F('b_told') && !F('got_' + e.id); if (LIGHTS.includes(e.id)) return F('eulsuk_restored') && !F('lights_ok'); return sp.call(this, e); };
-  Story.beaten = function (e) { if (e.id === 'bakchajeong' || e.id === 'b_agent1') return true; return bt.call(this, e); }; }
+{ const sp = Story.spark, bt = Story.beaten; Story.spark = function (e) { const r = hookRun(HOOK.spark, this, [e]); return r !== undefined ? r : sp.call(this, e); }; Story.beaten = function (e) { const r = hookRun(HOOK.beaten, this, [e]); return r !== undefined ? r : bt.call(this, e); };
+  HOOK.spark.push(function (e) { if (NETS.includes(e.id)) return F('b_told') && !F('got_' + e.id); if (LIGHTS.includes(e.id)) return F('eulsuk_restored') && !F('lights_ok'); });
+  HOOK.beaten.push(function (e) { if (e.id === 'bakchajeong' || e.id === 'b_agent1') return true; }); }

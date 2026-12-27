@@ -21,7 +21,7 @@ Object.assign(Story, {
   async parksangjin() { const n = '박상진 지킴이'; if (F('badge_ulsan')) return sayN(n, '옳다고 믿는 길을 끝까지 가는 것, 그게 가장 어려우면서도 가장 값진 일이야.'); if (!F('daesup_restored')) return sayN(n, '십리대숲의 까막둥 떼가 잠을 못 잔다더구나. 그쪽부터 살펴 주겠니?'); if (!F('rock_ok')) return sayN(n, '저 바위 그림을 먼저 살펴보렴. 옛사람들의 마음을 읽은 사람과 겨루고 싶구나.');
     await sayN(n, TR.parksangjin.before); const r = await duel('parksangjin'); if (r !== 'win') return; setF('badge_ulsan', 'beat_parksangjin'); Sound.fx('badge'); await badgeShow('ulsan', 1); await sayN(n, TR.parksangjin.after); await say('', '울산의 증표와 방위 조각의 셋째 조각을 받았다!'); give('색동쌈지', 2); await say('', '색동쌈지 2개도 받았다.'); save(true); },
 });
-{ const sp = Story.spark, bt = Story.beaten, bv = window.busanVisible;
-  window.busanVisible = (e) => { if (e.id === 'u_agent1') return !F('u_agent1_done'); return bv(e); };
-  Story.spark = function (e) { if (FLOODS.includes(e.id)) return F('u_told') && !F('off_' + e.id); if (e.id === 'rockart') return F('daesup_restored') && !F('rock_ok'); return sp.call(this, e); };
-  Story.beaten = function (e) { if (e.id === 'parksangjin' || e.id === 'u_agent1') return true; return bt.call(this, e); }; }
+{
+  HOOK.vis.push((e) => { if (e.id === 'u_agent1') return !F('u_agent1_done'); });
+  HOOK.spark.push(function (e) { if (FLOODS.includes(e.id)) return F('u_told') && !F('off_' + e.id); if (e.id === 'rockart') return F('daesup_restored') && !F('rock_ok'); });
+  HOOK.beaten.push(function (e) { if (e.id === 'parksangjin' || e.id === 'u_agent1') return true; }); }

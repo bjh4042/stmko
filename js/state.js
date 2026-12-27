@@ -28,6 +28,8 @@ const F = (k) => !!S.flags[k], setF = (...k) => k.forEach((x) => (S.flags[x] = 1
 const RGN = { forest: 'gn', wetland: 'gn', field: 'gn', coast: 'gn', cave: 'gn', busan: 'busan', eulsuk: 'busan', igidae: 'busan', dokdo: 'busan', ulsan: 'ulsan', daesup: 'ulsan', bangudae: 'ulsan', gyeongju: 'gb', cheomseong: 'gb', gampo: 'gb' }, NLV = { gn: 3, busan: 11, ulsan: 14, gb: 18 }, TLV = [3, 8, 13, 18], BK = (r) => (r === 'gn' ? 'badge_gyeongnam' : 'badge_' + r);
 const lvShift = (map) => { const h = S && S.home, r = RGN[map]; if (!h || h === 'gn' || !r) return 0; const o = S.order || [h], i = o.indexOf(r); return TLV[Math.min(TLV.length - 1, i < 0 ? o.length : i)] - NLV[r]; };
 // 상대 레벨을 내 친구들 레벨에 맞춘다(사용자 12-27 13:41). 내가 많이 앞서면 따라 올라오고, 많이 뒤처지면 내려온다. k: 0 들판, 1 겨루는 사람, 2 지킴이
+// 고장 파일들이 끼워 넣는 판정(보이는가·반짝이는가·이미 겨뤘는가). 나중에 넣은 것부터 묻고, 답이 없으면(undefined) 앞의 것으로 넘어간다.
+const HOOK = { vis: [], spark: [], beaten: [] }, hookRun = (L, self, a) => { for (let i = L.length - 1; i >= 0; i--) { const r = L[i].apply(self, a); if (r !== undefined) return r; } };
 const myTop = () => (S && S.party && S.party.length ? Math.max(...S.party.map((m) => m.lv)) : 0);
 const fitLv = (lv, k = 0) => { const t = myTop(); if (!t || !F('opening_done')) return lv; const j = k ? 0 : (Math.random() * 3) | 0, hi = t - [3, 2, 0][k] - j, lo = t + [1, 2, 3][k] - (j > 1 ? 1 : 0); return Math.max(2, Math.min(capNow() + (k === 2 ? 2 : 0), lv < hi ? hi : lv > lo ? lo : lv)); };
 const capNow = () => Math.min(60, 22 + 3 * badges()); // 증표 하나마다 3씩 더 자란다(사용자 확정)

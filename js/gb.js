@@ -21,8 +21,8 @@ Object.assign(Story, {
   async isabu() { const n = '이사부 지킴이'; if (F('badge_gb')) return sayN(n, '동쪽 바다 멀리 울릉도와 독도가 있지. 바다는 이어져 있으니 여기서 아끼는 마음이 거기까지 닿는단다.'); if (!F('cheomseong_restored')) return sayN(n, '첨성대 들판의 붉은모시가 사라졌다더구나. 그쪽부터 살펴 주겠니?'); if (!F('compass_ok')) return sayN(n, '저기 방위 돌을 먼저 읽어 보렴. 길을 아는 사람과 겨루고 싶구나.');
     await sayN(n, TR.isabu.before); const r = await duel('isabu'); if (r !== 'win') return; setF('badge_gb', 'beat_isabu'); Sound.fx('badge'); await badgeShow('gb', 1); await sayN(n, TR.isabu.after); await say('', '경북의 증표와 방위 조각의 넷째 조각을 받았다!'); give('색동쌈지', 2); await say('', '색동쌈지 2개도 받았다.'); save(true); },
 });
-{ const sp = Story.spark, bt = Story.beaten, bv = window.busanVisible, pl = window.propLive;
-  window.busanVisible = (e) => { if (e.id === 'g_agent1') return !F('g_agent1_done'); return bv(e); };
+{ const pl = window.propLive;
+  HOOK.vis.push((e) => { if (e.id === 'g_agent1') return !F('g_agent1_done'); });
   window.propLive = (n, x, y) => { if (n === 'fenceoff') { const e = mapOf(Field.map?.id)?.entities.find((q) => q.x === x && q.y === y); if (e) return { live: (d) => (F('up_' + e.id) ? { ...d, n: 'fenceon', s: DATA.layers.size.fenceon } : d) }; } return pl(n, x, y); };
-  Story.spark = function (e) { if (FENCES.includes(e.id)) return F('g_told') && !F('up_' + e.id); if (e.id === 'compass') return F('cheomseong_restored') && !F('compass_ok'); return sp.call(this, e); };
-  Story.beaten = function (e) { if (e.id === 'isabu' || e.id === 'g_agent1') return true; return bt.call(this, e); }; }
+  HOOK.spark.push(function (e) { if (FENCES.includes(e.id)) return F('g_told') && !F('up_' + e.id); if (e.id === 'compass') return F('cheomseong_restored') && !F('compass_ok'); });
+  HOOK.beaten.push(function (e) { if (e.id === 'isabu' || e.id === 'g_agent1') return true; }); }

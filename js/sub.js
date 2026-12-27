@@ -35,7 +35,7 @@
     add('ulsan_open', '수수께끼', '고운 우리말 셋', 'q_word_on', 'q_word_done', () => '울산 아주머니의 우리말 수수께끼를 풀자', '우리말 수수께끼를 모두 맞혔다.');
     add('gb_open', '밤 관찰', '첨성대의 별', 'q_star_on', 'q_star_done', () => (F('q_star_seen') ? '경주 아이에게 별 이야기를 들려주자' : '밤에 첨성대를 살펴보자'), '별 이야기를 들려주었다.');
     add('gb_open', '탐방 도장', '경주 탐방 수첩', 'q_stamp_on', 'q_stamp_done', () => `도장 ${stamps()} / 3 (경주역 앞 · 첨성대 · 감포 바닷가)`, '탐방 수첩을 다 채웠다.'); return q; };
-  const sp = Story.spark; Story.spark = function (e) { if (e.id === 'cheomseongdae') return (F('q_star_on') && !F('q_star_seen') && isNight()) || (F('q_stamp_on') && !F('st_cheomseongdae')); return sp.call(this, e); }; }
+  HOOK.spark.push(function (e) { if (e.id === 'cheomseongdae') return (F('q_star_on') && !F('q_star_seen') && isNight()) || (F('q_stamp_on') && !F('st_cheomseongdae')); }); }
 
 // 마을 회복 센터와 골목 주민(2026-12-27). 자료는 pilot/tools/towns.py
 Object.assign(SPR, { healer: 'guide', t_res_b: 'v2', t_res_u: 'v3', t_res_g: 'v1', t_res_d: 'v4', t_res_j: 'v2' });

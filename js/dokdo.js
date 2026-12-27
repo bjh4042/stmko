@@ -16,8 +16,8 @@ Object.assign(Story, {
     if (TRASH.some((k) => !F('got_' + k))) { await sayN(n, '먼 길을 왔구나. 나는 이 섬을 돌보는 안용복이야.'); return sayN(n, '파도에 밀려온 쓰레기가 바닷가 세 곳에 걸려 있어. 친구들이 다치기 전에 주워 주겠니?'); }
     await sayN(n, '고맙다! 덕분에 바닷가가 깨끗해졌어.'); await sayN(n, TR.anyongbok.before); const r = await duel('anyongbok'); if (r !== 'win') return; setF('dokdo_done', 'beat_anyongbok'); Sound.fx('badge'); await sayN(n, TR.anyongbok.after); give('색동쌈지', 3); give('씨앗:밀물몰이', 1); Sound.fx('item'); await say('', '독도 지킴이 도장을 수첩에 받았다! 색동쌈지 3개와 기술 씨앗(밀물몰이)도 받았다.'); save(true); },
 });
-{ const sp = Story.spark, bt = Story.beaten, bv = window.busanVisible, pl = window.propLive;
-  window.busanVisible = (e) => { if (TRASH.includes(e.id)) return !F('got_' + e.id); return bv(e); };
+{ const pl = window.propLive;
+  HOOK.vis.push((e) => { if (TRASH.includes(e.id)) return !F('got_' + e.id); });
   window.propLive = (n, x, y) => { if (n === 'trash') { const e = mapOf(Field.map?.id)?.entities.find((q) => q.x === x && q.y === y); if (e) return { live: (d) => (F('got_' + e.id) ? null : d) }; } return pl(n, x, y); };
-  Story.spark = function (e) { if (TRASH.includes(e.id)) return !F('got_' + e.id); if (e.id === 'dguide') return F('badge_busan') && !F('dokdo_open'); return sp.call(this, e); };
-  Story.beaten = function (e) { if (e.id === 'anyongbok') return F('dokdo_done'); return bt.call(this, e); }; }
+  HOOK.spark.push(function (e) { if (TRASH.includes(e.id)) return !F('got_' + e.id); if (e.id === 'dguide') return F('badge_busan') && !F('dokdo_open'); });
+  HOOK.beaten.push(function (e) { if (e.id === 'anyongbok') return F('dokdo_done'); }); }
