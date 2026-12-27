@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>생태몬스터: 대한민국 (영남 시범판)</title>
+<meta name="claude:search" content="한국의 생물과 전통문화를 담은 생태몬과 함께 경남을 여행하는 교육용 모험 게임의 시범판. 창원 마을에서 시작해 우포늪의 물높이 퍼즐을 풀고 지킴이와 겨룬다. 위에서 내려다보는 수채화풍 지도에서 걸어 다닌다.">
+<link rel="stylesheet" href="style.css">
+<script>
+// 작은 그림·효과음은 묶음 두 개로(파일 수 한도 512). 큰 그림·음악은 낱개 파일로 필요할 때 받는다
+window.PK = {};
+function PACK(o) { for (const k in o) { const s = atob(o[k]), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); PK[k] = URL.createObjectURL(new Blob([a], { type: k.endsWith('.mp3') ? 'audio/mpeg' : 'image/webp' })); } }
+</script>
+</head>
+<body>
+<div id="game">
+  <canvas id="view"></canvas>
+  <div id="hud"><div id="place"></div><div id="goal"></div></div>
+  <div id="battle" hidden></div>
+  <div id="layer"></div>
+  <div id="keys"><b>방향키</b>·<b>마우스</b> 걷기 <b>Shift</b> 달리기 <b>Z</b> 결정 <b>X</b> 취소 <b>M</b> 차림표 <b>P</b> 친구 <b>B</b> 가방 <b>J</b> 수첩 <b>Q</b> 할 일</div>
+  <div id="fade"></div>
+  <div id="toast" role="status"></div>
+  <div id="pad" hidden>
+    <div id="dpad" aria-label="방향"><i></i><b data-d="up"></b><b data-d="left"></b><b data-d="right"></b><b data-d="down"></b></div>
+    <div id="ab"><button data-k="M" aria-label="차림표">차림표</button><button data-k="B" aria-label="취소와 달리기">취소<small>달리기</small></button><button data-k="A" aria-label="결정">결정</button></div>
+  </div>
+  <button id="menuBtn" aria-label="차림표">차림표</button>
+</div>
+<script src="js/data.js"></script><script src="js/land.js"></script><script src="js/rules.js"></script><script src="js/ui.js"></script><script src="js/state.js"></script><script src="js/sky.js"></script><script src="js/screens.js"></script><script src="js/battle.js"></script><script src="js/season.js"></script><script src="js/field.js"></script>
+<script src="js/live.js"></script><script src="js/story.js"></script><script src="js/inside.js"></script><script src="js/busan.js"></script><script src="js/ulsan.js"></script><script src="js/dokdo.js"></script><script src="js/gb.js"></script><script src="js/dg.js"></script><script src="js/dj.js"></script><script src="js/home.js"></script><script src="js/sub.js"></script><script src="js/secret.js"></script><script src="js/route.js"></script><script src="js/gear.js"></script><script src="js/snd.js"></script><script src="js/hide.js"></script><script src="js/way.js"></script><script src="js/main.js"></script>
+</body></html>
