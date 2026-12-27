@@ -1,6 +1,7 @@
 // 대전편(여섯째 고장): 갑천 물가의 흙탕 막이 걷기, 장태산 숲길의 축축한 돌 틈 찾기, 신채호 지킴이. 자료는 pilot/tools/dj.py
 // 자료(지도·생태몬)가 들어 있을 때만 켜진다.
 if (window.DJ_ON && MAPS.daejeon && MON['감돌고기']) {
+  (window.PLAYKEYS ||= []).push('q_pair');
   Object.assign(SPR, { hoyeonjae: 'hoyeonjae', j_kid: 'kid', j_sci: 'girl', j_baker: 'baker', jstaff: 'ustaff', j_agent1: 'agent', j_agent2: 'agentf', j_hiker: 'hiker', j_angler: 'angler', chaeho: 'chaeho' });
   Object.assign(FACE, { '신채호 지킴이': 'chaeho', '김호연재 연구원': 'hoyeonjae', '숲길 걷는 사람': 'hiker' }); ['hoyeonjae', 'chaeho'].forEach((k) => FULL.add(k));
   Object.assign(RGN, { daejeon: 'dj', jangtae: 'dj', gapcheon: 'dj' }); NLV.dj = 25; TLV.push(25);

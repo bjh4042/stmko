@@ -1,6 +1,7 @@
 // 세종편(일곱째 고장): 금강 모래톱의 길목에 차 막이 말뚝 세우기, 장남들 논의 물꼬 여닫기, 김종서 지킴이. 자료는 pilot/tools/sj.py
 // 대전편이 켜져 있고 자료(지도·생태몬)가 들어 있을 때만 켜진다.
 if (window.SJ_ON && window.DJ_ON && MAPS.sejong && MON['흰수마자']) {
+  (window.PLAYKEYS ||= []).push('q_swal');
   Object.assign(SPR, { ido: 'ido', s_bird: 'kid', s_guide: 'girl', s_fruit: 'baker', sstaff: 'ustaff', s_agent1: 'agent', s_agent2: 'agentf', s_runner: 'hiker', s_farmer: 'grandpa', kimjongseo: 'kimjongseo', t_res_s: 'v3' });
   Object.assign(FACE, { '김종서 지킴이': 'kimjongseo', '이도 연구원': 'ido', '강가를 달리는 사람': 'hiker', '논길의 농부': 'grandpa' }); ['ido', 'kimjongseo'].forEach((k) => FULL.add(k));
   Object.assign(RGN, { sejong: 'sj', geumgang: 'sj', janggun: 'sj' }); NLV.sj = 28; TLV.push(28);
