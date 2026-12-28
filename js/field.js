@@ -20,7 +20,7 @@ const Field = {
     for (const [n, x, y] of v.props) { add(n, x, y, window.propLive?.(n, x, y)); if (!L.size[n].soft) this.decoSolid.add(x + ',' + y); }
   },
   drawDeco(g, d) {
-    if (d.n === 'blank' || (d.gate && F('wetland_restored'))) return; if (d.live) { d = d.live(d); if (!d) return; } const i = img(U(`img/o_${d.n}.webp`)); if (!i.width) return; const w = d.s.w || d.s.h * i.width / i.height, h = w * i.height / i.width, x = d.x * T + 24, y = d.y * T + 45, p = this.p, fl = d.s.float ? Math.sin(this.t * 1.5 + d.x) * 2.5 : 0;
+    if (d.n === 'blank' || (d.gate && F('wetland_restored'))) return; if (d.live) { d = d.live(d); if (!d) return; } const i = img(U(`img/o_${d.n === 'cherry' && seasonNow() !== '봄' ? 'cherry_' + { 여름: 'su', 가을: 'au', 겨울: 'wi' }[seasonNow()] : d.n}.webp`)); if (!i.width) return; const w = d.s.w || d.s.h * i.width / i.height, h = w * i.height / i.width, x = d.x * T + 24, y = d.y * T + 45, p = this.p, fl = d.s.float ? Math.sin(this.t * 1.5 + d.x) * 2.5 : 0;
     if (!d.s.float && !d.gate) { g.fillStyle = '#1a241c38'; g.beginPath(); g.ellipse(x, y - 4, w * .42, Math.max(4, Math.min(w * .13, 11)), 0, 0, 7); g.fill(); }; const hid = h > 80 && Math.abs(p.px + 24 - x) < w * .42 && p.py + 48 < y && p.py + 20 > y - h; g.globalAlpha = hid ? .5 : 1; Live.tree(g, d, i, x, y + 2 + fl, w, h, this.t); g.globalAlpha = 1; Live.deco(g, d, x - w / 2, y - h + 2 + fl, w, h, this);
   },
   label() { const id = this.map.id, n = Sky.now(id); $('#place').textContent = this.map.name; if (Sky.outdoor(id)) $('#place').append(el(`<small class="sky">${seasonNow()} · ${Sky.NAME[n.k]} · ${Sky.part(id)}</small>`)); this.lb = 0; },

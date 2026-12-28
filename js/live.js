@@ -67,7 +67,7 @@ const Live = {
   // 화면 위로 흩날리는 꽃잎
   over(F, g, cx, cy, vw, vh) {
     this.amb(F, g, cx, cy, vw, vh);
-    if (!this.cfg(F).petals || !Sky.outdoor(F.map.id)) return; const t = F.t, n = 26, wx = Sky.now(F.map.id).k; if (wx === 'rain' || wx === 'heavy' || wx === 'snow') return;
+    if (!this.cfg(F).petals || !Sky.outdoor(F.map.id) || seasonNow() !== '봄') return; const t = F.t, n = 26, wx = Sky.now(F.map.id).k; if (wx === 'rain' || wx === 'heavy' || wx === 'snow') return;
     for (let i = 0; i < n; i++) { const s = i * 97.13, x = cx - 30 + ((s * 7.3 + t * (16 + (i % 5) * 5) + Math.sin(t * .8 + i) * 26) % (vw + 60) + vw + 60) % (vw + 60), y = cy - 30 + ((s * 3.7 + t * (20 + (i % 4) * 7)) % (vh + 60)), r = t * (1.2 + (i % 3) * .5) + i; g.save(); g.translate(x, y); g.rotate(r); g.scale(1, .55 + Math.sin(r * 1.7) * .35); g.fillStyle = i % 3 ? '#fbd0dc' : '#f7b3c6'; g.globalAlpha = .88; g.beginPath(); g.ellipse(0, 0, 4.2, 2.6, 0, 0, 7); g.fill(); g.restore(); }
   },
 };
