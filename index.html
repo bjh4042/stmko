@@ -9,7 +9,7 @@
 window.PK = {};
 function PACK(o) { for (const k in o) { const s = atob(o[k]), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); PK[k] = URL.createObjectURL(new Blob([a], { type: k.endsWith('.mp3') ? 'audio/mpeg' : 'image/webp' })); } }
 </script>
-</head>
+<script>window.DJ_ON=1;window.SJ_ON=1;window.NAT_ON=1;</script></head>
 <body>
 <div id="game">
   <canvas id="view"></canvas>
