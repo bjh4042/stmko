@@ -393,3 +393,10 @@ body.bigtext .talk{font-size:24px;line-height:1.55}body.bigtext .pick button{fon
 .mgin b{font-size:22px;color:#5a3a20}.mgh{font-size:15px;color:#3a2a1c}
 .mgin canvas{width:min(640px,86vw);height:auto;max-height:62vh;border-radius:12px;border:2px solid #c9b48a;touch-action:none}
 .mgf{display:flex;align-items:center;gap:12px;font-size:15px;color:#3a2a1c}.mgf .mgg{flex:1;text-align:center;color:#7a5a3a}.mgf .btn{padding:4px 12px}
+/* 겨루기 이름표: 늘인 그림 틀 대신 깔끔한 선으로 새로 그림(사용자 12-29 12:17) */
+#foeInfo,#mineInfo{border-image:none!important;border:0!important;border-radius:18px;background:linear-gradient(#fdf4da,#f7e8c2);box-shadow:0 0 0 2px #fff3d2 inset,0 0 0 3px #b07a42,0 0 0 5px #6f4726,0 7px 10px #0003;padding:12px 18px 12px!important}
+#foeInfo:before,#foeInfo:after,#mineInfo:before,#mineInfo:after{content:'';position:absolute;top:-13px;width:20px;height:13px;border-radius:0 90% 0 90%;background:linear-gradient(135deg,#9ccf63,#5f9e3f);box-shadow:0 0 0 1.5px #3f6f2c}
+#foeInfo:before{left:-4px;transform:rotate(-28deg)}#foeInfo:after{left:12px;top:-17px;transform:rotate(18deg) scale(.85)}
+#mineInfo:before{right:10px;top:-17px;transform:scaleX(-1) rotate(18deg) scale(.85)}#mineInfo:after{right:-4px;transform:scaleX(-1) rotate(-28deg)}
+@media(max-height:480px){#foeInfo,#mineInfo{padding:6px 14px 6px!important}}
+.title .btn.sm{font-size:15px!important;min-height:40px!important;padding:6px 12px!important;opacity:.92}
