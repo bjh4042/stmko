@@ -16,6 +16,7 @@ const RIV = {
     come: ['경주는 땅만 파도 옛이야기가 나온대!', '첨성대 들판 꽃밭이 망가졌다더라. 서쪽으로 먼저 갈게.'], one: ['꽃밭 울타리가 셋이나 쓰러져 있어.', '붉은모시는 꽃밭이 조용해야 돌아온대. 밖에서만 고치자.'], two: ['방위 돌은 해 뜨는 쪽부터 생각하면 돼.', '이사부 지킴이는 힘보다 슬기를 본대. 파이팅!'], last: '경북의 증표를 얻었구나! 이제 우리 둘 다 꽤 단단해졌어. 제대로 겨뤄 볼까?' },
   gn: { town: 'town', at: [10, 41], door: [7, 40], lead: 'yeoul', mons: ['잠자리', '다람쥐'], last: '우포늪이 되살아난 날, 잊지 못할 거야. 기차를 타기 전에 처음처럼 한판 겨루자!' } };
 window.addRoute?.(ROUTE, RIV);
+if (window.MAPFIX) for (const k in MAPFIX.R) ROUTE[k] = Object.assign(ROUTE[k] || {}, MAPFIX.R[k]);   // 다시 그린 들의 동선(mapfix.js)
 const rivNow = (map) => { // 지금 이 지도에 라이벌이 서 있을 자리
   if (!S?.rivalMon || !F('opening_done')) return null; for (const [r, v] of Object.entries(RIV)) { const badge = F(BK(r)), home = S.home || 'gn', open = r === home || F(r + '_open'), mid = v.ok && F(v.ok);
     if (!open || F('rv_' + r)) continue; if (badge && (r !== 'gn' || home !== 'gn' || F('protect_done'))) { if (map === v.town) return { r, v, k: 'last', at: v.at, bang: 1 }; continue; }

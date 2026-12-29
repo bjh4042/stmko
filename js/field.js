@@ -96,7 +96,7 @@ const Field = {
       const c = [[-1, 0], [1, 0], [0, 1], [0, -1]].map(([a, b]) => [e.x + a, e.y + b]).find(([x, y]) => !this.blocked(x, y) && !this.keepOut(x, y) && '.,sdp'.includes(this.tile(x, y)) && !this.pets.some((q) => q.x === x && q.y === y) && !(this.p.x === x && this.p.y === y)); if (!c) continue;
       this.pets.push({ mon: 1, pet: 1, quiet: 1, f, owner: e.id, map: this.map.id, x: c[0], y: c[1], px: c[0] * T, py: c[1] * T, face: 'down', t: h % 7, size: 54 }); }
   },
-  still(e) { return !['npc', 'trainer'].includes(e.kind) || e.counter || e.still || /^in_|lab$/.test(this.map.id) || /rival|lead|_res$|guide|agent|dodam|staff|heal|shop|hide_|fin_|beoksu|story|student|eomuk/.test(e.id) || /_res$|_lead$/.test(e.spr || '') || (e.kind === 'trainer' && !Story.beaten(e)); },
+  still(e) { return !['npc', 'trainer'].includes(e.kind) || e.rt || e.counter || e.still || /^in_|lab$/.test(this.map.id) || /rival|lead|_res$|guide|agent|dodam|staff|heal|shop|hide_|fin_|beoksu|story|student|eomuk/.test(e.id) || /_res$|_lead$/.test(e.spr || '') || (e.kind === 'trainer' && !Story.beaten(e)); },
   // 마을 사람과 길에서 만나는 사람은 제자리 둘레 두 칸 안에서 천천히 돌아다닌다(사용자 12-29 12:22). 실내 사람, 이야기에 묶인 사람, 문 앞은 빼고, 플레이어가 바로 옆이면 멈춘다.
   stroll(e, dt) {
     if (e.wn === undefined) { e.wn = this.still(e) ? 0 : 1; e.hx = e.x; e.hy = e.y; e.ww = 1 + rnd() * 4; }

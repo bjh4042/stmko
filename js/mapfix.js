@@ -1,0 +1,2 @@
+// 다시 그린 들의 사람 동선(pilot/tools/oldmaps.py가 만든다. 직접 고치지 않는다)
+window.MAPFIX={"R": {"palgong": {"d_hiker": [[16, 15], [12, 15], [21, 15]]}, "jangtae": {"j_hiker": [[15, 16], [10, 16], [21, 16]]}, "janggun": {"s_farmer": [[16, 13], [13, 13], [19, 14]]}, "cheomseong": {"g_walker": [[15, 14], [11, 14], [20, 14]]}, "ulsan": {"u_aunt": [[17, 9], [24, 7], [18, 10]]}, "gyeongju": {"g_aunt": [[17, 9], [24, 7], [18, 10]]}}};
