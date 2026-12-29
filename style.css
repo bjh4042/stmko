@@ -393,12 +393,6 @@ body.bigtext .talk{font-size:24px;line-height:1.55}body.bigtext .pick button{fon
 .mgin b{font-size:22px;color:#5a3a20}.mgh{font-size:15px;color:#3a2a1c}
 .mgin canvas{width:min(640px,86vw);height:auto;max-height:62vh;border-radius:12px;border:2px solid #c9b48a;touch-action:none}
 .mgf{display:flex;align-items:center;gap:12px;font-size:15px;color:#3a2a1c}.mgf .mgg{flex:1;text-align:center;color:#7a5a3a}.mgf .btn{padding:4px 12px}
-/* 겨루기 이름표: 늘인 그림 틀 대신 깔끔한 선으로 새로 그림(사용자 12-29 12:17) */
-#foeInfo,#mineInfo{border-image:none!important;border:0!important;border-radius:18px;background:linear-gradient(#fdf4da,#f7e8c2);box-shadow:0 0 0 2px #fff3d2 inset,0 0 0 3px #b07a42,0 0 0 5px #6f4726,0 7px 10px #0003;padding:12px 18px 12px!important}
-#foeInfo:before,#foeInfo:after,#mineInfo:before,#mineInfo:after{content:'';position:absolute;top:-13px;width:20px;height:13px;border-radius:0 90% 0 90%;background:linear-gradient(135deg,#9ccf63,#5f9e3f);box-shadow:0 0 0 1.5px #3f6f2c}
-#foeInfo:before{left:-4px;transform:rotate(-28deg)}#foeInfo:after{left:12px;top:-17px;transform:rotate(18deg) scale(.85)}
-#mineInfo:before{right:10px;top:-17px;transform:scaleX(-1) rotate(18deg) scale(.85)}#mineInfo:after{right:-4px;transform:scaleX(-1) rotate(-28deg)}
-@media(max-height:480px){#foeInfo,#mineInfo{padding:6px 14px 6px!important}}
 .title .btn.sm{font-size:15px!important;min-height:40px!important;padding:6px 12px!important;opacity:.92}
 /* 손가락으로 누르기 쉽게(t81.py가 잰다): 작은 단추의 높이를 키운다 */
 .gdbar .ty{min-height:44px;min-width:46px;justify-content:center}.gdbar{gap:6px!important}
@@ -418,3 +412,31 @@ body.bigtext .talk{font-size:24px;line-height:1.55}body.bigtext .pick button{fon
 .gmk{background:#6fb7dc center/100% 100% no-repeat}.gmk .rg{fill:#53616b;fill-opacity:.5;stroke:none}.gmk .rg.b{fill-opacity:0}.gmk .rg.cur{fill:#fff3b0;fill-opacity:.28;stroke:#e8862a;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round}.gmk line.r{stroke:#6a431f}.gmb{box-shadow:0 2px 0 #24303f55}
 @media(max-height:480px){#bcmd.mv button{grid-template-columns:auto 1fr auto auto;gap:0 7px;padding:5px 14px;min-height:48px;line-height:1.2}#bcmd.mv button b{white-space:nowrap}#bcmd.mv button span{order:-1}#bcmd.mv button small{white-space:nowrap}}
 @media(max-width:640px) and (orientation:landscape){#battle{--bh:128px;background-size:cover;background-position:center 30%}#bbox{flex-direction:row}#bbox:has(.mv) #bmsg{display:none}#bbox{padding:14px 16px 10px 20px}.info{width:240px}}
+
+/* 겨루기 화면: 거제도편과 같은 배치(사용자 12-30 03:08). 단위 --u는 화면 높이의 1% */
+#battle#battle{--u:max(var(--vh),3.9px);--bh:max(calc(var(--u)*30),128px);background-color:#24303f;background-origin:content-box;background-clip:content-box;background-repeat:no-repeat;background-size:cover!important;background-position:50% 42%;padding-bottom:var(--bh)}
+#battle #bbox#bbox{zoom:1;height:var(--bh);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:var(--u);padding:calc(var(--u)*1.6) max(calc(var(--u)*1.4),env(safe-area-inset-right)) max(calc(var(--u)*1.2),env(safe-area-inset-bottom)) max(calc(var(--u)*1.4),env(safe-area-inset-left));background:#24303f;border:0;border-image:none;border-top:max(2px,calc(var(--u)*.7)) solid #303848}
+#battle #bbox:has(#bcmd){grid-template-columns:minmax(0,58fr) minmax(0,42fr)}
+#battle #bmsg#bmsg{zoom:1;position:relative;box-sizing:border-box;min-width:0;min-height:0;height:100%;flex:none;overflow:hidden;display:grid;place-content:safe center;place-items:center;text-align:center;font-size:calc(var(--u)*4.2);line-height:1.4;color:#3a2a14;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;padding:calc(var(--u)*1.6) calc(var(--u)*3) calc(var(--u)*1.3);background:none;border-image:url(img/u_talk.webp) 41 11 12 61 fill/calc(var(--u)*3.42) calc(var(--u)*.92) calc(var(--u)*.96) calc(var(--u)*5.04) stretch}
+#battle #bcmd#bcmd{zoom:1;box-sizing:border-box;width:auto;min-width:0;height:100%;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:calc(var(--u)*1.1);padding:calc(var(--u)*1.7) calc(var(--u)*1.6) calc(var(--u)*1.5);border-image:url(img/u_cmdp.webp) 35 11 11 51 fill/calc(var(--u)*2.92) calc(var(--u)*.92) calc(var(--u)*.88) calc(var(--u)*4.25) stretch}
+#battle #bcmd#bcmd button{position:relative;box-sizing:border-box;min-width:0;min-height:0;height:100%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;font-size:calc(var(--u)*4.2);font-weight:800;line-height:1.2;color:#3a2a14;white-space:nowrap;padding:calc(var(--u)*.4) calc(var(--u)*1.4);border-image-slice:11 19 11 20 fill;border-image-width:calc(var(--u)*.8) calc(var(--u)*1.37) calc(var(--u)*.8) calc(var(--u)*1.4)}
+#battle #bcmd#bcmd button.dim{color:#8d867b}#battle #bcmd#bcmd button b{font-size:1em;white-space:nowrap}#battle #bcmd#bcmd button small{order:0;font-size:.68em;white-space:nowrap}
+/* 기술을 고를 때: 큰 판 하나에 기술 칸과 오른쪽 설명칸 */
+#battle #bbox:has(.mv)#bbox{grid-template-columns:minmax(0,68fr) minmax(0,32fr);padding:0;margin:0;gap:var(--u);padding:calc(var(--u)*2.4) calc(var(--u)*3) calc(var(--u)*2.4)}
+#battle #bbox:has(.mv)::before{content:"";position:absolute;inset:calc(var(--u)*.6) calc(var(--u)*1.4) calc(var(--u)*1);border:0 solid transparent;border-image:url(img/u_cmdp.webp) 35 11 11 51 fill/calc(var(--u)*2.92) calc(var(--u)*.92) calc(var(--u)*.88) calc(var(--u)*4.25) stretch}
+#battle #bbox:has(.mv) #bcmd#bcmd{position:relative;order:0;padding:0;border-image:none}
+#battle #bbox:has(.mv) #bmsg#bmsg{order:1;font-size:calc(var(--u)*3);line-height:1.35;padding:calc(var(--u)*1.7) calc(var(--u)*1.9);border-image:url(img/u_minfo.webp) 52 38 42 53 fill/calc(var(--u)*2.9) calc(var(--u)*2.1) calc(var(--u)*2.3) calc(var(--u)*2.9) stretch}
+#battle #bcmd.mv#bcmd button{font-size:calc(var(--u)*4);border-image-slice:11 fill;border-image-width:calc(var(--u)*.8)}
+#battle #bmsg .mi{width:100%}#battle #bmsg .mi p{margin:0}#battle #bmsg .mi .ty{font-size:.92em;padding:0 .6em}
+#battle #bcmd#bcmd button small.tag{position:absolute;right:calc(var(--u)*.9);top:calc(var(--u)*.7);font-size:max(10px,calc(var(--u)*2.1));line-height:1.35;padding:0 .6em;border-radius:1em;color:#fff;background:#96661a}#battle #bcmd#bcmd button small.tag.good{background:#2f8a4a}
+/* 이름판 */
+#battle .info.info{zoom:1;box-sizing:border-box;width:min(calc(var(--u)*61),46%);font-size:calc(var(--u)*3.2);line-height:1.25;color:#375b68;padding:calc(var(--u)*2.2) calc(var(--u)*3.4) calc(var(--u)*2.1);overflow:visible}
+#battle #foeInfo#foeInfo{border-image:url(img/u_foe.webp) 50 13 14 56 fill/calc(var(--u)*3.06) calc(var(--u)*.79) calc(var(--u)*.83) calc(var(--u)*3.39) stretch}
+#battle #mineInfo#mineInfo{border-image:url(img/u_mine.webp) 47 64 13 13 fill/calc(var(--u)*2.84) calc(var(--u)*3.91) calc(var(--u)*.79) calc(var(--u)*.79) stretch}
+#battle .info.info .row{display:flex;align-items:center;justify-content:flex-start;gap:calc(var(--u)*1.2);margin:0;white-space:nowrap;line-height:1.25}#battle .info.info b{font-size:1.3em;color:#15394b}#battle .info.info .r2{justify-content:space-between}
+#battle .info.info .tys .ty{font-size:.76em;padding:0 .7em;border-width:1px}#battle .info.info .st{font-size:.8em}#battle .info.info .hp{margin-top:calc(var(--u)*.5)}
+#battle #bcmd#bcmd button:has(.ic){flex-direction:row;gap:.5em}#battle #bcmd#bcmd .ic{width:2em;height:2em;flex:none}#battle #bcmd#bcmd button>div>*{display:block}
+#battle .info.info .hp{height:calc(var(--u)*2.6);min-height:12px;box-sizing:border-box;padding:calc(var(--u)*.62) calc(var(--u)*.75);border-image:url(img/u_hp.webp) 23 fill/calc(var(--u)*1.3) stretch}#battle .info.info .hp i{height:100%}#battle .info.info .xp{height:calc(var(--u)*1.1);min-height:5px;margin-top:calc(var(--u)*.4)}
+#battle .pb{position:absolute;display:flex;gap:calc(var(--u)*.55);padding:calc(var(--u)*.6) calc(var(--u)*1.3);background:#202838c7;border:max(1px,calc(var(--u)*.25)) solid #fbf3da;font-size:0}#battle .pb i{width:calc(var(--u)*2.3);height:calc(var(--u)*2.3);border-radius:50%;box-sizing:border-box;border:max(1px,calc(var(--u)*.3)) solid #8b93a3}#battle .pb i.ok{border-color:#6b4316;background:linear-gradient(135deg,#ffe27a 42%,#7a4d1a 44% 54%,#f3b32c 56%)}#battle .pb i.no{border-color:#5b6270;background:#767d8b}
+#battle #foeInfo .pb{left:calc(var(--u)*-1);top:calc(100% + var(--u)*.9);border-radius:0 99px 99px 0}#battle #mineInfo .pb{right:calc(100% + var(--u)*1.4);bottom:calc(var(--u)*.6);border-radius:99px 0 0 99px}
+#battle #bmsg#bmsg,#battle #bcmd#bcmd,#battle #bbox:has(.mv)::before,#battle .info.info{background:linear-gradient(#f9ebca,#f9ebca) center/calc(100% - var(--u)*4) calc(100% - var(--u)*4) no-repeat}#battle #bbox:has(.mv) #bcmd#bcmd{background:none}

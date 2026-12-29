@@ -24,7 +24,7 @@ const Tutor = {
     if (c === 1) { setF('tut_skip'); return say(who, '그래, 이미 잘 아는구나. 그럼 바로 시작하자.', { face: faceOf(who) }); }
     setF('tut_on'); const f = { face: faceOf(who) };
     await say(who, '먼저 겨루기야. ‘기술’을 고르면 함께하는 친구가 기술을 써. 기술마다 속성이 있어서, 상대 속성에 잘 듣는 기술은 힘이 더 세지.', f);
-    await say(who, '친구가 지치면 ‘친구 바꾸기’로 다른 친구를 내보내고, ‘도구’로 기운을 채워 줄 수 있어. 기술은 쓸 수 있는 횟수가 정해져 있으니 아껴 쓰렴.', f);
+    await say(who, '친구가 지치면 ‘교대’로 다른 친구를 내보내고, ‘도구’로 기운을 채워 줄 수 있어. 기술은 쓸 수 있는 횟수가 정해져 있으니 아껴 쓰렴.', f);
     await say(who, '이제 직접 해 보자. 져도 괜찮으니 기술을 골라 써 봐.', f);
   },
   async brief(who) {
