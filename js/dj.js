@@ -32,7 +32,6 @@ if (window.DJ_ON && MAPS.daejeon && MON['감돌고기']) {
     j_sci(e) { return playKid('과학관 아이', 'jachigi', '자치기', 'q_pair', '자치기 알아? 긴 막대로 작은 막대를 튕겨 올려서 멀리 쳐 보내는 놀이야. 얼마나 멀리 가는지 재 보자!'); },
     async j_baker(e) { await say('빵집 주인', e.text); } });
   { const pl = window.propLive, tk = Story.talk, ds = Story.dstaff, ql = window.questList, wet = () => ['rain', 'heavy'].includes(Sky.now('jangtae').k);
-    Story.talk = async function (e) { if (e.id === 'sign_jangtae' && F('q_rain_on') && !F('q_rain_seen')) { await tk.call(this, e); if (!wet()) return say('', '오늘은 숲이 말라 있다. 비 오는 날에 다시 와 보자.'); setF('q_rain_seen'); return say('', '빗방울이 떨어지는 숲을 가만히 바라보았다. 이끼 낀 돌 위로 작은 친구가 천천히 기어 나온다.'); } return tk.call(this, e); };
     Story.dstaff = async function (e) { if (!F('badge_dg')) return ds.call(this, e); const f = { face: U('img/f_ustaff.webp') }; await say('역무원', '동대구역입니다. 어디로 가는 기차를 타시겠어요?', { ...f, keep: true }); const c = await pick(['경주로 간다', '대전으로 간다', '더 둘러본다']); closeTalk(); if (c === 1) return this.toDaejeon(); if (c !== 0) return; await trainRide('경주'); await Field.load('in_gstation', 7, 6, 'down'); await fade(false); save(true); };
     HOOK.vis.push((e) => { if (e.id === 'j_agent1') return !F('j_agent1_done'); });
     window.propLive = (n, x, y) => { if (n === 'mud') { const e = mapOf(Field.map?.id)?.entities.find((q) => q.x === x && q.y === y); if (e) return { live: (d) => (F('off_' + e.id) ? null : d) }; } return pl(n, x, y); };
@@ -42,5 +41,5 @@ if (window.DJ_ON && MAPS.daejeon && MON['감돌고기']) {
   { const ah = window.addHome, ar = window.addRoute;
     window.addHome = (H, A) => { ah?.(H, A); H.dj = { name: '대전', town: 'daejeon', lab: 'in_jlab', st: 'in_jstation', who: 'hoyeonjae', nm: '김호연재 연구원', way: '갑천 물가 쪽', mons: ['긴꼬리딱새', '감돌고기', '이끼도롱뇽', '흰꼬리수리'], goal: () => djGoal() }; (A.dg || (A.dg = [])).push('dj'); A.dj = ['dg']; };
     window.addRoute = (R, V) => { ar?.(R, V); R.daejeon = { j_kid: [[5, 8], [10, 8], [3, 8]], j_sci: [[23, 10], [24, 8], [18, 11]] }; R.jangtae = { j_hiker: [[21, 14], [18, 14], [28, 14]] };
-      V.dj = { town: 'daejeon', at: [11, 7], out: [14, 23], door: [14, 5], f1: 'gapcheon', f1at: [13, 3], f2: 'jangtae', f2at: [28, 9], ok: 'gapcheon_restored', lead: 'chaeho', mons: ['백목련', '별똥별'], come: ['대전이다! 빵 냄새가 여기까지 나.', '갑천 물이 흐려졌대. 남쪽으로 먼저 가 볼게.'], one: ['막이가 셋이나 쳐져 있어.', '물이 흘러 나가는 쪽부터 걷어야 할 것 같아.'], two: ['돌 틈이 넷 있어.', '들추지 말고 그늘이랑 물기만 잘 보자. 놀라면 안 되니까.'], last: '대전의 증표까지! 벌써 여섯 고장이야. 기차 오기 전에 한판 겨루자!' }; }; }
+      V.dj = { town: 'daejeon', at: [11, 7], out: [14, 23], door: [14, 5], f1: 'gapcheon', f1at: [13, 3], f2: 'jangtae', f2at: [28, 9], ok: 'gapcheon_restored', lead: 'chaeho', mons: ['백목련', '이끼도롱뇽'], come: ['대전이다! 빵 냄새가 여기까지 나.', '갑천 물이 흐려졌대. 남쪽으로 먼저 가 볼게.'], one: ['막이가 셋이나 쳐져 있어.', '물이 흘러 나가는 쪽부터 걷어야 할 것 같아.'], two: ['돌 틈이 넷 있어.', '들추지 말고 그늘이랑 물기만 잘 보자. 놀라면 안 되니까.'], last: '대전의 증표까지! 벌써 여섯 고장이야. 기차 오기 전에 한판 겨루자!' }; }; }
 }
