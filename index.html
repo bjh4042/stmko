@@ -9,8 +9,9 @@
 window.PK = {};
 function PACK(o) { for (const k in o) { const s = atob(o[k]), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); PK[k] = URL.createObjectURL(new Blob([a], { type: k.endsWith('.mp3') ? 'audio/mpeg' : 'image/webp' })); } }
 </script>
-<script>window.DJ_ON=1;window.SJ_ON=1;window.NAT_ON=1;</script></head>
+<style>#boot{position:fixed;inset:0;z-index:999;display:grid;place-content:center;justify-items:center;gap:14px;background:#2b4a35;color:#fdf6e3;font:700 20px sans-serif;text-align:center;transition:opacity .35s}#boot.off{opacity:0;pointer-events:none}#boot i{display:block;width:190px;height:10px;border-radius:9px;background:#ffffff2b;overflow:hidden}#boot i:after{content:"";display:block;width:40%;height:100%;border-radius:9px;background:#ffd36b;animation:bt 1.2s ease-in-out infinite alternate}#boot small{font-weight:400;font-size:15px;opacity:.85}@keyframes bt{to{transform:translateX(150%)}}@media(prefers-reduced-motion:reduce){#boot i:after{animation:none;width:100%}}</style></head>
 <body>
+<div id="boot" role="status">생태몬스터: 대한민국<i></i><small>마을을 준비하고 있어요</small></div>
 <div id="game">
   <canvas id="view"></canvas>
   <div id="hud"><div id="place"></div><div id="goal"></div></div>
@@ -25,6 +26,7 @@ function PACK(o) { for (const k in o) { const s = atob(o[k]), a = new Uint8Array
   </div>
   <button id="menuBtn" aria-label="차림표">차림표</button>
 </div>
-<script src="js/night.js"></script><script src="js/data.js"></script><script src="js/nation_spec.js"></script><script src="js/land.js"></script><script src="js/rules.js"></script><script src="js/ui.js"></script><script src="js/state.js"></script><script src="js/sky.js"></script><script src="js/screens.js"></script><script src="js/battle.js"></script><script src="js/season.js"></script><script src="js/field.js"></script>
+<script>window.DJ_ON=1;window.SJ_ON=1;window.NAT_ON=1;</script>
+<script src="js/night.js"></script><script src="js/data.js"></script><script src="js/nation_spec.js"></script><script src="js/land.js"></script><script src="js/rules.js"></script><script src="js/ui.js"></script><script src="js/state.js"></script><script src="js/sky.js"></script><script src="js/kmap.js"></script><script src="js/screens.js"></script><script src="js/battle.js"></script><script src="js/season.js"></script><script src="js/field.js"></script>
 <script src="js/live.js"></script><script src="js/story.js"></script><script src="js/inside.js"></script><script src="js/busan.js"></script><script src="js/ulsan.js"></script><script src="js/dokdo.js"></script><script src="js/gb.js"></script><script src="js/dg.js"></script><script src="js/dj.js"></script><script src="js/sj.js"></script><script src="js/nation.js"></script><script src="js/home.js"></script><script src="js/mg.js"></script><script src="js/sub.js"></script><script src="js/tasks.js"></script><script src="js/secret.js"></script><script src="js/finale.js"></script><script src="js/mapfix.js"></script><script src="js/route.js"></script><script src="js/gear.js"></script><script src="js/snd.js"></script><script src="js/hide.js"></script><script src="js/way.js"></script><script src="js/tutor.js"></script><script src="js/main.js"></script>
 </body></html>

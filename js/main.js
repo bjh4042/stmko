@@ -2,6 +2,7 @@
 const CITY = ['서울', '부산', '대구', '인천', '대전', '울산', '세종', '경기', '강원', '충북', '충남', '전북', '전남광주', '경북', '경남', '제주'];
 const OPENC = () => ['경남', '부산', '울산', '경북', ...(HOME.dg ? ['대구'] : []), ...(HOME.dj ? ['대전'] : []), ...(HOME.sj ? ['세종'] : []), ...(window.NAT_ON && window.NSPEC ? NSPEC.filter((r) => HOME[r.p]).map((r) => r.name) : [])];
 async function titleScreen() {
+  { const b = $('#boot'); if (b) { b.classList.add('off'); setTimeout(() => b.remove(), 400); } }
   Sound.music('title'); for (;;) {
     const saves = [1, 2, 3].map(readSave), any = saves.some(Boolean); const t = el(`<div class="title" style="background-image:url(${U('img/art_title.webp')})"><h1><img src="${U('img/logo_kr.webp')}" alt="생태몬스터: 대한민국"></h1><div class="go"></div><p>베타 · 저장은 이 기기에만 돼요 · 날씨 정보 Open-Meteo.com · 글꼴 배달의민족 을지로체</p></div>`); $('#layer').append(t);
     const i = await pick([...(any ? ['이어서 하기'] : []), '새로 시작하기', '설정', '선생님 안내', '개인정보처리방침'].map((x) => ({ html: x, cls: 'btn' + (x === '개인정보처리방침' ? ' sm' : '') })), { host: t, into: $('.go', t), cancel: false }); const k = any ? i : i + 1; if (k === 3) { window.open('guide.html', '_blank'); t.remove(); continue; } if (k === 4) { window.open('privacy.html', '_blank'); t.remove(); continue; } if (k === 2) { await optScreen(); t.remove(); continue; }
