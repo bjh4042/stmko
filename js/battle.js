@@ -8,7 +8,7 @@ const BOND = [
 ].map((v) => ({ ...v, say: (a, b) => v.say(a, b).replace(/(\S+?)(와\(과\)|이\(가\))/g, (_, w, j) => josa(w, j[0] === '와' ? '과' : '이', j[0] === '와' ? '와' : '가')) }));
 const BFLIP = 'm084_b e084_2b e084_3b m090_b e090_2b e090_3b m091_b e091_2b e091_3b e057_2b e097_2b'.split(' '); // 뒷모습이 왼쪽을 보는 그림은 뒤집어 상대 쪽을 보게 한다(사용자 12-29 11:03)
 // 땅이 낮게 그려진 배경은 아래에 맞춰 조금 키워, 상대가 물·담·탁자 위에 선 듯 보이지 않게 한다(사용자 12-29 11:03). 새 그림을 받으면 여기서 뺀다.
-const BGZ = Object.assign({ lab: 1.5 }, Object.fromEntries('baengnyeong buyeo chungju daejeong dokdo ganghwa gangneung gapcheon geumgang geumho gotjawal gwangju gwangneung hangang incheon janggun jeju jeonju jirisan jungangtap maisan mangyeong namsan odae saeneul seorak seoul sinan suwon yeoju yesan'.split(' ').map((k) => [k, 1.15])));
+const BGZ = Object.assign({}, Object.fromEntries('saeneul seorak seoul sinan suwon yeoju yesan'.split(' ').map((k) => [k, 1.15])));
 const Battle = {
   on: false,
   // foes: 생태몬 배열, o: {kind:'wild'|'person', name, face, map, boss, cls}
