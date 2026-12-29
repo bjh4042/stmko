@@ -33,7 +33,7 @@ const Field = {
     for (const e of this.ents) { const o = old.find((q) => q.id === e.id && q.wn); if (o && o.map === this.map.id) Object.assign(e, { x: o.x, y: o.y, px: o.x * T, py: o.y * T, face: o.face, hx: o.hx, hy: o.hy, wn: 1, ww: 2 }); e.map = this.map.id; } this._ents = this.ents; this.petsOn(); this.goal();
   },
   tile(x, y) { return this.grid[y]?.[x] ?? '#'; },
-  // me: 나를 볼 때만 참. 윤슬물길를 하는 동안 깊은 물은 나에게만 길이 된다
+  // me: 나를 볼 때만 참. 윤슬물길을 하는 동안 깊은 물은 나에게만 길이 된다
   solid(x, y, me) { const c = this.tile(x, y); if (this.decoSolid?.has(x + ',' + y) || this.blk?.has(x + ',' + y)) return true; if (Live.blocks(this, x, y) || window.Way?.at(x, y)) return true; if (c === 'X') return !F('wetland_restored'); if ('#HWP'.includes(c) && !(c === 'W' && me && this.p?.surf)) return true; for (const g of this.map.gates) if (g.open === false && g.cells.some(([a, b]) => a === x && b === y)) return true; return false; },
   entAt(x, y) { return this.ents.find((e) => e.x === x && e.y === y && !(e.kind === 'door' || (e.kind === 'spot' && 0))); },
   blocked(x, y, me) { const e = this.entAt(x, y); return this.solid(x, y, me) || (e && !['door', 'event', 'spot', 'home'].includes(e.kind)) || this.wild.some((w) => w.x === x && w.y === y) || this.extra.some((n) => n.x === x && n.y === y && !n.ghost); },   // 데리고 다니는 생태몬은 길을 막지 않는다(좁은 길에서 갇히지 않게)

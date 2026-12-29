@@ -400,3 +400,16 @@ body.bigtext .talk{font-size:24px;line-height:1.55}body.bigtext .pick button{fon
 #mineInfo:before{right:10px;top:-17px;transform:scaleX(-1) rotate(18deg) scale(.85)}#mineInfo:after{right:-4px;transform:scaleX(-1) rotate(-28deg)}
 @media(max-height:480px){#foeInfo,#mineInfo{padding:6px 14px 6px!important}}
 .title .btn.sm{font-size:15px!important;min-height:40px!important;padding:6px 12px!important;opacity:.92}
+/* 손가락으로 누르기 쉽게(t81.py가 잰다): 작은 단추의 높이를 키운다 */
+.gdbar .ty{min-height:44px;min-width:46px;justify-content:center}.gdbar{gap:6px!important}
+@media(pointer:coarse){.sheet>header .btn{min-height:48px}.gmenu .ghint,.gmenu .gwide{min-height:44px!important}}
+@media(pointer:coarse) and (max-height:480px){.gdbar .ty{font-size:15px!important;padding:4px 9px!important;min-width:40px;min-height:42px}}
+/* 지도(열여섯 고장) */
+.gmap2{border-style:solid;border-width:0;border-image:url(img/u_gpanellarge.webp) 90 110 90 110 fill/45px 55px stretch;padding:26px 34px 16px}
+.gm2{display:flex;gap:10px;height:calc(var(--vh)*62)}.gmk{position:relative;flex:1.9;background:#3b7fc4;border:3px solid #24303f;border-radius:10px;overflow:hidden}.gmk svg{position:absolute;inset:0;width:100%;height:100%}
+.gmk .land{fill:#86c46c;stroke:#cfe6a8;stroke-width:1.2;vector-effect:none}.gmk line{vector-effect:non-scaling-stroke;stroke-linecap:round}.gmk line.r{stroke:#5a3a1c;stroke-width:4;stroke-dasharray:1 8}.gmk line.s{stroke:#fff;stroke-width:3;stroke-dasharray:8 8}
+.gmb{position:absolute;transform:translate(-50%,-50%);min-width:58px;min-height:40px;padding:2px 10px;border:2px solid #24303f;border-radius:10px;background:#c3ccd2;color:#33414b;font-size:16px;font-weight:800;white-space:nowrap}.gmb.b{background:#ffe08a;color:#3a2a14}.gmb.cur{border-color:#e07a2a;box-shadow:0 0 0 3px #ffd27a}.gmb.on{background:#fffef6}
+.gms{flex:1;min-width:0;background:#fffdf4;border:2px solid #c9ad74;border-radius:10px;padding:8px 12px;overflow:auto}.gms h3{margin:0 0 6px;font-size:19px;color:#24420f}.gms h3 small{display:block;font-size:13px;color:#7a6a4a;font-weight:600}.gms p{margin:0 0 5px;font-size:15px;color:#8b8371;line-height:1.35;word-break:keep-all}.gms p.b{color:#3a2a14;font-weight:700}.gms i{font-style:normal;margin-right:5px;color:#6f8f3a}
+@media(max-height:480px){.gmap2{padding:14px 20px 8px}.gmap2 .gmaptop{font-size:13px;padding:1px 10px;margin-bottom:4px}.gm2{height:calc(var(--vh)*64)}.gmb{font-size:14px;min-width:50px!important;min-height:39px!important;padding:0 7px!important}.gms{padding:5px 9px}.gms h3{font-size:16px;margin-bottom:3px}.gms p{font-size:13px;margin-bottom:3px}.gmap2 .gmapkey{font-size:11px;margin-top:2px}}
+/* 고르기 창이 결정 단추를 가리지 않게(터치) */
+@media(pointer:coarse){body:not(.is-sheet) #layer>.pick{right:calc(calc(var(--vw)*0) + 190px)}}
