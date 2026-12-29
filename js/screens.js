@@ -92,7 +92,7 @@ async function mainMenu() {
     const s = sheet('차림표'); s.classList.add('gmenu'); s.w.append(el(`<p class="gintro">${esc(S.name)} · ${S.money}냥 · 증표 ${badges()}개</p>`)); const hint = el(`<button type="button" class="ghint"><b>다음에 어디 가지?</b><span>${esc(goalText() || '마음 가는 대로 둘러보자')}</span></button>`), nav = el('<nav class="gnav"></nav>'), home = el('<button type="button" class="gwide">처음 화면으로 <small>저장하고 처음 화면으로 돌아가요</small></button>'); s.w.append(hint, nav, home);
     const B = M.map(([k, t, d]) => { const b = el(`<button type="button" class="gtile"><i class="gic" ${k === 'party' ? `style="background-image:url(${U('img/i_sambe.webp')})"` : `data-ic="${k}"`}></i><span>${t}</span><small>${d}</small></button>`); nav.append(b); return { el: b }; });
     const i = await pick([{ el: hint }, ...B, { el: home }], { host: s, at: at || 1 }); s.end(); if (i < 0) return; at = i;
-    if (i === 0) { await questScreen(); continue; } const k = M[i - 1]?.[0];
+    if (i === 0) { if (window.Tutor && Tutor.on()) await Tutor.panel(); else await questScreen(); continue; } const k = M[i - 1]?.[0];
     if (k === 'dex') await dexScreen(); if (k === 'party') S.party.length ? await partyScreen() : toast('아직 함께하는 친구가 없어요.'); if (k === 'bag') await bagScreen(); if (k === 'map') await mapScreen(); if (k === 'journal') await questScreen(); if (k === 'explorer' && (await explorerScreen())) return; if (k === 'save') { save(); return; } if (k === 'settings') await optScreen();
     if (i === 9 && (await ask('저장하고 처음 화면으로 갈까요?'))) { save(true); location.reload(); return new Promise(() => {}); }
   }
