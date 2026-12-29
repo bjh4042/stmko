@@ -1,5 +1,6 @@
 // 화면 도구: 입력, 대화창, 고르기, 소리
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const nightHas = (n) => !!window.NIMG?.has(n) && (!window.PKE_ON || !!window.PKE_D); // 따로 있는 밤 그림(묶음 d를 다 읽은 뒤에만)
 const U = (q0) => { const tp = window.TMPP && /^img\/(bg_[a-z_]+|i_bd_[a-z]+)\.webp$/.exec(q0), p0 = tp && TMPP[tp[1]] ? 'img/' + TMPP[tp[1]] + '.webp' : q0, p = window.AL?.[p0] || p0; return window.PK?.[p] || window.PK?.[p0] || (window.PKE_ON && !window.PKE_OK && /^img\/e\d/.test(p) ? p.replace(/e(\d+)_\d(b?)\.webp/, (m, n, b) => 'm' + n + (b ? '_b' : '_f') + '.webp') : p); } // 묶음에 든 것은 묶음에서. 진화 그림 묶음이 아직 안 왔으면 잠깐 첫 단계 그림
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
