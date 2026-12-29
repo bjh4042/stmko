@@ -218,15 +218,18 @@ input[type=text]{border:0;border-radius:0;background:none;border-image:url(img/u
 @keyframes evoB{0%,60%{opacity:0;filter:brightness(6) saturate(0)}80%{opacity:1;filter:brightness(6) saturate(0)}100%{opacity:1;filter:none}}
 @keyframes evoR{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(4)}}
 .talk{z-index:5}
+/* 틀 그림 조각 사이로 비치는 세로 실선 막기: 조각 경계 밑에 같은 종이빛을 깐다(12-29) */
+#menuBtn{background:linear-gradient(#fce7c1,#fce7c1) no-repeat 14px 14px/calc(100% - 28px) calc(100% - 28px);background-origin:border-box}
+.talk,#bbox{background:linear-gradient(#faebc9,#faebc9) no-repeat 30px 30px/calc(100% - 50px) calc(100% - 48px);background-origin:border-box}
 .info .tys .ty{font-size:16px;font-weight:700;padding:2px 12px;border:2px solid #fff8;box-shadow:0 1px 0 #0003}@media(max-width:640px){.info .tys .ty{font-size:13px;padding:1px 8px}}
 
 .info .bd{display:flex;align-items:center;gap:6px;margin-top:4px}.info .bd small{font-size:11px;color:#a04a6a;font-weight:700;white-space:nowrap}.info .bd span{flex:1;height:8px;border-radius:5px;background:#ecd9d2;border:1px solid #b06a84;overflow:hidden}.info .bd i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9db8,#ff6f9c);transition:width .6s}.info .bd i.f{background:linear-gradient(90deg,#ffb84d,#ff6f9c);box-shadow:0 0 6px #ffd27a}#foe.glad img{animation:glad .45s}@keyframes glad{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}70%{transform:translateY(-4px)}}
 
 .opn{position:absolute;inset:0;z-index:40;background:#e4f5ed;display:grid;grid-template-rows:1fr auto;font-weight:700;color:var(--ink)}
 .opn-stage{position:relative;overflow:hidden;background:linear-gradient(#dff3ea 0 70%,#80c9b3 70% 80%,#68b39f 80% 92%,#519985 92%)}
-.opn-well{position:absolute;left:12%;bottom:3%;width:42%;height:92%;display:grid;place-items:end center}
+.opn-well{position:absolute;left:12%;bottom:3%;width:42%;height:92%;display:grid;grid-template:100%/100%;place-items:end center}
 .opn-well:before{content:'';position:absolute;left:50%;bottom:1%;width:70%;height:11%;transform:translateX(-50%);border:4px solid #82cbb6;border-radius:50%;background:#c9eddf}
-.opn-well img{position:relative;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 0 #0002)}.opn-well img.in{animation:opnin .35s}
+.opn-well img{position:relative;bottom:5.5%;max-width:100%;max-height:92%;object-fit:contain;filter:drop-shadow(0 6px 0 #0002)}.opn-well img.in{animation:opnin .35s}
 @keyframes opnin{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
 .opn-menu{position:absolute;right:10%;top:22%;width:min(30%,300px);padding:12px;border:4px solid var(--ink);border-radius:16px;background:var(--paper);box-shadow:0 5px 0 #0002;display:grid;gap:8px}
 .opn-menu button{position:relative;min-height:56px;padding:8px 12px 8px 38px;border:0;border-radius:10px;background:transparent;text-align:left;font-size:22px;font-weight:800;color:var(--ink)}
