@@ -441,3 +441,4 @@ body.bigtext .talk{font-size:24px;line-height:1.55}body.bigtext .pick button{fon
 #battle #foeInfo .pb{left:calc(var(--u)*-1);top:calc(100% + var(--u)*.9);border-radius:0 99px 99px 0}#battle #mineInfo .pb{right:calc(100% + var(--u)*1.4);bottom:calc(var(--u)*.6);border-radius:99px 0 0 99px}
 #battle #bmsg#bmsg,#battle #bcmd#bcmd,#battle #bbox:has(.mv)::before,#battle .info.info{background:linear-gradient(#f9ebca,#f9ebca) center/calc(100% - var(--u)*4) calc(100% - var(--u)*4) no-repeat}#battle #bbox:has(.mv) #bcmd#bcmd{background:none}
 @media(pointer:coarse) and (max-height:480px) and (max-width:720px){.gdtop{flex-wrap:wrap;gap:4px}.gdbar{flex:1 1 100%}.gdbar .ty{min-width:40px!important;min-height:40px}.gdbar .ty .tyi{display:none}}
+.grow3:has(figure:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}.grow3:has(figure:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}.grow3:has(figure:nth-child(4)) figcaption{font-size:12px}

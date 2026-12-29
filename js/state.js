@@ -6,17 +6,18 @@ const STAT = { hp: '체력', str: '힘', def: '단단함', spi: '기운', res: '
 const SAVE = 'eco-kr-save-', rnd = Math.random;
 // 진화: 친구마다 sg(0부터)가 자란 단계다. nameOf·baseOf·pic은 계통 이름(1단계)이나 친구(자란 단계)를 받는다
 const stOf = (x) => (typeof x === 'string' ? MON[x].stages[0] : MON[x.f].stages[x.sg || 0]), nameOf = (x) => stOf(x).name, baseOf = (x) => stOf(x).base;
-const sgAt = (f, lv) => { let g = 0; const st = MON[f].stages; while (st[g + 1] && st[g].evolve && lv >= st[g].evolve.favorite) g++; return g; };
+const sgAt = (f, lv, wild) => { let g = 0; const st = MON[f].stages; while (st[g].evolve && lv >= st[g].evolve.favorite) { const w = st[g].evolve.ways; if (w && wild) break; g = w ? w[lv % w.length].to : g + 1; } return g; }; // 조건이 있어야 자라는 마지막 모습은 들판에서 바로 만나지 않는다
+const tyOf = (m) => stOf(m).type || MON[m.f].type, suOf = (m) => (stOf(m).type ? stOf(m).subType : MON[m.f].subType); // 갈림길로 자란 친구는 속성이 달라진다
 const pic = (x, s) => { const f = typeof x === 'string' ? x : x.f, g = typeof x === 'string' ? 0 : x.sg || 0, no = (window.TMPM && TMPM[MON[f].no]) || MON[f].no; return g && s !== 'w' ? U(`img/e${no}_${g + 1}${s === 'b' ? 'b' : ''}.webp`) : U(`img/m${no}_${s}.webp`); }; // TMPM: 그림이 아직 없는 계통은 같은 속성의 앞 계통 그림을 잠깐 빌린다(nation_spec.js)
 const SZ = { 소: '소형', 중: '중형', 대: '대형' }, sizeOf = (x) => stOf(x).size, isMyth = (x) => ['전설', '신화'].includes(MON[typeof x === 'string' ? x : x.f].cls); // 전설·신화급은 몸집·속성과 상관없이 길잡이 기술을 모두 배운다(사용자 12-26 11:49). // 몸집(tools/sizes.py)
 const TYIC = { 햇살: 'sun', 숲: 'forest', 꽃: 'flower', 민물: 'fresh', 바다: 'sea', 흙돌: 'rock', 하늘: 'sky', 밤: 'night', 얼음: 'ice', 가시: 'thorn', 기본: 'basic' };
 const tyTag = (t) => `<span class="ty" style="background:${TYPE[t]}">${TYIC[t] ? `<img class="tyi" src="${U(`img/i_t_${TYIC[t]}.webp`)}" alt="">` : ''}${t}</span>`;
 let S = null, uid = 1;
 const maxHp = (m) => R.statAt(baseOf(m).hp, m.lv, true);
-const learnAt = (f, lv) => MON[f].learn.filter((l) => l.level === lv).map((l) => l.move);
-function makeMon(f, lv) {
-  const mv = MON[f].learn.filter((l) => l.level <= lv).map((l) => l.move); const keep = mv.length > 4 ? [...mv.filter((x) => MOVE[x].kind !== '보조' || MOVE[x].type !== '기본')].slice(-4) : mv; for (const x of [...mv].reverse()) if (keep.length < 4 && !keep.includes(x)) keep.unshift(x);
-  const m = { id: uid++, f, lv, sg: sgAt(f, lv), exp: lv ** 3, st: null, mv: keep.map((id) => ({ id, pp: MOVE[id].pp })) }; m.hp = maxHp(m); return m;
+const learnAt = (x, lv) => { const f = typeof x === 'string' ? x : x.f, mv = stOf(x).moves || {}; return MON[f].learn.filter((l) => l.level === lv).map((l) => mv[l.move] || l.move); };
+function makeMon(f, lv, wild) {
+  const sg = sgAt(f, lv, wild), ch = MON[f].stages[sg].moves || {}, mv = MON[f].learn.filter((l) => l.level <= lv).map((l) => ch[l.move] || l.move); const keep = mv.length > 4 ? [...mv.filter((x) => MOVE[x].kind !== '보조' || MOVE[x].type !== '기본')].slice(-4) : mv; for (const x of [...mv].reverse()) if (keep.length < 4 && !keep.includes(x)) keep.unshift(x);
+  const m = { id: uid++, f, lv, sg, exp: lv ** 3, st: null, mv: keep.map((id) => ({ id, pp: MOVE[id].pp })) }; m.hp = maxHp(m); return m;
 }
 // 전에 만난 친구도 레벨 3의 첫 보조 기술을 알게 한다
 // 비생물 생태몬은 게임에서 뺐다(사용자 12-30). 전에 사귄 친구는 레벨 그대로 닮은 생물 친구로 바꾸고, 사라진 기술은 배울 수 있는 기술로 채운다

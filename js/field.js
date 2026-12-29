@@ -72,7 +72,7 @@ const Field = {
   async meet(w) {
     this.turnTo(w); w.face = OPP[this.p.face]; w.hold = 1; seen(w.f, 1); const n = nameOf(w.f); await say('', `${josa(n, '이', '가')} 이쪽을 본다. (레벨 ${w.lv})`, { keep: true }); const has = Object.keys(S.bag).some((k) => ITEM[k]?.kind === 'pouch');
     const c = await pick(['겨루기', { html: '복쌈지 펼치기', off: has ? '' : '복쌈지가 없어요.' }, '그냥 가기']); closeTalk(); w.hold = 0; if (c < 0 || c === 2) { w.wait = 3; return; }
-    if (!alive()) { toast('친구들이 모두 지쳤어요. 쉼터에 가 볼까요?'); return; } const m = makeMon(w.f, w.lv); if (c === 1) Battle.quick = 1; const r = await Battle.start([m], { kind: 'wild', map: this.map.id }); this.wild = this.wild.filter((q) => q !== w); this.next = 8; await Story.after(r); save(true);
+    if (!alive()) { toast('친구들이 모두 지쳤어요. 쉼터에 가 볼까요?'); return; } const m = makeMon(w.f, w.lv, 1); if (c === 1) Battle.quick = 1; const r = await Battle.start([m], { kind: 'wild', map: this.map.id }); this.wild = this.wild.filter((q) => q !== w); this.next = 8; await Story.after(r); save(true);
   },
   async walk(o, path, ms = 190) { for (const d of path) { o.face = d; const [a, b] = VEC[d]; const sx = o.px, sy = o.py; o.x += a; o.y += b; o.foot = (o.foot || 0) + 1; o.mv = 1; const t0 = performance.now(); await new Promise((r) => { const f = () => { const t = Math.min(1, (performance.now() - t0) / ms); o.px = sx + (o.x * T - sx) * t; o.py = sy + (o.y * T - sy) * t; t < 1 ? requestAnimationFrame(f) : r(); }; f(); }); o.mv = 0; } },
   // 나를 뺀 사람과 생태몬은 건물 뒤와 내 자리를 비켜 간다. 길이 없을 때만 차례로 풀어 준다. 가구와 막힌 칸은 끝까지 지나가지 않는다

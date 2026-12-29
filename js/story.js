@@ -140,9 +140,11 @@ async function puzzleScreen(P) {
 }
 
 // 진화: 겨루기가 끝난 뒤, 자랄 레벨이 된 친구가 다음 모습으로 자란다(고향에서는 favorite 레벨)
-async function evolveAll() { for (const m of S.party) { const st = MON[m.f].stages; while (st[(m.sg || 0) + 1] && st[m.sg || 0].evolve && m.lv >= st[m.sg || 0].evolve.favorite) await evolveOne(m); } }
-async function evolveOne(m) {
-  const old = nameOf(m), o1 = maxHp(m), a = pic(m, 'f'); m.sg = (m.sg || 0) + 1; const b = pic(m, 'f'); await loadImg(b).catch?.(() => 0);
+// 조건: 조각(item)을 쓰거나, 때(밤·낮·비)나 곳(maps)이 맞는 자리에서 겨루기를 마치면 자란다. 갈림길은 먼저 맞는 길로
+function growWay(m, item) { const e = stOf(m).evolve; if (!e || m.lv < e.favorite) return null; if (!e.ways) return item ? null : { to: (m.sg || 0) + 1 }; if (item) return e.ways.find((w) => w.item === item) || null; const id = Field.map?.id, dk = Sky.dark(id) > .5, k = Sky.outdoor(id) ? Sky.now(id).k : ''; return e.ways.find((w) => (w.when === 'night' && dk) || (w.when === 'day' && !dk) || (w.when === 'rain' && ['rain', 'heavy'].includes(k)) || w.maps?.includes(id)) || null; }
+async function evolveAll() { for (const m of S.party) { let w; while ((w = growWay(m))) await evolveOne(m, w.to); const e = stOf(m).evolve; if (e?.ways && m.lv >= e.favorite && m.lv <= e.favorite + 1) toast(`${josa(nameOf(m), '이', '가')} 무언가를 기다리는 것 같아요. 친구 화면에서 자라는 방법을 볼 수 있어요.`, 3200); } }
+async function evolveOne(m, to) {
+  const old = nameOf(m), o1 = maxHp(m), a = pic(m, 'f'); const ty0 = tyOf(m); m.sg = to ?? (m.sg || 0) + 1; const b = pic(m, 'f'); await loadImg(b).catch?.(() => 0);
   const v = el(`<div class="evo"><div class="ring"></div><img class="a" src="${a}" alt=""><img class="b" src="${b}" alt=""></div>`); $('#layer').append(v); Sound.fx('power'); await say('', `어라? ${josa(old, '이', '가')} 빛나기 시작했다!`, { keep: true }); v.classList.add('go'); await wait(OPT.fast ? 200 : 2300); closeTalk(); Sound.fx('evo');
-  m.hp = Math.max(1, m.hp + maxHp(m) - o1); v.classList.add('done'); await say('', `${josa(old, '이', '가')} ${josa(nameOf(m), '으로', '로')} 자랐다! 몸집이 커지고 힘도 세졌다.`); v.remove(); save(true);
+  m.hp = Math.max(1, m.hp + maxHp(m) - o1); v.classList.add('done'); await say('', `${josa(old, '이', '가')} ${josa(nameOf(m), '으로', '로')} 자랐다! 몸집이 커지고 힘도 세졌다.`); v.remove(); if (tyOf(m) !== ty0) { await say('', `${josa(nameOf(m), '은', '는')} 이제 ${tyOf(m)} 속성이다!`); const id = Object.values(stOf(m).moves || {}).filter((x) => MOVE[x].kind !== '보조' && MON[m.f].learn.some((l) => l.level <= m.lv && stOf(m).moves[l.move] === x)).sort((a, c) => MOVE[c].power - MOVE[a].power)[0]; if (id) await learnMove(m, id); } save(true);
 }
