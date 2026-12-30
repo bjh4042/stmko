@@ -456,7 +456,7 @@ body.bigtext .talk{font-size:24px;line-height:1.55}body.bigtext .pick button{fon
 .gmapkey i.w{border-top:4px dotted #0f6f9c}
 
 /* 첫머리 이야기 */
-.pro{position:absolute;inset:0;overflow:hidden;background:#14110f}.pro i{position:absolute;inset:-3%;background:center 40%/cover;animation:fadein 1s,propan 16s ease-out both}.pro .btn{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));pointer-events:auto;z-index:3;width:auto;min-height:44px;padding:6px 18px}
+.pro{position:absolute;inset:0;overflow:hidden;background:#14110f}.pro i{position:absolute;inset:-3%;background:center 12%/cover;animation:fadein 1s,propan 16s ease-out both}.pro .btn{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));pointer-events:auto;z-index:3;width:auto;min-height:44px;padding:6px 18px}
 @keyframes propan{from{transform:scale(1)}to{transform:scale(1.05)}}@media(prefers-reduced-motion:reduce){.pro i{animation:none}}
 /* 첫 화면: 가운데 두 주인공을 가리지 않게 단추를 맨 아래 한 줄로(사용자 12-30 20:12) */
 .title,.touch .title{padding:max(10px,calc(var(--vh)*2)) 14px max(8px,calc(var(--vh)*1.6));background-position:center 20%}.title h1 img{max-height:calc(var(--vh)*21);width:auto;max-width:calc(var(--vw)*60)}

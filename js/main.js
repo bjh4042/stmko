@@ -15,7 +15,7 @@ async function titleScreen() {
 async function avatarStage() { const v = el('<div class="opn"><div class="opn-stage"><div class="opn-well"><img alt=""></div><div class="opn-menu"></div></div><div class="opn-talk"><p>생태 수첩을 처음 펼쳤어요. 나는 어떤 모습인가요?</p></div></div>'); $('#layer').append(v); const im = $('.opn-well img', v), show = (n) => { im.src = U(`img/t_${n ? 'girl' : 'boy'}.webp`); im.classList.remove('in'); void im.offsetWidth; im.classList.add('in'); }; show(0); const c = await pick([{ html: '남자아이' }, { html: '여자아이' }], { host: v, into: $('.opn-menu', v), cancel: false, focus: show }); v.remove(); return c ? 'girl' : 'boy'; }
 async function nameBox(k, line, def, names) { const v = el(`<div class="opn name"><div class="opn-card"><img alt="" src="${U(`img/t_${k}.webp`)}"><div><label>별명 <input type="text" maxlength="6" value="${esc(def)}" aria-label="별명"></label><small>진짜 이름 말고 별명을 써요. (여섯 글자까지)</small></div><button type="button" class="btn ok">정했어요</button></div><div class="opn-names">${names.map((n) => `<button type="button">${n}</button>`).join('')}</div><div class="opn-talk"><p>${line}</p></div></div>`); $('#layer').append(v); const i = $('input', v); setTimeout(() => i.select(), 60); v.querySelectorAll('.opn-names button').forEach((b) => b.addEventListener('click', () => { i.value = b.textContent; Sound.fx?.('move'); })); const r = await new Promise((r) => { const go = () => { const t = i.value.trim().slice(0, 6); if (!t) return toast('별명을 적어 주세요.'); off(); r(t); }; const off = push((k) => k === 'A' && go()); $('.ok', v).addEventListener('click', go); }); i.blur(); v.remove(); return r; }
 // 첫머리 이야기(사용자 12-30 20:11): 새로 시작하면 난이도를 고른 뒤, 캐릭터를 만들기 전에 나온다. 말하는 사람 없이 이 땅과 생태몬이 사는 곳을 보여 준다.
-// 그림 속 생태몬은 모두 게임에 있는 그림을 그대로 얹은 것이다(game/intro_art.py). 새로 그려 넣지 않는다.
+// 그림 속 생태몬은 모두 게임에 있는 생태몬이다(온 나라에서 만나는 생태몬과 전설만). 그림은 intro_art.py
 const PROLOGUE = [
   ['pro1', ['2026년, 대한민국.', '산줄기에서 흘러내린 물이 강이 되어 들을 적시고, 섬이 많은 바다로 흘러간다.']],
   ['pro2', ['이 땅의 산과 강, 들과 바다에는 신비한 생명이 산다.', '사람들은 이들을 ‘생태몬’이라고 부른다.', '생태몬은 저마다 사는 곳을 닮았다. 그래서 고장마다 만나는 생태몬도 다르다.']],
@@ -25,7 +25,7 @@ const PROLOGUE = [
 async function prologue() {
   await fade(true); const v = el('<div class="pro"><button type="button" class="btn sm">건너뛰기</button></div>'); $('#layer').append(v); document.body.classList.add('is-sheet'); PROLOGUE.forEach(([n]) => { new Image().src = U(`img/art_${n}.webp`); });
   let stop = false; const b = $('button', v); const it = setInterval(() => { if (stop) Input.stack.at(-1)?.('A'); }, 40); b.addEventListener('click', (e) => { e.stopPropagation(); stop = true; b.remove(); }); await fade(false);
-  for (const [n, L] of PROLOGUE) { if (stop) break; const old = $('i', v), i = el(`<i style="background-image:url(${U(`img/art_${n}.webp`)})"></i>`); b.before(i); setTimeout(() => old?.remove(), 1100); await wait(stop ? 0 : 700); for (const t of L) { if (stop) break; await say('', t); } }
+  for (const [n, L] of PROLOGUE) { if (stop) break; const old = $('i', v), i = el(`<i style="background-image:url(${U(`img/art_${n}.webp`)})${GS.h < 480 ? `;background-position:center ${{ pro2: 38, pro4: 66, pro5: 28 }[n] || 12}%` : ''}"></i>`); b.before(i); setTimeout(() => old?.remove(), 1100); await wait(stop ? 0 : 700); for (const t of L) { if (stop) break; await say('', t); } }
   clearInterval(it); await fade(true); v.remove(); document.body.classList.remove('is-sheet'); await fade(false);
 }
 async function setup(slot) {

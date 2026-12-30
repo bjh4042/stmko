@@ -35,8 +35,8 @@ const Live = {
   roam(F, e, dt) {
     if (e.hx == null) { e.hx = e.x; e.hy = e.y; e.wt = 1 + rnd() * 3; }
     if (e.mv) { const sp = 1.5 * T * dt, tx = e.x * T, ty = e.y * T, dx = tx - e.px, dy = ty - e.py; if (Math.abs(dx) + Math.abs(dy) <= sp) { e.px = tx; e.py = ty; e.mv = 0; } else { e.px += Math.sign(dx) * sp; e.py += Math.sign(dy) * sp; } return; }
-    const p = F.p; if (Math.abs(p.x - e.x) + Math.abs(p.y - e.y) <= 1) return; e.wt -= dt; if (e.wt > 0) return; e.wt = 1.4 + rnd() * 4.5; const d = DIRS[(rnd() * 4) | 0], [a, b] = VEC[d], x = e.x + a, y = e.y + b; e.face = d;
-    if (Math.abs(x - e.hx) > e.roam || Math.abs(y - e.hy) > e.roam || !'.,'.includes(F.tile(x, y)) || F.blocked(x, y) || (p.x === x && p.y === y) || (p.mv && Math.abs(p.x - x) + Math.abs(p.y - y) <= 1) || F.map.warps.some((w) => w.cells.some(([i, j]) => Math.abs(i - x) + Math.abs(j - y) <= 1))) return;
+    const p = F.p; if (Math.abs(p.x - e.x) + Math.abs(p.y - e.y) <= 2) return; e.wt -= dt; if (e.wt > 0) return; e.wt = 1.4 + rnd() * 4.5; const d = DIRS[(rnd() * 4) | 0], [a, b] = VEC[d], x = e.x + a, y = e.y + b; e.face = d;
+    if (Math.abs(x - e.hx) > e.roam || Math.abs(y - e.hy) > e.roam || !'.,'.includes(F.tile(x, y)) || F.blocked(x, y) || F.monAt(x, y) || (p.x === x && p.y === y) || (p.mv && Math.abs(p.x - x) + Math.abs(p.y - y) <= 1) || F.map.warps.some((w) => w.cells.some(([i, j]) => Math.abs(i - x) + Math.abs(j - y) <= 1))) return;
     e.x = x; e.y = y; e.mv = 1; e.foot = (e.foot || 0) + 1;
   },
   layer(F, L, g) { const tr = this.train; if (!tr || tr.st === 'wait') return; const c = this.cfg(F).train, i = img(U('img/o_train.webp')); if (!i.width) return; const w = DATA.layers.size.train.w, h = w * i.height / i.width, y = (c.y + 2) * T - 8, bob = tr.v > 5 ? Math.sin(F.t * 22) * .6 : 0; L.push([y - 20, () => { g.fillStyle = '#1a241c40'; g.fillRect(tr.x + 6, y - 6, w - 12, 8); g.drawImage(i, tr.x, y - h + bob, w, h); }]); },
