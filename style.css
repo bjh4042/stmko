@@ -463,3 +463,4 @@ body.bigtext .talk{font-size:24px;line-height:1.55}body.bigtext .pick button{fon
 .title .go,.touch .title .go{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:min(1080px,calc(var(--vw)*97));margin-top:auto;margin-bottom:6px}.title .go .btn,.touch .title .go .btn{width:auto;min-height:50px!important;padding:8px 20px!important;font-size:clamp(15px,calc(var(--vw)*1.9),20px)!important}.title .go .btn.sm{font-size:clamp(13px,calc(var(--vw)*1.6),16px)!important;padding:8px 14px!important}
 .title>p{font-size:12px;padding:2px 12px}.pc .title .go{width:min(1080px,calc(calc(var(--vw)*97)/var(--z)))}
 @media(max-height:480px){.title .go .btn,.touch .title .go .btn{min-height:44px!important;padding:4px 16px!important}.title>p{font-size:10px;padding:1px 10px}.title .go,.touch .title .go{margin-bottom:3px}}
+@keyframes prodown{from{background-position:center 6%}to{background-position:center 64%}}

@@ -25,7 +25,7 @@ const PROLOGUE = [
 async function prologue() {
   await fade(true); const v = el('<div class="pro"><button type="button" class="btn sm">건너뛰기</button></div>'); $('#layer').append(v); document.body.classList.add('is-sheet'); PROLOGUE.forEach(([n]) => { new Image().src = U(`img/art_${n}.webp`); });
   let stop = false; const b = $('button', v); const it = setInterval(() => { if (stop) Input.stack.at(-1)?.('A'); }, 40); b.addEventListener('click', (e) => { e.stopPropagation(); stop = true; b.remove(); }); await fade(false);
-  for (const [n, L] of PROLOGUE) { if (stop) break; const old = $('i', v), i = el(`<i style="background-image:url(${U(`img/art_${n}.webp`)})${GS.h < 480 ? `;background-position:center ${{ pro2: 38, pro4: 66, pro5: 28 }[n] || 12}%` : ''}"></i>`); b.before(i); setTimeout(() => old?.remove(), 1100); await wait(stop ? 0 : 700); for (const t of L) { if (stop) break; await say('', t); } }
+  for (const [n, L] of PROLOGUE) { if (stop) break; const old = $('i', v), i = el(`<i style="background-image:url(${U(`img/art_${n}.webp`)})${GS.h < 480 ? (n === 'pro4' ? ';animation:fadein 1s,prodown 5s ease-in-out 1s both' : `;background-position:center ${n === 'pro2' ? 27 : 10}%`) : ''}"></i>`); b.before(i); setTimeout(() => old?.remove(), 1100); await wait(stop ? 0 : 700); for (const t of L) { if (stop) break; await say('', t); } }
   clearInterval(it); await fade(true); v.remove(); document.body.classList.remove('is-sheet'); await fade(false);
 }
 async function setup(slot) {
