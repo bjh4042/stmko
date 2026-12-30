@@ -15,24 +15,19 @@ const Tutor = {
     if (k === 'tut_battle') return '겨루기에서 기술을 골라 써 보자';
     if (k === 'tut_heal') return `회복 센터(하트 간판)에서 쉬어 가자. ${this.where(/heal$/)}`;
     if (k === 'tut_shop') return `상점(장바구니 간판)에 들러 보자. ${this.where(/(mart|shop)$/)}`;
-    return '마을 밖 풀숲을 걸어 생태몬을 만나면 ‘인연 맺기’를 골라 보자';
+    return '풀숲에서 생태몬을 만나 ‘인연 맺기’로 교감한 뒤 쌈지를 펼쳐 보자';
   },
   goal(base) { if (!this.on()) return base; const h = this.hint(); return h ? `길잡이 ${this.count()}/${this.STEPS.length} · ${h}` : base; },
   async offer(who) {
-    if (F('tut_asked')) return; setF('tut_asked'); await say(who, '모험이 처음이니? 겨루기, 인연 맺기, 회복 센터, 상점까지 하나씩 알려 주는 길잡이가 있단다. 끝까지 마치면 선물도 줄게.', { face: faceOf(who), keep: true });
+    if (F('tut_asked')) return; setF('tut_asked'); await say(who, '모험이 처음이니? 하나씩 알려 줄까? 끝까지 마치면 선물도 있단다.', { face: faceOf(who), keep: true });
     const c = await pick(['길잡이를 따라 한다', '건너뛴다'], { cancel: false }); closeTalk();
     if (c === 1) { setF('tut_skip'); return say(who, '그래, 이미 잘 아는구나. 그럼 바로 시작하자.', { face: faceOf(who) }); }
     setF('tut_on'); const f = { face: faceOf(who) };
-    await say(who, '먼저 겨루기야. ‘기술’을 고르면 함께하는 친구가 기술을 써. 기술마다 속성이 있어서, 상대 속성에 잘 듣는 기술은 힘이 더 세지.', f);
-    await say(who, '친구가 지치면 ‘교대’로 다른 친구를 내보내고, ‘도구’로 기운을 채워 줄 수 있어. 기술은 쓸 수 있는 횟수가 정해져 있으니 아껴 쓰렴.', f);
-    await say(who, '이제 직접 해 보자. 져도 괜찮으니 기술을 골라 써 봐.', f);
+    await say(who, '아래에서 ‘기술’을 골라 봐. ‘유리’라고 적힌 기술이 더 잘 들어. 져도 괜찮아!', f);
   },
   async brief(who) {
     if (!this.on() || F('tut_brief')) return; setF('tut_brief', 'tut_battle'); const f = { face: faceOf(who) };
-    await say(who, '잘했어! 다음은 인연 맺기야. 마을 밖 풀숲을 걷다 보면 생태몬을 만나. 그때 ‘인연 맺기’를 고르고 쌈지를 펼치면 친구가 될 수 있어.', f);
-    await say(who, '겨루기로 상대 기운을 조금 덜어 낸 뒤에 쌈지를 펼치면 더 잘 돼. 억지로 붙잡는 게 아니라 마음을 여는 거란다.', f);
-    await say(who, '친구들이 지치면 마을의 회복 센터나 길가의 생태 쉼터에서 쉬어 가렴. 쌈지와 먹을거리는 상점에서 살 수 있어.', f);
-    await say(who, '화면 위 ‘할 일’에 길잡이가 차례로 뜰 거야. 그만두고 싶으면 차림표의 ‘다음에 어디 가지?’를 누르면 돼.', f); Field.goal?.();
+    await say(who, '마을 밖 풀숲에서 생태몬을 만나면 ‘인연 맺기’를 골라 봐. 다음에 할 일은 화면 위에 늘 적혀 있어.', f); Field.goal?.();
   },
   mark(k) { if (!this.on() || F(k)) return; setF(k); Sound.fx('notify'); if (this.STEPS.every(([s]) => F(s))) return this.finish(); toast(`길잡이 ${this.count()}/${this.STEPS.length} 완료!`, 2200); Field.goal?.(); save(true); },
   finish() { setF('tut_done'); const r = this.REWARD; Object.entries(r.items).forEach(([k, n]) => give(k, n)); S.money += r.money; Sound.fx('item'); toast(`길잡이를 모두 마쳤어요! 선물: ${Object.entries(r.items).map(([k, n]) => `${k} ${n}개`).join(', ')}, ${won(r.money)}`, 4200); Field.goal?.(); save(true); },

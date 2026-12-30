@@ -35,7 +35,7 @@ const Gear = (() => {
   }
 
   // 생태폰: 길에서 겨루어 이긴 사람과 번호를 주고받는다. 전화를 걸 수 있고, 가끔 다시 겨루자는 전화가 온다.
-  const CHAT = ['여보세요? 요즘 물가에 잠자리가 부쩍 많아졌어. 너도 봤니?', '아, 너구나! 내 친구가 너랑 다시 겨루고 싶대. 조금만 더 연습하고 연락할게.', '오늘 바람이 좋더라. 들에서 처음 보는 생태몬을 봤어!', '행동대원들 이야기 들었어? 네 덕분에 우리 고장이 조용해졌대. 고마워!', '생태 수첩은 얼마나 채웠어? 나는 우리 동네 친구를 거의 다 만났어.'];
+  const CHAT = ['여보세요? 요즘 물가에 대모날개가 부쩍 많아졌어. 너도 봤니?', '아, 너구나! 내 친구가 너랑 다시 겨루고 싶대. 조금만 더 연습하고 연락할게.', '오늘 바람이 좋더라. 들에서 처음 보는 생태몬을 봤어!', '행동대원들 이야기 들었어? 네 덕분에 우리 고장이 조용해졌대. 고마워!', '생태 수첩은 얼마나 채웠어? 나는 우리 동네 친구를 거의 다 만났어.'];
   const WAIT = 8 * 60e3, okId = (id) => { const t = TR[id]; return t && t.after && !t.leader && !/agent|guard|^yeoul$|^rival/.test(id); }, tel = () => (S.tel ||= {}), rec = (id) => (tel()[id] ||= { t: Date.now(), ready: 0 });
   const contacts = () => DATA.trainers.list.filter((t) => okId(t.id) && F('beat_' + t.id)).map((t) => ({ t, c: rec(t.id), place: MAPS[t.map]?.name || '' }));
   async function phone() {
