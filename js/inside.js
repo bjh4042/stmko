@@ -13,7 +13,6 @@ Object.assign(Story, {
     for (const [q, a, why] of QUIZ) { const o = shuffle(a); await say('선생님', q, { ...f, keep: true }); const i = await pick(o); closeTalk(); const ok = o[i] === a[0]; if (ok) n++; Sound.fx(ok ? 'ok' : 'error'); await say('선생님', (ok ? '맞았어요! ' : `아쉬워요. 답은 ‘${a[0]}’. `) + why, f); }
     if (n === 3 && !F('quiz_done')) { setF('quiz_done'); give('인절미', 2); Sound.fx('item'); await say('', '세 문제를 모두 맞혔다! 인절미 2개를 받았다.'); } else await say('선생님', n === 3 ? '모두 맞혔어요. 훌륭해요!' : `${n}문제를 맞혔어요. 또 도전해 봐요.`, f); save(true);
   },
-  async staff() { const f = { face: U('img/f_staff.webp') }; await say('역무원', '벚꽃역에 오신 걸 환영합니다. 지금은 선로를 점검하고 있어요.', f); await say('역무원', '점검이 끝나면 기차를 타고 다른 고장으로 갈 수 있을 거예요.', f); },
   async scope() {
     for (;;) { await say('', '망원경이다. 어디를 볼까?', { keep: true }); const i = await pick([...VIEW.map((v) => v[0] + (F('view_' + v[1]) ? ' ✓' : '')), '그만 본다']); closeTalk(); if (i < 0 || i > 3) return; setF('view_' + VIEW[i][1]); await say('', VIEW[i][2]); if (VIEW.every((v) => F('view_' + v[1])) && !F('view_all')) { setF('view_all'); await say('', '네 곳을 모두 살펴봤다. 안내원에게 말해 보자.'); return; } }
   },

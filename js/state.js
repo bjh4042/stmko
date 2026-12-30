@@ -32,14 +32,16 @@ function addMon(m) { seen(m.f, 2); if (S.party.length < 6) { S.party.push(m); re
 const healAll = () => S.party.concat(S.box).forEach((m) => { m.hp = maxHp(m); m.st = null; m.mv.forEach((x) => (x.pp = MOVE[x.id].pp)); });
 const give = (id, n = 1) => { S.bag[id] = (S.bag[id] || 0) + n; if (S.bag[id] <= 0) delete S.bag[id]; };
 const F = (k) => !!S.flags[k], setF = (...k) => k.forEach((x) => (S.flags[x] = 1));
-const RGN = { forest: 'gn', wetland: 'gn', field: 'gn', coast: 'gn', cave: 'gn', busan: 'busan', eulsuk: 'busan', igidae: 'busan', dokdo: 'busan', ulsan: 'ulsan', daesup: 'ulsan', bangudae: 'ulsan', gyeongju: 'gb', cheomseong: 'gb', gampo: 'gb' }, NLV = { gn: 3, busan: 11, ulsan: 14, gb: 18 }, TLV = [3, 8, 13, 18], BK = (r) => (r === 'gn' ? 'badge_gyeongnam' : 'badge_' + r);
-const lvShift = (map) => { const h = S && S.home, r = RGN[map]; if (!h || h === 'gn' || !r) return 0; const o = S.order || [h], i = o.indexOf(r); return TLV[Math.min(TLV.length - 1, i < 0 ? o.length : i)] - NLV[r]; };
+const RGN = { forest: 'gn', wetland: 'gn', field: 'gn', coast: 'gn', cave: 'gn', busan: 'busan', eulsuk: 'busan', igidae: 'busan', dokdo: 'gb', ulsan: 'ulsan', daesup: 'ulsan', bangudae: 'ulsan', gyeongju: 'gb', cheomseong: 'gb', gampo: 'gb' }, NLV = { gn: 3, busan: 11, ulsan: 14, gb: 18 }, TLV = [3, 8, 13, 18], BK = (r) => (r === 'gn' ? 'badge_gyeongnam' : 'badge_' + r);
+const lvShift = (map) => { const h = S && S.home, r = RGN[map]; if (!h || !r) return 0; const o = S.order || [h], i = o.indexOf(r); return TLV[Math.min(TLV.length - 1, i < 0 ? o.length : i)] - NLV[r]; };
 // 상대 레벨을 내 친구들 레벨에 맞춘다(사용자 12-27 13:41). 내가 많이 앞서면 따라 올라오고, 많이 뒤처지면 내려온다. k: 0 들판, 1 겨루는 사람, 2 지킴이
 // 고장 파일들이 끼워 넣는 판정(보이는가·반짝이는가·이미 겨뤘는가). 나중에 넣은 것부터 묻고, 답이 없으면(undefined) 앞의 것으로 넘어간다.
 const HOOK = { vis: [], spark: [], beaten: [] }, hookRun = (L, self, a) => { for (let i = L.length - 1; i >= 0; i--) { const r = L[i].apply(self, a); if (r !== undefined) return r; } };
 const myTop = () => { if (!(S && S.party && S.party.length)) return 0; const L = S.party.map((m) => m.lv).sort((a, b) => b - a).slice(0, 3); return Math.round((L[0] + L.reduce((a, b) => a + b, 0) / L.length) / 2); }; // 가장 센 친구와 앞 셋의 평균 사이(한 마리만 키운 아이에게 너무 세지 않게)
 const fitLv = (lv, k = 0) => { const t = myTop(); if (!t || !F('opening_done')) return lv; const j = k ? 0 : (Math.random() * 3) | 0, hi = t - [3, 2, 0][k] - j, lo = t + [1, 2, 3][k] - (j > 1 ? 1 : 0); return Math.max(2, Math.min(60, capNow() + (k === 2 ? 2 : 0), lv < hi ? hi : lv > lo ? lo : lv)); };
 const capNow = () => Math.min(60, 22 + 3 * badges()); // 증표 하나마다 3씩 더 자란다(사용자 확정)
+// 연구원의 첫인사: 어느 차례로 와도 맞게 지금까지 모은 조각 수로 말한다
+const PCS = () => (badges() ? `방위 조각을 ${badges()}개나 되찾았구나!` : '우리 고장부터 함께 지켜 보자!');
 const badges = () => (F('badge_gyeongnam') ? 1 : 0) + (F('badge_busan') ? 1 : 0) + (F('badge_ulsan') ? 1 : 0) + (F('badge_gb') ? 1 : 0) + (F('badge_dg') ? 1 : 0) + (F('badge_dj') ? 1 : 0) + (F('badge_sj') ? 1 : 0) + (window.NAT_ON && window.NSPEC ? NSPEC.filter((r) => F('badge_' + r.p)).length : 0);
 const alive = () => S.party.some((m) => m.hp > 0);
 const isNight = () => Sky.dark(window.Field?.map?.id || S.map) > .5;
@@ -51,7 +53,7 @@ const PEOPLE = Object.fromEntries(DATA.people.list.map((p) => [p.id, p]));
 const who = (w) => w.replace('{라이벌}', S.rival.name).replace('{나}', S.name);
 // 이름의 받침에 맞춘다: "{나}!" 같은 짧은 부름만 쓰므로 그대로 바꾼다
 const fill = (t) => t.replaceAll('{나}', S.name).replaceAll('{라이벌}', S.rival.name);
-const FACE = { 슬기: 'siyun', '도담 연구원': 'dodam', 보리: 'bori', '뱃사공 할아버지': 'grandpa', 여울: 'yeoul', 한결: 'hangyeol', '마을 어르신': 'elder', '바다 연구원': 'scientist', 행동대원: 'agent', '행동대원 1': 'agent', '행동대원 2': 'agent', '첫째 토막': 'v3', '둘째 토막': 'kid', '셋째 토막': 'v4', '곤충 관찰 학생': 'bug', 등산객: 'hiker', '화석 좋아하는 학생': 'fossil', 낚시꾼: 'angler', '새 관찰 학생': 'bird', '상점 주인': 'shop' };
+const FACE = { 슬기: 'siyun', '도담 연구원': 'dodam', 보리: 'bori', '뱃사공 할아버지': 'grandpa', 여울: 'yeoul', 한결: 'hangyeol', '마을 어르신': 'elder', '바다 연구원': 'scientist', 행동대원: 'agent', '행동대원 1': 'agent', '행동대원 2': 'agent', '첫째 토막': 'v3', '둘째 토막': 'kid', '셋째 토막': 'v4', '곤충 관찰 학생': 'bug', 등산객: 'hiker', '화석 좋아하는 학생': 'fossil', 소리찌꾼: 'angler', '하늘 관찰 학생': 'bird', '상점 주인': 'shop' };
 const rg = () => (S.gender === 'boy' ? 'girl' : 'boy'); // 라이벌은 고르지 않은 쪽 주인공 그림(옛 rboy·rgirl 그림은 보관)
 const faceOf = (w) => { const k = w === '{라이벌}' || w === S.rival.name ? rg() : w === '{나}' || w === S.name ? S.gender : FACE[w]; return k ? U(`img/f_${k}.webp`) : null; };
 

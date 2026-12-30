@@ -12,8 +12,8 @@
     if (!F('q_sea_on')) { setF('q_sea_on'); await say(n, e.text); await say(n, '나는 바다 속성 친구를 한 번도 가까이서 못 봤어. 함께 다니는 친구가 생기면 한번 들러 주겠니?'); return save(true); }
     const m = S.party.find((x) => typeOf(x).includes('바다')); if (!m) return say(n, '바다 속성 친구와 함께 오면 꼭 보여 주렴. 이기대 바닷가에 많이 산단다.'); await say(n, `어머, ${nameOf(fam(m))}! 짠 내음이 나는 것 같네. 나는 여기서 눈으로만 볼게.`); await reward('q_sea_done', 30, '식혜', 2, '3,000원과 식혜 2개를 받았다!'); });
   W('u_kid', async function (e, old) { const n = '울산 아이'; if (F('q_duel_done')) return say(n, '나도 크면 너처럼 친구들이랑 마음을 맞출 거야!');
-    if (!F('q_duel_on')) { setF('q_duel_on'); await old(); await say(n, '대숲을 산책하는 사람이랑 반구대 낚시꾼 아저씨가 울산에서 겨루기를 제일 잘한대. 두 사람 다 이기고 오면 이거 줄게!'); return save(true); }
-    const a = F('beat_u_walker'), b = F('beat_u_angler'); if (!a || !b) return say(n, `산책하는 사람 ${a ? '이김' : '아직'} · 낚시꾼 ${b ? '이김' : '아직'}. 힘내!`); await say(n, '진짜 둘 다 이겼어? 약속대로 이거 줄게!'); await reward('q_duel_done', 60, '색동쌈지', 1, '6,000원과 색동쌈지 1개를 받았다!'); });
+    if (!F('q_duel_on')) { setF('q_duel_on'); await old(); await say(n, '대숲을 산책하는 사람이랑 반구대 소리찌꾼 아저씨가 울산에서 겨루기를 제일 잘한대. 두 사람 다 이기고 오면 이거 줄게!'); return save(true); }
+    const a = F('beat_u_walker'), b = F('beat_u_angler'); if (!a || !b) return say(n, `산책하는 사람 ${a ? '이김' : '아직'} · 소리찌꾼 ${b ? '이김' : '아직'}. 힘내!`); await say(n, '진짜 둘 다 이겼어? 약속대로 이거 줄게!'); await reward('q_duel_done', 60, '색동쌈지', 1, '6,000원과 색동쌈지 1개를 받았다!'); });
   W('u_aunt', async function (e, old) { const n = '울산 아주머니'; if (F('q_word_done')) return say(n, '고운 우리말은 쓸수록 빛이 난단다.');
     if (!F('q_word_on')) { setF('q_word_on'); await old(); await say(n, '최현배 연구원님께 배운 고운 우리말 수수께끼를 내 볼까? 다시 말을 걸면 시작할게.'); return save(true); }
     for (const [q, a, ok] of WORDS) { await say(n, q, { keep: true }); const c = await pick(a, { cancel: false }); closeTalk(); if (c !== ok) { Sound.fx('status'); return say(n, `아쉽구나. 답은 ‘${a[ok]}’이란다. 처음부터 다시 해 보자.`); } Sound.fx('ok'); }
@@ -31,7 +31,7 @@
   const ql = window.questList; window.questList = function () { const q = ql(); const add = (open, kind, name, on, done, text, fin) => { if (F(on) || F(done)) q.push({ kind, name, text: F(done) ? fin : text(), done: F(done) }); };
     add('busan_open', '관찰 수첩', '을숙도의 세 친구', 'q_note_on', 'q_note_done', () => `을숙도에서 서로 다른 친구 만나기 ${Math.min(3, EUL())} / 3 → 부산 아이에게`, '부산 아이의 수첩을 채워 주었다.');
     add('busan_open', '보여 주기', '바다 내음 나는 친구', 'q_sea_on', 'q_sea_done', () => '바다 속성 친구와 함께 부산 아주머니를 찾아가자', '바다 친구를 보여 드렸다.');
-    add('ulsan_open', '겨루기 도전', '울산의 두 맞수', 'q_duel_on', 'q_duel_done', () => `산책하는 사람 ${F('beat_u_walker') ? '이김' : '아직'} · 낚시꾼 ${F('beat_u_angler') ? '이김' : '아직'}`, '두 사람을 모두 이겼다.');
+    add('ulsan_open', '겨루기 도전', '울산의 두 맞수', 'q_duel_on', 'q_duel_done', () => `산책하는 사람 ${F('beat_u_walker') ? '이김' : '아직'} · 소리찌꾼 ${F('beat_u_angler') ? '이김' : '아직'}`, '두 사람을 모두 이겼다.');
     add('ulsan_open', '수수께끼', '고운 우리말 셋', 'q_word_on', 'q_word_done', () => '울산 아주머니의 우리말 수수께끼를 풀자', '우리말 수수께끼를 모두 맞혔다.');
     add('gb_open', '밤 관찰', '첨성대의 별', 'q_star_on', 'q_star_done', () => (F('q_star_seen') ? '경주 아이에게 별 이야기를 들려주자' : '밤에 첨성대를 살펴보자'), '별 이야기를 들려주었다.');
     add('gb_open', '탐방 도장', '경주 탐방 수첩', 'q_stamp_on', 'q_stamp_done', () => `도장 ${stamps()} / 3 (경주역 앞 · 첨성대 · 감포 바닷가)`, '탐방 수첩을 다 채웠다.'); return q; };
@@ -49,7 +49,7 @@ Story.healer = async function () { await say('회복 센터 선생님', '어서 
 // 전통놀이 아이(사용자 12-27): 고장마다 놀이가 다르다. 놀이마당 안내판 곁에 서 있고, 처음 이기면 놀이 도장과 떡국 한 그릇(레벨 1)을 준다. 놀이는 mg.js, 자리는 pilot/tools/play.py
 { const PL = { play_gn: ['줄다리기하는 아이', 'tug', '줄다리기', 'kid', 'mugung'], play_bs: ['딱지 치는 아이', 'ddakji', '딱지치기', 'boykid', 'dalgona'], play_us: ['굴렁쇠 굴리는 아이', 'hoop', '굴렁쇠 굴리기', 'kid', 'guseul'], play_gb: ['널뛰는 아이', 'neol', '널뛰기', 'girl', 'rope'], play_dg: ['사방치기하는 아이', 'sabang', '사방치기', 'girl', 'ojing'] };
   window.PLAYKEYS = [...Object.keys(PL).map((id) => 'q_' + id), ...(window.PLAYKEYS || [])]; const stamps = () => PLAYKEYS.filter((k) => F(k + '_done')).length;
-  window.playWin = async function (n, key) { setF(key + '_done'); S.money += 40; give('떡국', 1); Sound.fx('item'); await say(n, '졌다! 약속대로 놀이 도장을 찍어 줄게. 놀이마당 떡국도 한 그릇 받아.'); await say('', `놀이 도장을 받았다. 지금까지 ${stamps()}개! 떡국 한 그릇과 4,000원도 받았다.`); await say('', '떡국은 가방에서 친구에게 먹이면 레벨이 1 오른다.'); save(true); };
+  window.playWin = async function (n, key) { setF(key + '_done'); S.money += 40; give('떡국', 1); Sound.fx('item'); await say(n, '졌다! 약속대로 놀이 도장을 찍어 줄게. 놀이마당 떡국도 한 그릇 받아.'); await say('', `놀이 도장을 받았다. 지금까지 ${stamps()}개! 떡국 한 그릇과 4,000원도 받았다.`); await say('', '떡국은 가방에서 꺼내 친구와 나누면 레벨이 1 오른다.'); save(true); };
   window.playKid = async function (n, kind, name, key, intro, extra) { if (F(key + '_done')) { const L = [name, ...(extra ? [MG.INFO[extra][0]] : []), '다음에']; await say(n, '또 놀래? 골목에서 하는 다른 놀이도 있어.', { keep: true }); const c = await pick(L); closeTalk(); if (c < 0 || c === L.length - 1) return; const k2 = c === 0 ? kind : extra, w = await MG.play(k2); if (w && c === 1 && !F(key + '_x')) { setF(key + '_x'); give('약과', 2); Sound.fx('item'); await say(n, '이것도 잘하네! 약과 나눠 먹자.'); await say('', '약과 2개를 받았다.'); return save(true); } return say(n, w ? '와, 또 졌네! 넌 정말 잘한다.' : '이번엔 내가 이겼다! 또 놀자.'); }
     setF(key + '_on'); await say(n, intro); await say(n, '나를 이기면 놀이 도장을 찍어 주고, 놀이마당 떡국도 한 그릇 줄게!'); if (!(await MG.play(kind))) return say(n, '다음에 또 하자! 언제든 와.'); return playWin(n, key); };
   for (const [id, [n, kind, name, spr, extra]] of Object.entries(PL)) { SPR[id] = spr; Story[id] = function (e) { return playKid(n, kind, name, 'q_' + id, e.text, extra); }; }

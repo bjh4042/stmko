@@ -2,7 +2,7 @@
 const Tutor = {
   STEPS: [['tut_battle', '겨루기에서 기술을 써 보기'], ['tut_heal', '회복 센터나 생태 쉼터에서 쉬어 가기'], ['tut_shop', '상점에 들러 보기'], ['tut_bond', '풀숲에서 생태몬과 인연 맺기']],
   REWARD: { items: { 비단쌈지: 3, 쑥떡: 2 }, money: 100 },
-  on() { return !!S && F('tut_on') && !F('tut_done') && !F('tut_skip'); },
+  on() { return !!S && F('tut_on') && !F('tut_done') && !F('tut_skip') && !badges(); },   // 첫 증표를 얻으면 길잡이는 물러난다
   count() { return this.STEPS.filter(([k]) => F(k)).length; },
   town() { return S.home && S.home !== 'gn' && HOME[S.home] ? HOME[S.home].town : 'town'; },
   // 마을 안에서 그 건물 문이 어느 쪽에 있는지 말로 알려 준다
