@@ -5,21 +5,34 @@
   const left = (k) => famsOf(LEG[k].region).filter((f) => !S.dex[f]).length;
   window.legendOK = (l) => F('lg_open') || (F('ending_seen') && LEG[l.legend] && left(l.legend) === 0);
   const ql = window.questList; window.questList = function () { const q = ql(); if (F('ending_seen') || F('lg_open')) for (const k in LEG) { const got = (S.dex[LEG[k].name] || 0) >= 2, n = left(k); q.push({ kind: '전설', name: `${LEG[k].region}의 전설`, text: got ? `${LEG[k].name}와 인연을 맺었다.` : `${LEG[k].hint}${n ? ` (아직 못 만난 친구 ${n})` : ' (조건을 채웠다. 밤을 기다리자)'}`, done: got }); } return q; };
-  // 만든 이 점검용. 여는 법과 낱말은 이 파일에 적지 않는다
+  // 만든 이 점검용(거제도편과 같은 방식·효과, 12-30). 여는 법과 낱말은 이 파일에 적지 않는다. 기운(CH)은 저장하지 않고, 게임을 다시 열면 풀린다
   const hs = (t) => { let h = 2166136261; for (const c of t + '·생태몬') h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; return h; };
+  const fill = (L) => L.forEach((k) => { const n = S.bag[k] || 0; if (n < 99) give(k, Math.min(10, 99 - n)); });
+  const on = (k, t) => () => { if (CH.has(k)) return '…이미 그렇게 되어 있다.'; CH.add(k); return t; }, flip = (k, a, b) => () => (CH.delete(k) ? b : (CH.add(k), a));
   const CODES = {
-    1639372242: () => { S.money += 1000; return '1000냥이 생겼어요.'; },
-    8562474: () => { ['삼베쌈지', '비단쌈지', '색동쌈지', '고향쌈지'].forEach((k) => give(k, 10)); return '쌈지를 열 개씩 받았어요.'; },
-    3134041681: () => { healAll(); return '모두 기운을 되찾았어요.'; },
-    327500655: () => { if (!S.party.length) return '함께하는 친구가 없어요.'; S.party.forEach((m) => Object.assign(m, makeMon(m.f, Math.min(60, m.lv + 5)), { id: m.id })); return '함께하는 친구들이 다섯 레벨씩 자랐어요.'; },
-    2219493337: () => { Object.keys(MON).filter((f) => !['전설', '신화'].includes(MON[f].cls)).forEach((f) => seen(f, 1)); return '생태 수첩에 모든 친구의 모습이 적혔어요.'; },
-    3850815725: () => { setF('lg_open'); return '전설의 친구가 깨어났어요. 밤에 제 고장의 들로 가 보세요.'; } };
+    2072772973: () => { S.money = 9999.99; return `지갑이 묵직해졌다! 가진 돈이 ${won(S.money)}이 되었다.`; },
+    2619827414: () => { fill(['삼베쌈지', '비단쌈지', '색동쌈지']); return '가방 속 쌈지 주머니가 불룩해졌다.'; },
+    4257849259: () => { const n = S.bag['고향쌈지'] || 0; if (n >= 10) return '…고향쌈지 주머니는 이미 가득하다.'; give('고향쌈지', 10 - n); return '고향쌈지가 다시 채워졌다.'; },
+    374955376: () => { fill(DATA.items.list.filter((i) => i.kind === 'food' && !i.effect?.lv).map((i) => i.id)); return '간식 주머니가 가득 찼다.'; },
+    1472288755: () => { if (F('sk_fish') && F('q_fish10')) return '…소리찌는 이미 다 가지고 있다.'; setF('sk_fish', 'q_fish_done', 'q_fish10'); return '가방 안에 고운 소리찌가 들어왔다.'; },
+    1492883573: on('exp5', '머리가 맑아졌다. 겨루기에서 이기면 훨씬 많이 배우게 될 것 같다.'),
+    3141452092: () => { if (CH.has('noEncounter')) return '…이미 그렇게 되어 있다.'; CH.add('noEncounter'); Field.wild.length = 0; return '풀숲이 조용해졌다…'; },
+    3995808041: on('speed2', '발걸음이 가벼워졌다!'),
+    903559018: on('capture', '쌈지를 쥔 손에 힘이 들어간다. 이제 놓치지 않을 것 같다.'),
+    2261838626: () => { const L = DATA.maps.maps.map((m) => [m.name, m.entities.filter((e) => e.id.startsWith('hid_') && !F(e.id)).length]).filter((x) => x[1]); return L.length ? `화면에 글자가 떠올랐다. 숨은 물건이 남아 있는 곳은 ${L.map(([n, k]) => n + (k > 1 ? ` ${k}곳` : '')).join(', ')}.` : '화면에 글자가 떠올랐다. “더 숨은 것은 없다.”'; },
+    3692385596: on('dex', '수첩의 빈칸이 모두 채워져 보인다.'),
+    481211159: on('centerReturn', '차림표에 회복 센터로 돌아가는 길이 생겼다.'),
+    1517674782: () => { const n = CH.size; CH.clear(); return n ? '신기한 기운이 모두 사라졌다. 모든 것이 원래대로 돌아왔다.' : '…원래 그대로다.'; },
+    2566379267: flip('invincible', 'POWER OVERWHELMING! 생태몬들이 단단해졌다. 겨루기에서 다치지 않는다.', '단단한 기운이 풀렸다. 겨루기가 원래대로 돌아왔다.'),
+    4002347895: flip('xmas', '반짝반짝! 산타 옷으로 갈아입었다. 메리 크리스마스!', '원래 옷으로 갈아입었다.') };
   const typeIn = () => new Promise((done) => { const w = document.createElement('div'); w.style.cssText = 'position:absolute;inset:0;z-index:9999;background:rgba(20,24,40,.55);display:flex;align-items:center;justify-content:center';
-    w.innerHTML = '<div style="background:#fffdf6;border:3px solid #3b3a50;border-radius:14px;padding:18px 20px;width:min(calc(var(--vw)*86),360px);font-size:18px;color:#2b2a3a"><div style="margin-bottom:10px">비밀 낱말을 넣어 주세요</div><input type="text" maxlength="12" autocomplete="off" style="width:100%;box-sizing:border-box;font-size:20px;padding:8px 10px;border:2px solid #3b3a50;border-radius:8px"><div style="display:flex;gap:10px;margin-top:12px"><button data-k="ok" style="flex:1;font-size:18px;padding:8px;border-radius:8px;border:2px solid #3b3a50;background:#ffd66b">넣기</button><button data-k="no" style="flex:1;font-size:18px;padding:8px;border-radius:8px;border:2px solid #3b3a50;background:#fff">그만</button></div></div>';
+    w.innerHTML = '<div style="background:#fffdf6;border:3px solid #3b3a50;border-radius:14px;padding:18px 20px;width:min(calc(var(--vw)*86),360px);font-size:18px;color:#2b2a3a"><div style="margin-bottom:10px">어떤 소원을 빌까? <small style="display:block;font-size:14px;color:#6a6470">적은 소원은 저장하지 않아요.</small></div><input type="text" maxlength="40" autocomplete="off" style="width:100%;box-sizing:border-box;font-size:20px;padding:8px 10px;border:2px solid #3b3a50;border-radius:8px"><div style="display:flex;gap:10px;margin-top:12px"><button data-k="ok" style="flex:1;font-size:18px;padding:8px;border-radius:8px;border:2px solid #3b3a50;background:#ffd66b">빌기</button><button data-k="no" style="flex:1;font-size:18px;padding:8px;border-radius:8px;border:2px solid #3b3a50;background:#fff">그만</button></div></div>';
     const i = w.querySelector('input'), end = (v) => { w.remove(); done(v); }; ['keydown', 'keyup', 'keypress', 'pointerdown', 'touchstart', 'mousedown', 'click'].forEach((t) => w.addEventListener(t, (e) => { e.stopPropagation(); if (t === 'keydown' && e.key === 'Enter') end(i.value); if (t === 'keydown' && e.key === 'Escape') end(null); }));
     w.querySelector('[data-k=ok]').onclick = () => end(i.value); w.querySelector('[data-k=no]').onclick = () => end(null); document.querySelector('#game').appendChild(w); setTimeout(() => i.focus(), 30); });
-  window.useCode = async (v) => { const k = (v || '').replace(/\s/g, ''); if (!k) return false; const f = CODES[hs(k)]; if (!f) { toast('그런 낱말은 없어요.'); return false; } const t = f(); setF('code_used'); Sound.fx('item'); save(true); toast(t); return true; };
-  window.codeOK = () => F('opening_done') && !Battle.on;   // 설정 화면의 '비밀 낱말 넣기' 칸(12-30)
-  window.codeBox = async () => { await window.useCode(await typeIn()); };
-  { let n = 0, t0 = 0; const P = document.querySelector('#place'); P.style.pointerEvents = 'auto'; P.addEventListener('pointerdown', () => { const t = Date.now(); n = t - t0 < 700 ? n + 1 : 1; t0 = t; if (n >= 7 && !Input.stack.length && !Field.busy && !Battle.on && F('opening_done')) { n = 0; Field.do(async () => { await window.useCode(await typeIn()); }); } }); }
+  window.useCode = async (v) => { const k = (v || '').normalize('NFC').toLowerCase().replace(/[\s.,!?~·'"`\-_/]/g, ''); if (!k) return false; const f = CODES[hs(k)]; if (!f) return false; const t = f(); Sound.fx('item'); save(true); await say('', t); return true; };
+  // 마을 서낭당(사용자 12-30 13:54): 오색 천을 맨 당나무와 돌무더기 앞에서 소원을 빈다. 적은 글은 어디에도 남기지 않는다
+  const WISH = {"town": [21, 6], "busan": [4, 8], "ulsan": [15, 19], "gyeongju": [14, 19], "daegu": [12, 8], "daejeon": [12, 8], "sejong": [13, 15], "yesan": [18, 7], "jeonju": [12, 8], "gwangju": [13, 8], "jeju": [14, 8], "incheon": [23, 17], "seoul": [12, 8], "suwon": [13, 8], "gangneung": [17, 9], "chungju": [12, 8]}, LAST = ['돌 틈으로 바람이 지나갔다. 소원이 바람을 타고 날아간 것 같다.', '오색 천이 살랑 흔들렸다. 마음이 조금 가벼워졌다.', '당나무 잎이 사르르 소리를 냈다. 누군가 들어 준 것 같다.'];
+  for (const id in WISH) { const [x, y] = WISH[id], m = MAPS[id]; if (!m) continue; m.entities.push({ id: 'wish_' + id, kind: 'wish', x, y, note: '서낭당' }); m.blk = [...(m.blk || []), [x - 1, y], [x + 1, y]];
+    Story['wish_' + id] = async () => { if (!F('opening_done')) return say('', '오색 천을 맨 커다란 당나무다. 옆에는 돌을 쌓은 무더기가 있다.'); for (;;) { await say('', '마을 서낭당이다. 오색 천을 맨 당나무 곁에 오가는 사람들이 얹은 돌이 쌓여 있다.', { keep: true }); const c = await pick(['소원을 빈다', '서낭당 알아보기', '그냥 간다']); closeTalk();
+      if (c === 1) { await say('', '서낭당은 옛사람들이 마을을 지켜 준다고 믿은 곳이다. 고갯마루나 마을 어귀에 있었고, 지나가는 사람이 돌이나 오색 천을 놓고 갔다.'); continue; } if (c !== 0) return; const v = await typeIn(); if (v === null) return; if (v.trim() && !(await window.useCode(v))) await say('', '돌 하나를 살며시 얹고 마음속으로 소원을 빌었다.'), await say('', LAST[(Math.random() * 3) | 0]); return; } }; }
   const bigText = (window.bigText = () => document.body.classList.toggle('bigtext', !!OPT.big)); bigText(); }

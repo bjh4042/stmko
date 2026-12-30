@@ -51,11 +51,11 @@ const Battle = {
         } else if (c === 1) { sync(me); const r = await bagScreen(null, true); if (r) { me.hp = me.m.hp; me.status = me.m.st; me.moves.forEach((s, k) => (s.pp = me.m.mv[k].pp)); return { t: 'item', r }; } } else if (c === 2) { sync(me); const m = await chooseNext(false); if (m) return { t: 'switch', m }; } else if (c === 3) return { t: 'run' };
       }
     };
-    const cls = MON[foes[0].f].cls, bondFit = (n) => { const t = tyOf(foe.m), v = BOND[n]; if (v.own) { const a = tyOf(me.m); return a === t || suOf(me.m) === t ? 1.5 : R.BEATS[a]?.includes(t) ? .6 : 1; } return v.good.includes(t) ? 1.5 : v.bad.includes(t) ? .6 : 1; }, bondRate = (id) => { const r = R.rarity(cls === '스타팅' || cls === '보호수' || cls === '민속' ? '희귀' : cls), x = id === '비단쌈지' ? aff >= 50 : id === '색동쌈지' ? r !== '일반' : false; return Math.max(5, Math.min(96, Math.round((R.CATCH[r] * .5 + aff * .8 + 5 * fails) * (x ? 1.3 : 1)))); }, rate = (id) => isMyth(foes[0]) ? R.mythRate(aff, id) : bond ? bondRate(id) : R.catchRate(cls === '스타팅' ? '희귀' : cls === '보호수' || cls === '민속' ? '희귀' : cls, used, fails, { id }), chance = (id) => { const c = rate(id); return isMyth(foes[0]) ? '하늘의 별 따기' : c >= 70 ? '아주 잘 통할 듯' : c >= 45 ? '잘 통할 듯' : c >= 25 ? '해 볼 만함' : '아직 서먹함'; };
+    const cls = MON[foes[0].f].cls, bondFit = (n) => { const t = tyOf(foe.m), v = BOND[n]; if (v.own) { const a = tyOf(me.m); return a === t || suOf(me.m) === t ? 1.5 : R.BEATS[a]?.includes(t) ? .6 : 1; } return v.good.includes(t) ? 1.5 : v.bad.includes(t) ? .6 : 1; }, bondRate = (id) => { const r = R.rarity(cls === '스타팅' || cls === '보호수' || cls === '민속' ? '희귀' : cls), x = id === '비단쌈지' ? aff >= 50 : id === '색동쌈지' ? r !== '일반' : false; return Math.max(5, Math.min(96, Math.round((R.CATCH[r] * .5 + aff * .8 + 5 * fails) * (x ? 1.3 : 1)))); }, rate = (id) => CH.has('capture') ? 100 : isMyth(foes[0]) ? R.mythRate(aff, id) : bond ? bondRate(id) : R.catchRate(cls === '스타팅' ? '희귀' : cls === '보호수' || cls === '민속' ? '희귀' : cls, used, fails, { id }), chance = (id) => { const c = rate(id); return isMyth(foes[0]) ? '하늘의 별 따기' : c >= 70 ? '아주 잘 통할 듯' : c >= 45 ? '잘 통할 듯' : c >= 25 ? '해 볼 만함' : '아직 서먹함'; };
     const STN = { str: '힘', def: '단단함', spi: '기운', res: '끈기', spd: '날쌤' };
     // 기술 한 번
     const attack = async (a, d, i) => {
-      if (a.hp <= 0 || d.hp <= 0) return; const mv = i >= 0 ? a.moves[i].move : null; const before = d.hp; const L = R.useMove(a, d, i, rnd); const mine = a === me; if (mine) { rec(me.m).used = true; used++; }
+      if (a.hp <= 0 || d.hp <= 0) return; const mv = i >= 0 ? a.moves[i].move : null; const before = d.hp; const L = R.useMove(a, d, i, rnd); const mine = a === me; if (d === me && CH.has('invincible')) d.hp = before; if (mine) { rec(me.m).used = true; used++; }
       for (const e of L) {
         if (e.t === 'asleep') await msg(`${josa(label(a), '은', '는')} 겨울잠을 자고 있다.`); else if (e.t === 'numb') await msg(`${josa(label(a), '은', '는')} 몸이 저려 움직이지 못했다.`);
         else if (e.t === 'struggle') { await msg(`${josa(label(a), '은', '는')} 남은 힘으로 부딪쳤다!`); await this.fx('들이받기', '기본', mine); await this.hurt(d, mine, draw); if (mine) rec(me.m).damage += before - d.hp; }
@@ -68,7 +68,7 @@ const Battle = {
       draw(a); draw(d);
     };
     const share = async () => { // 겨룬 만큼 경험치 나누기
-      const L = R.shareExp(R.expGain(foe.m.lv, !wild), foe.v.hp, log.map((x, i) => ({ id: i, damage: x.damage, helps: x.helps, used: x.used || x.m === me.m, tired: x.m.hp <= 0 && x.m !== me.m }))); sync(me);
+      const L = R.shareExp(R.expGain(foe.m.lv, !wild) * (CH.has('exp5') ? 5 : 1), foe.v.hp, log.map((x, i) => ({ id: i, damage: x.damage, helps: x.helps, used: x.used || x.m === me.m, tired: x.m.hp <= 0 && x.m !== me.m }))); sync(me);
       for (const g of L) { const m = log[g.id].m; if (g.exp <= 0) continue; if (m.lv >= capNow()) { await msg(`${josa(nameOf(m), '은', '는')} 지금은 다 자랐어요. 증표를 더 모으면 또 자랄 수 있어요.`, 900); continue; } await msg(`${josa(nameOf(m), '은', '는')} 경험치 ${g.exp}을 얻었다.`.replace(/(\d+)을/, (_, n) => n + ('013678'.includes(n[n.length - 1]) ? '을' : '를')), 750); m.exp = Math.min(capNow() ** 3, m.exp + g.exp); Sound.fx('exp'); if (m === me.m) draw(me);
         while (m.lv < capNow() && R.levelOf(m.exp) > m.lv) { const o1 = maxHp(m); m.lv++; m.hp += maxHp(m) - o1; if (m === me.m) { const st = me.stage; me = mk(m); me.stage = st; draw(me); } Sound.fx('lvup'); await msg(`${josa(nameOf(m), '이', '가')} 레벨 ${m.lv}이 되었다!`.replace(/(\d+)이 되/, (_, n) => n + ('013678'.includes(n[n.length - 1]) ? '이' : '가') + ' 되'), 1100); for (const v of learnAt(m, m.lv)) { if (await learnMove(m, v)) { const own = MOVE[v].signature; if (own) toast(`${nameOf(m)}만의 기술이에요!`); } if (m === me.m) { const st = me.stage; me = mk(m); me.stage = st; } } } }
       log = me.hp > 0 ? [] : []; if (me.hp > 0) rec(me.m);
@@ -94,7 +94,7 @@ const Battle = {
       if (!result && wild && foe.hp > 0 && turn > 1 && !(bond && aff >= 40) && rnd() * 100 < R.FLEE[R.rarity(cls)]) { $('#foe').classList.add('out'); Sound.fx('flee'); await msg(`야생 ${josa(nF(), '은', '는')} 제 갈 길로 떠났다.`); result = 'gone'; }
     }
     sync(me); S.party.forEach((m) => { if (m.st === '움츠림') m.st = null; });
-    if (result === 'win') { if (!wild) { Sound.music(''); Sound.fx('win'); await msg(`${josa(o.name, '과', '와')}의 겨루기에서 이겼다!`.replace('와의', '와의')); if (o.money) { S.money += o.money; await msg(`${o.money}냥을 받았다.`); } } } else if (result === 'lose') { Sound.fx('lose'); await msg('함께하던 친구들이 모두 지쳤다…'); }
+    if (result === 'win') { if (!wild) { Sound.music(''); Sound.fx('win'); await msg(`${josa(o.name, '과', '와')}의 겨루기에서 이겼다!`.replace('와의', '와의')); if (o.money) { S.money += o.money; await msg(`${won(o.money)}을 받았다.`); } } } else if (result === 'lose') { Sound.fx('lose'); await msg('함께하던 친구들이 모두 지쳤다…'); }
     offKey(); await fade(true); b.hidden = true; b.innerHTML = ''; document.body.classList.remove('is-sheet'); this.on = false; Field.resize(); Field.draw(); Sound.music(musicOf(Field.map?.id)); await fade(false); if (result !== 'lose') await evolveAll(); return result; // 화면을 다시 밝힌 뒤 이야기로 돌아간다
   },
   pause(ms) { return new Promise((r) => { const t = setTimeout(done, ms); const me = this; function done() { clearTimeout(t); me.skip = null; r(); } this.skip = (k) => { if (k === 'A' || k === 'B') done(); }; }); },

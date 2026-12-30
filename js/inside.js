@@ -4,7 +4,7 @@ const VIEW = [['북쪽 숲', 'forest', '나무가 우거진 숲이 보인다. �
 const shuffle = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
 Object.assign(Story, {
   async baker() {
-    const f = { face: U('img/f_baker.webp') }, P = 12; await say('빵집 주인', `갓 구운 꿀빵이야. 하나에 ${P}냥인데, 살래?`, { ...f, keep: true }); const i = await pick([`하나 산다 (${P}냥)`, '괜찮아요']); closeTalk();
+    const f = { face: U('img/f_baker.webp') }, P = 12; await say('빵집 주인', `갓 구운 꿀빵이야. 하나에 ${won(P)}인데, 살래?`, { ...f, keep: true }); const i = await pick([`하나 산다 (${won(P)})`, '괜찮아요']); closeTalk();
     if (i !== 0) return say('빵집 주인', '냄새만 맡고 가도 좋아. 또 오렴!', f); if (S.money < P) return say('빵집 주인', '돈이 조금 모자라네. 다음에 또 오렴.', f);
     S.money -= P; give('꿀빵'); Sound.fx('money'); await say('', '꿀빵을 샀다! 지친 친구의 체력을 40 되찾아 준다.'); if (!F('bread_tip')) { setF('bread_tip'); await say('빵집 주인', '꿀빵은 통영에서 이름난 빵이야. 팥소를 넣고 달게 굴려 만들지.', f); } save(true);
   },
@@ -25,7 +25,7 @@ Object.assign(Story, {
   },
   async granny() {
     const f = { face: U('img/f_granny.webp') }; if (F('errand_done')) return say('할머니', '덕분에 이웃과 정을 나눴구나. 고맙다, 얘야.', f);
-    if (F('errand_given')) { setF('errand_done'); await say('할머니', '잘 전해 줬구나! 고맙다. 이건 심부름 값이란다.', f); S.money += 30; give('인절미'); Sound.fx('item'); await say('', '30냥과 인절미를 받았다!'); return save(true); }
+    if (F('errand_given')) { setF('errand_done'); await say('할머니', '잘 전해 줬구나! 고맙다. 이건 심부름 값이란다.', f); S.money += 30; give('인절미'); Sound.fx('item'); await say('', '3,000원과 인절미를 받았다!'); return save(true); }
     if (!F('errand_on')) { setF('errand_on'); await say('할머니', '얘야, 초록 지붕 집에 이 꿀빵 꾸러미 좀 전해 주겠니?', f); Sound.fx('item'); return say('', '꿀빵 꾸러미를 맡았다. 옆집 초록 지붕 집으로 가자.'); }
     return say('할머니', '초록 지붕 집은 바로 옆이란다. 부탁하마.', f);
   },

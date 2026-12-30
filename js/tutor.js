@@ -35,7 +35,7 @@ const Tutor = {
     await say(who, '화면 위 ‘할 일’에 길잡이가 차례로 뜰 거야. 그만두고 싶으면 차림표의 ‘다음에 어디 가지?’를 누르면 돼.', f); Field.goal?.();
   },
   mark(k) { if (!this.on() || F(k)) return; setF(k); Sound.fx('notify'); if (this.STEPS.every(([s]) => F(s))) return this.finish(); toast(`길잡이 ${this.count()}/${this.STEPS.length} 완료!`, 2200); Field.goal?.(); save(true); },
-  finish() { setF('tut_done'); const r = this.REWARD; Object.entries(r.items).forEach(([k, n]) => give(k, n)); S.money += r.money; Sound.fx('item'); toast(`길잡이를 모두 마쳤어요! 선물: ${Object.entries(r.items).map(([k, n]) => `${k} ${n}개`).join(', ')}, ${r.money}냥`, 4200); Field.goal?.(); save(true); },
+  finish() { setF('tut_done'); const r = this.REWARD; Object.entries(r.items).forEach(([k, n]) => give(k, n)); S.money += r.money; Sound.fx('item'); toast(`길잡이를 모두 마쳤어요! 선물: ${Object.entries(r.items).map(([k, n]) => `${k} ${n}개`).join(', ')}, ${won(r.money)}`, 4200); Field.goal?.(); save(true); },
   async panel() {
     const s = sheet('길잡이'); s.w.append(el(`<div class="col" style="gap:8px;padding:4px 2px">${this.STEPS.map(([k, t]) => `<p style="margin:0">${F(k) ? '✔' : '□'} ${t}</p>`).join('')}<p style="margin:6px 0 0;opacity:.8">${esc(this.hint())}</p><p style="margin:0;opacity:.8">모두 마치면 선물을 받아요.</p></div>`));
     const c = await pick(['계속한다', '길잡이 그만두기'], { host: s }); s.end(); if (c === 1) { setF('tut_skip'); toast('길잡이를 그만두었어요.'); Field.goal?.(); save(true); }
