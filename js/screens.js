@@ -45,6 +45,7 @@ async function bagScreen(target, inBattle) { // 거제도편 가방: 주머니 �
 }
 async function learnMove(m, id) { // 기술 배우기. 자리가 없으면 바꿀 기술을 고른다
   const v = MOVE[id], n = nameOf(m); if (m.mv.some((x) => x.id === id)) return false;
+  const same = m.mv.findIndex((x) => MOVE[x.id].name === v.name); if (same >= 0) { if ((MOVE[m.mv[same].id].power || 0) >= (v.power || 0)) return false; m.mv[same] = { id, pp: v.pp }; Sound.fx('learn'); await say('', `${josa(n, '은', '는')} 더 힘찬 ‘${v.name}’ 기술을 익혔어요!`); return true; } // 같은 이름의 센 기술은 옛것과 바뀐다
   if (m.mv.length < 4) { m.mv.push({ id, pp: v.pp }); Sound.fx('learn'); await say('', `${josa(n, '이', '가')} ‘${v.name}’을 배웠어요!`.replace('’을', josaQ(v.name))); return true; }
   await say('', `${josa(n, '이', '가')} 새 기술 ‘${v.name}’을 배우려고 해요.`.replace('’을', josaQ(v.name)));
   const s = sheet('어떤 기술과 바꿀까?'); s.w.append(el(`<div class="card" style="margin-bottom:12px;border-color:#c2402f">${moveCard(id)}</div>`)); const g = el('<div class="rows two"></div>'); s.w.append(g);

@@ -16,7 +16,7 @@ let S = null, uid = 1;
 const maxHp = (m) => R.statAt(baseOf(m).hp, m.lv, true);
 const learnAt = (x, lv) => { const f = typeof x === 'string' ? x : x.f, mv = stOf(x).moves || {}; return MON[f].learn.filter((l) => l.level === lv).map((l) => mv[l.move] || l.move); };
 function makeMon(f, lv, wild) {
-  const sg = sgAt(f, lv, wild), ch = MON[f].stages[sg].moves || {}, mv = MON[f].learn.filter((l) => l.level <= lv).map((l) => ch[l.move] || l.move); const keep = mv.length > 4 ? [...mv.filter((x) => MOVE[x].kind !== '보조' || MOVE[x].type !== '기본')].slice(-4) : mv; for (const x of [...mv].reverse()) if (keep.length < 4 && !keep.includes(x)) keep.unshift(x);
+  const sg = sgAt(f, lv, wild), ch = MON[f].stages[sg].moves || {}, mv = MON[f].learn.filter((l) => l.level <= lv).map((l) => ch[l.move] || l.move).filter((x, i, A) => !A.slice(i + 1).some((y) => MOVE[y].name === MOVE[x].name)); const keep = mv.length > 4 ? [...mv.filter((x) => MOVE[x].kind !== '보조' || MOVE[x].type !== '기본')].slice(-4) : mv; for (const x of [...mv].reverse()) if (keep.length < 4 && !keep.includes(x)) keep.unshift(x);
   const m = { id: uid++, f, lv, sg, exp: lv ** 3, st: null, mv: keep.map((id) => ({ id, pp: MOVE[id].pp })) }; m.hp = maxHp(m); return m;
 }
 // 전에 만난 친구도 레벨 3의 첫 보조 기술을 알게 한다
