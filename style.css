@@ -307,8 +307,8 @@ body.bigtext .talk{font-size:24px;line-height:1.55}body.bigtext .pick button{fon
 .gtag,.gleg{display:inline-block;border-style:solid;border-width:0;border-image:url(img/u_glabeltag.webp) 0 70 0 110 fill/0 26px 0 40px stretch;padding:6px 30px 4px 46px;font-weight:800;color:#4a3418;margin:-8px 0 8px -10px}
 .gstat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 28px}.gstat div{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #c9a86a80;padding:5px 2px}.gstat span{color:#5a4a34}
 .gbadges>div{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:center}.gbadges figure{margin:0;text-align:center;color:#6d5f52;font-size:14px}.gbadges i{display:block;width:74px;aspect-ratio:1;background:url(img/u_gbadgeslotempty.webp) center/contain no-repeat}.gbadges .got i{background-image:url(img/u_gbadgeslot.webp)}.gbadges .got{color:#2f6b45;font-weight:800}
-.gset{border-image:none;background:#eef7ea;border:3px solid #3f7a4d;border-radius:12px;padding:26px 16px 14px;margin-top:14px}.gleg{position:absolute;top:-16px;left:14px;border-image:none;background:#2f6b45;color:#fff;border-radius:999px;padding:3px 14px;margin:0}
-.gopt{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:6px 12px;background:none;border:0;border-bottom:2px solid #3f7a4d30;font-size:17px;color:#24303f;text-align:left}.gopt small{color:#5a6670}
+.gset{margin-top:6px}
+.gopt{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:6px 12px;background:none;border:0;border-bottom:2px solid #a8763a38;font-size:17px;color:#3a2a14;text-align:left}.gopt small{color:#6d5a44}
 .gopt.on{background:#fff7d6!important;border-radius:10px;box-shadow:0 0 0 3px #ffd27a}
 .gsw{flex:none;width:58px;height:30px;background:url(img/u_gswitchoff.webp) center/100% 100% no-repeat}.gsw.on{background-image:url(img/u_gswitchon.webp)}
 @media(max-height:520px){.sheet>header{min-height:48px;border-image-width:0 96px 0 42px;padding-left:48px}.sheet>header h2{font-size:19px;top:2px}.sheet>header .btn{min-width:80px;min-height:36px;padding:5px 8px 3px;font-size:14px}.sheet .body{padding:8px 22px}
@@ -330,7 +330,7 @@ body.bigtext .talk{font-size:24px;line-height:1.55}body.bigtext .pick button{fon
 .gdrow>i{flex:none;width:58px;height:58px;background:url(img/u_gdexframe.webp) center/contain no-repeat;display:grid;place-items:center}.gdrow>i img{width:42px;height:42px;object-fit:contain}.gdrow.sil>i img{filter:brightness(0) opacity(.75)}
 .gdrow span{flex:1;min-width:0}.gdrow b{display:block;font-size:18px;line-height:1.25}.gdrow small{display:block;font-size:13.5px;color:inherit;opacity:.85}.gdrow u{text-decoration:none;opacity:.6}
 .gdrow.on{filter:drop-shadow(0 0 0 #e07a2a) drop-shadow(0 0 7px #ffaa3c);background:none!important}
-.gbag{border-style:solid;border-width:0;border-radius:0;background:none;box-shadow:none;border-image:url(img/u_gpanel.webp) 92 fill/46px stretch;padding:34px 40px 26px;color:#5a3f26}
+.gbag{border-style:solid;border-width:0;border-radius:0;background:none;box-shadow:none;border-image:url(img/u_gpanel.webp) 170 278 170 200 fill/71px 117px 71px 84px stretch;padding:34px 40px 26px;color:#5a3f26}
 .gbtabs{display:flex;gap:10px;margin-bottom:12px}
 .gbtab{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;border-style:solid;border-width:0;border-radius:0;border-image:url(img/u_gtab.webp) 36 fill/18px stretch;background:none;color:#5a3f26;font-size:16px;font-weight:800;padding:4px 8px;opacity:.8}
 .gbtab.cur{border-image-source:url(img/u_gtabactive.webp);opacity:1;transform:translateY(-2px)}.gbtab.on{background:none!important;filter:drop-shadow(0 0 6px #ffaa3c);opacity:1}
@@ -344,7 +344,7 @@ body.bigtext .talk{font-size:24px;line-height:1.55}body.bigtext .pick button{fon
 .gbrow{display:flex;align-items:center;gap:10px;min-height:52px;border-style:solid;border-width:0;border-image:url(img/u_grow.webp) 40 fill/18px stretch;background:none;padding:4px 20px;color:#4a321c;font-size:17px;text-align:left}.gbrow img{width:38px;height:38px;object-fit:contain}.gbrow b{flex:1}.gbrow span{font-weight:800}
 .gbrow.on{background:none!important;filter:drop-shadow(0 0 6px #ffaa3c)}
 .gbempty{text-align:center;margin:26px 0;color:#6d5f52}
-.gbdesc{margin-top:12px;border-style:solid;border-width:0;border-image:url(img/u_gdesc.webp) 60 80 fill/30px 40px stretch;padding:18px 44px;min-height:62px}.gbdesc p{margin:0;font-size:16px;color:#4a321c}
+.gbdesc{margin-top:12px;border-style:solid;border-width:0;border-image:url(img/u_gdesc.webp) 98 195 98 125 fill/31px 61px 31px 40px stretch;padding:18px 44px;min-height:62px}.gbdesc p{margin:0;font-size:16px;color:#4a321c}
 .gbnote{margin:8px 0 0;text-align:center;font-size:13.5px;color:#6d5f52}
 @media(max-height:520px){.gdex{padding:8px 10px}.gplate{padding:11px 44px 8px;font-size:14px}.gdrow{min-height:60px;padding:4px 20px}.gdrow>i{width:44px;height:44px}.gdrow>i img{width:32px;height:32px}.gdrow b{font-size:15px}.gdrow small{font-size:12px}
  .gbag{padding:20px 26px 14px}.gbtab{min-height:40px;font-size:14px}.gbtab i{width:28px;height:28px}.gbpic{width:64px;height:70px}.gwood{padding:7px 18px 5px;font-size:15px}.gblist{min-height:90px;max-height:calc(var(--vh)*34)}.gbrow{min-height:40px;font-size:15px}.gbdesc{padding:10px 32px;min-height:40px;margin-top:6px}.gbdesc p{font-size:14px}.gbnote{display:none}}
@@ -353,11 +353,11 @@ body.bigtext .talk{font-size:24px;line-height:1.55}body.bigtext .pick button{fon
 /* 거제도편 모험 기록(공책) */
 .gtab.cur{border-image-source:url(img/u_gpanelrowactive.webp)}
 .gjournal{border-style:solid;border-width:0;border-image:url(img/u_gjournalpage.webp) 80 110 80 150 fill/40px 55px 40px 75px stretch;padding:34px 60px 34px 92px;min-height:200px;color:#3a2a14}
-.gjournal h3{margin:0 0 10px;color:#4f6b2a;font-size:19px}
-.gjitem{display:flex;align-items:center;gap:12px;background:#f4f8ee;border:2px solid #9cc6a4;border-radius:10px;padding:8px 14px;margin-bottom:8px}
+.gjournal h3{display:inline-block;margin:-4px 0 8px -12px;border-style:solid;border-width:0;border-image:url(img/u_glabeltag.webp) 0 70 0 110 fill/0 26px 0 40px stretch;padding:7px 32px 5px 48px;color:#4a3418;font-size:18px}
+.gjitem{display:flex;align-items:center;gap:12px;border-style:solid;border-width:0;border-image:url(img/u_grow.webp) 40 fill/18px stretch;padding:10px 20px;margin-bottom:8px}
 .gjitem i{flex:none;width:44px;height:44px;background:url(img/u_gchecktodo.webp) center/contain no-repeat}.gjitem i.done{background-image:url(img/u_gcheckdone.webp);width:54px;height:44px;order:2}
-.gjitem span{flex:1;min-width:0}.gjitem b{display:block;font-size:17px}.gjitem small{display:block;font-size:13.5px;color:#5a6670;line-height:1.4}
-@media(max-height:520px){.gjournal{padding:22px 40px 22px 70px}.gjitem{padding:4px 10px;margin-bottom:5px}.gjitem b{font-size:15px}.gjitem i{width:32px;height:32px}}
+.gjitem span{flex:1;min-width:0}.gjitem b{display:block;font-size:17px}.gjitem small{display:block;font-size:13.5px;color:#6d5a44;line-height:1.4}
+@media(max-height:520px){.gjournal{padding:22px 40px 22px 70px}.gjitem{padding:6px 16px;margin-bottom:5px}.gjitem b{font-size:15px}.gjitem i{width:32px;height:32px}}
 /* 거제도편 줄 틀을 모든 쪽의 카드에 */
 .sheet .card{border-image:url(img/u_grow.webp) 40 fill/18px stretch;padding:10px 20px}
 .sheet .card.on{border-image-source:url(img/u_grow.webp);border-image-slice:40 fill;background:none!important;filter:drop-shadow(0 0 6px #ffaa3c) brightness(1.03)}
@@ -442,3 +442,13 @@ body.bigtext .talk{font-size:24px;line-height:1.55}body.bigtext .pick button{fon
 #battle #bmsg#bmsg,#battle #bcmd#bcmd,#battle #bbox:has(.mv)::before,#battle .info.info{background:linear-gradient(#f9ebca,#f9ebca) center/calc(100% - var(--u)*4) calc(100% - var(--u)*4) no-repeat}#battle #bbox:has(.mv) #bcmd#bcmd{background:none}
 @media(pointer:coarse) and (max-height:480px) and (max-width:720px){.gdtop{flex-wrap:wrap;gap:4px}.gdbar{flex:1 1 100%}.gdbar .ty{min-width:40px!important;min-height:40px}.gdbar .ty .tyi{display:none}}
 .grow3:has(figure:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}.grow3:has(figure:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}.grow3:has(figure:nth-child(4)) figcaption{font-size:12px}
+
+/* 차림표 칸도 나무·종이 틀로(사용자 12-30 14:23 화풍 맞추기) */
+.gtile{border:0!important;background:none!important;box-shadow:none!important;border-image:url(img/u_gbtn.webp) 34 fill/17px stretch!important;border-style:solid!important;border-radius:0!important;color:#3a2a14}
+.gtile.on,.ghint.on{background:none!important;box-shadow:none!important}.ghint.on{filter:drop-shadow(0 0 5px #ffaa3c)}
+.gtile.on,.gtile:focus-visible{border-image-source:url(img/u_gbtnfocus.webp)!important;filter:drop-shadow(0 0 5px #ffaa3c)}
+.ghint{border:0!important;background:none!important;box-shadow:none!important;border-style:solid!important;border-radius:0!important;border-image:url(img/u_grow.webp) 40 fill/16px stretch!important;color:#5a3f26}.ghint b{color:#4f6b2a}
+.grew{--h:64px;height:var(--h);min-height:0;padding:0 calc(var(--h)*2.72) 0 calc(var(--h)*1.28)!important;position:relative;border-image-slice:0 400 0 175 fill;border-image-width:0 calc(var(--h)*2.667) 0 calc(var(--h)*1.167);line-height:1.25}
+.grew>img,.grew>.ico,.grew>:first-child{position:absolute;left:calc(var(--h)*.763 - var(--h)*.3);top:calc(var(--h)*.2);width:calc(var(--h)*.6)!important;height:calc(var(--h)*.6)!important;object-fit:contain;margin:0}
+.grew>i{position:absolute;right:calc(var(--h)*.42);top:calc(var(--h)*.4);width:calc(var(--h)*2.15)!important;height:calc(var(--h)*.23)!important;margin:0!important;background:none!important;border:0!important;overflow:hidden;border-radius:99px}
+@media(max-height:520px){.grew{--h:50px}}
