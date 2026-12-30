@@ -141,7 +141,7 @@ const Field = {
   // 나와 겹쳐 보이지 않게 그리는 자리를 벌린다: 몸집만큼 떨어지고, 엇갈릴 때는 옆으로 돌아간다
   apart(g, e) {
     const p = this.p, dx = e.px - p.px, dy = e.py - p.py, X = Math.abs(dx), Y = Math.abs(dy), z = e.size || 58; let ox = 0, oy = 0;
-    const cross = Y < T && X < T && (!e.mate || (e.mv && e.face === OPP[p.face])); if (cross) { const k = Math.min(1, (1 - Math.max(X, Y) / T) * 1.7); if (p.face === 'left' || p.face === 'right') oy = (dy > 3 ? 1 : -1) * Math.max(0, 36 * k - Y); else ox = (X > 3 ? Math.sign(dx) : this.solid(p.x + 1, p.y) ? -1 : 1) * Math.max(0, (z * .5 + 20) * k - X); }
+    const cross = Y < T && X < T && (!e.mate || (e.mv && e.face === OPP[p.face]) || X + Y < T * .8); if (cross) { const k = Math.min(1, (1 - Math.max(X, Y) / T) * 1.7); if (p.face === 'left' || p.face === 'right') oy = (dy > 3 ? 1 : -1) * Math.max(0, 36 * k - Y); else ox = (X > 3 ? Math.sign(dx) : this.solid(p.x + 1, p.y) ? -1 : 1) * Math.max(0, (z * .5 + 20) * k - X); }
     if (!cross && Y < 12 && X >= T * .6 && X < z * .5 + 24) ox += Math.sign(dx) * (z * .5 + 24 - X); if (X < 12 && dy > 0 && Y >= T * .6 && Y < T + 14) oy += Math.max(0, z - 50) * .8;
     e.px += ox; e.py += oy; this.mon(g, e); e.px -= ox; e.py -= oy;
   },
