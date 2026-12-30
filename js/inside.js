@@ -24,7 +24,7 @@ Object.assign(Story, {
   },
   async granny() {
     const f = { face: U('img/f_granny.webp') }; if (F('errand_done')) return say('할머니', '덕분에 이웃과 정을 나눴구나. 고맙다, 얘야.', f);
-    if (F('errand_given')) { setF('errand_done'); await say('할머니', '잘 전해 줬구나! 고맙다. 이건 심부름 값이란다.', f); S.money += 30; give('인절미'); Sound.fx('item'); await say('', '3,000원과 인절미를 받았다!'); return save(true); }
+    if (F('errand_given')) { setF('errand_done'); await say('할머니', '잘 전해 줬구나! 고맙다. 이건 심부름 값이란다.', f); S.money += pay(30); give('인절미'); Sound.fx('item'); await say('', '' + won(pay(30)) + '과 인절미를 받았다!'); return save(true); }
     if (!F('errand_on')) { setF('errand_on'); await say('할머니', '얘야, 초록 지붕 집에 이 꿀빵 꾸러미 좀 전해 주겠니?', f); Sound.fx('item'); return say('', '꿀빵 꾸러미를 맡았다. 옆집 초록 지붕 집으로 가자.'); }
     return say('할머니', '초록 지붕 집은 바로 옆이란다. 부탁하마.', f);
   },

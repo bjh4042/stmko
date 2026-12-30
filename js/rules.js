@@ -15,6 +15,7 @@ function baseDamage(a, d, m) { // 흔들림과 급소를 빼고 계산한 피해
   let z = (m.power * val(a, body ? 'str' : 'spi')) / val(d, body ? 'def' : 'res') * (1 + effLevel(a.level) / 12) / 15 + 1;
   if (m.type === a.mon.type) z *= 1.2 * matchup(m.type, d.mon.type); // 상성은 주 속성 기술에만
   if (a.status === '마름' && body) z *= 0.75;
+  z *= (a.dk || 1) / (d.dk || 1); // 난이도: 우리 편의 공격과 방어 배율(사용자 12-30 20:10)
   return z;
 }
 const speed = (f) => val(f, 'spd') * (f.status === '저림' ? 0.75 : f.status === '움츠림' ? 0.5 : 1);
