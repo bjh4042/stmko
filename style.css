@@ -464,3 +464,24 @@ body.bigtext .talk{font-size:24px;line-height:1.55}body.bigtext .pick button{fon
 .title>p{font-size:12px;padding:2px 12px}.pc .title .go{width:min(1080px,calc(calc(var(--vw)*97)/var(--z)))}
 @media(max-height:480px){.title .go .btn,.touch .title .go .btn{min-height:44px!important;padding:4px 16px!important}.title>p{font-size:10px;padding:1px 10px}.title .go,.touch .title .go{margin-bottom:3px}}
 @keyframes prodown{from{background-position:center 6%}to{background-position:center 64%}}
+
+/* 이름판: 거제도편 원본 판을 그대로 쓰고 모서리가 늘어나지 않게 자른다. 체력·경험치 막대도 거제도편 틀(사용자 12-30 23:15) */
+#battle #foeInfo#foeInfo{border-image:url(img/u_foe.webp) 122 86 84 128 fill/calc(var(--u)*3.7) calc(var(--u)*2.6) calc(var(--u)*2.55) calc(var(--u)*3.9)/calc(var(--u)*1.25) 0 0 0 stretch}
+#battle #mineInfo#mineInfo{border-image:url(img/u_mine.webp) 114 134 84 96 fill/calc(var(--u)*3.45) calc(var(--u)*4.05) calc(var(--u)*2.55) calc(var(--u)*2.9)/calc(var(--u)*1.05) 0 0 0 stretch}
+#battle .info.info{background:none}
+#battle .info.info .hp{border-image:url(img/u_hp.webp) 0 48 fill/0 calc(var(--u)*1.3) stretch;padding:calc(var(--u)*.6) calc(var(--u)*.72)}
+#battle .info.info .hp i,#battle .info.info .hp i.m,#battle .info.info .hp i.l,#battle .info.info .xp i{background:none;border:0 solid transparent;border-image:url(img/u_hpg.webp) 0 35 fill/0 calc(var(--u)*.7) stretch;box-sizing:border-box}
+#battle .info.info .hp i.m{border-image-source:url(img/u_hpy.webp)}#battle .info.info .hp i.l{border-image-source:url(img/u_hpr.webp)}
+#battle .info.info .xp{position:relative;overflow:visible;box-sizing:border-box;height:calc(var(--u)*1.75);min-height:8px;margin:calc(var(--u)*.45) 0 0 calc(var(--u)*6.6);padding:calc(var(--u)*.36) calc(var(--u)*.44);border:0 solid transparent;border-radius:0;background:none;border-image:url(img/u_xpf.webp) 0 33 fill/0 calc(var(--u)*.9) stretch}
+#battle .info.info .xp::before{content:"경험치";position:absolute;right:calc(100% + var(--u)*.7);top:50%;transform:translateY(-50%);font-size:calc(var(--u)*2.05);font-weight:700;line-height:1;color:#2d6fb8;white-space:nowrap}
+#battle .info.info .xp i{border-image:url(img/u_xp.webp) 0 27 fill/0 calc(var(--u)*.5) stretch;height:100%;transition:none}
+#battle .info.info .xp.flash i{border-image-source:url(img/u_hpy.webp);filter:brightness(1.12)}#battle .info.info .xp.flash{filter:drop-shadow(0 0 calc(var(--u)*.8) #ffe14a)}
+/* 글상자와 단추도 거제도편 원본 틀로, 모서리가 찌그러지지 않게 */
+#battle #bmsg#bmsg,#battle #bcmd#bcmd,#battle #bbox:has(.mv)::before{background:none}
+#battle #bmsg#bmsg{border-image:url(img/u_xtalk.webp) 84 50 48 122 fill/calc(var(--u)*3.4) calc(var(--u)*2) calc(var(--u)*1.95) calc(var(--u)*4.95) stretch}
+#battle #bcmd#bcmd,#battle #bbox:has(.mv)::before{border-image:url(img/u_xcmdp.webp) 72 48 46 104 fill/calc(var(--u)*2.95) calc(var(--u)*1.95) calc(var(--u)*1.85) calc(var(--u)*4.25) stretch}
+#battle #bbox:has(.mv) #bcmd#bcmd{border-image:none}
+#battle #bbox:has(.mv) #bmsg#bmsg{border-image:url(img/u_xminfo.webp) 104 78 84 105 fill/calc(var(--u)*2.9) calc(var(--u)*2.15) calc(var(--u)*2.35) calc(var(--u)*2.9) stretch}
+#battle #bcmd#bcmd:not(.mv) button{border-image-slice:52 64 52 64 fill;border-image-width:calc(var(--u)*2.1) calc(var(--u)*2.6) calc(var(--u)*2.1) calc(var(--u)*2.6)}
+#battle #bcmd#bcmd.mv button{border-image:url(img/u_xmove.webp) 50 fill/calc(var(--u)*2) stretch}#battle #bcmd#bcmd.mv button.on{border-image-source:url(img/u_xmove1.webp)}#battle #bcmd#bcmd.mv button.dim{border-image-source:url(img/u_xmove0.webp)}
+#battle #bcmd#bcmd:not(.mv) button:nth-child(1){border-image-source:url(img/u_xfight.webp)}#battle #bcmd#bcmd:not(.mv) button.on:nth-child(1){border-image-source:url(img/u_xfight1.webp)}#battle #bcmd#bcmd:not(.mv) button:nth-child(2){border-image-source:url(img/u_xbag.webp)}#battle #bcmd#bcmd:not(.mv) button.on:nth-child(2){border-image-source:url(img/u_xbag1.webp)}#battle #bcmd#bcmd:not(.mv) button:nth-child(3){border-image-source:url(img/u_xparty.webp)}#battle #bcmd#bcmd:not(.mv) button.on:nth-child(3){border-image-source:url(img/u_xparty1.webp)}#battle #bcmd#bcmd:not(.mv) button:nth-child(4){border-image-source:url(img/u_xrun.webp)}#battle #bcmd#bcmd:not(.mv) button.on:nth-child(4){border-image-source:url(img/u_xrun1.webp)}
