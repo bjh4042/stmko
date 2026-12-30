@@ -19,5 +19,7 @@
     const i = w.querySelector('input'), end = (v) => { w.remove(); done(v); }; ['keydown', 'keyup', 'keypress', 'pointerdown', 'touchstart', 'mousedown', 'click'].forEach((t) => w.addEventListener(t, (e) => { e.stopPropagation(); if (t === 'keydown' && e.key === 'Enter') end(i.value); if (t === 'keydown' && e.key === 'Escape') end(null); }));
     w.querySelector('[data-k=ok]').onclick = () => end(i.value); w.querySelector('[data-k=no]').onclick = () => end(null); document.querySelector('#game').appendChild(w); setTimeout(() => i.focus(), 30); });
   window.useCode = async (v) => { const k = (v || '').replace(/\s/g, ''); if (!k) return false; const f = CODES[hs(k)]; if (!f) { toast('그런 낱말은 없어요.'); return false; } const t = f(); setF('code_used'); Sound.fx('item'); save(true); toast(t); return true; };
+  window.codeOK = () => F('opening_done') && !Battle.on;   // 설정 화면의 '비밀 낱말 넣기' 칸(12-30)
+  window.codeBox = async () => { await window.useCode(await typeIn()); };
   { let n = 0, t0 = 0; const P = document.querySelector('#place'); P.style.pointerEvents = 'auto'; P.addEventListener('pointerdown', () => { const t = Date.now(); n = t - t0 < 700 ? n + 1 : 1; t0 = t; if (n >= 7 && !Input.stack.length && !Field.busy && !Battle.on && F('opening_done')) { n = 0; Field.do(async () => { await window.useCode(await typeIn()); }); } }); }
   const bigText = (window.bigText = () => document.body.classList.toggle('bigtext', !!OPT.big)); bigText(); }
