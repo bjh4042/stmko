@@ -1,4 +1,4 @@
-// 고장 테마(강원은 눈): 지도에 테마가 있고 그 그림이 있으면 '이름_테마' 그림을 쓴다(nation_spec.js의 THM·THMI)
+// 고장 테마: 지도에 테마가 있고 그 그림이 있으면 '이름_테마' 그림을 쓴다(nation_spec.js의 THM·THMI)
 const TH = (pre, n) => { const t = window.THM?.[window.Field?.map?.id]; return t && window.THMI?.includes(pre + n + '_' + t) ? n + '_' + t : n; };
 // 들판: 지도, 걷기, 사람, 돌아다니는 생태몬
 const T = 48, VEC = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }, OPP = { up: 'down', down: 'up', left: 'right', right: 'left' }, ROW = { down: 0, right: 1, left: 2, up: 3 };

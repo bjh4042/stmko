@@ -11,7 +11,7 @@ if (MAPS.daegu && MON['수달']) {
   Object.assign(Story, {
     async sanghwa() { const n = '이상화 연구원', f = { face: U('img/f_sanghwa.webp') };
       if (!F('d_told')) { await say(n, `${PCS()} 봄소식만큼 반갑구나.`, f); await say(n, `팔공산 숲에는 밤마다 나무 사이를 나는 ${nameOf('하늘다람쥐')}가 살아. 그런데 요즘 통 안 보인단다.`.replace(/([가-힣]+)가 살아/, (_, w) => josa(w, '이', '가') + ' 살아'), f); await say(n, '밤에도 숲이 대낮처럼 환하다는 이야기가 들려. 서쪽 숲길을 살펴봐 주겠니?', f); setF('d_told'); return save(true); }
-      if (!F('palgong_restored')) return say(n, '팔공산은 서쪽 길이야. 조명은 줄이 끝나는 쪽부터 꺼야 안전하단다.', f); if (!F('badge_dg')) return say(n, '숲이 다시 어두워졌구나! 이제 떨림은 남쪽 금호강에서 와. 물가에 남은 발자국을 읽어 보렴.', f); return say(n, '대구의 증표도 얻었구나. 네가 다녀간 들마다 봄이 오는 것 같아.', f); },
+      if (!F('palgong_restored')) return say(n, '팔공산은 서쪽 길이야. 조명은 줄이 끝나는 쪽부터 꺼야 안전하단다.', f); if (!F('badge_dg')) return say(n, '숲이 다시 어두워졌구나! 이제 떨림은 남쪽 금호강에서 와. 물가에 남은 발자국을 읽어 보렴.', f); return say(n, '대구의 증표도 얻었구나. 네가 다녀간 들마다 살아나는 것 같아.', f); },
     async camp(e) { if (!F('d_told')) return say('', '숲속을 환하게 비추는 캠핑 조명이다. 눈이 부시다.'); if (F('off_' + e.id)) return say('', '꺼진 조명이다. 나무 사이가 다시 어둑해졌다.'); await say('', CORD[e.id], { keep: true }); const c = await pick(['끈다', '그대로 둔다']); closeTalk(); if (c !== 0) return;
       if (CAMP.find((k) => !F('off_' + k)) !== e.id) { Sound.fx('status'); return say('', '아직 뒤로 전기가 흐르는 줄이 있다. 줄이 끝나는 조명부터 차례로 끄자.'); } setF('off_' + e.id); Sound.fx('ok'); Field.refresh(); const n = CAMP.filter((k) => F('off_' + k)).length; await say('', n < 3 ? `조명을 껐다. (${n} / 3)` : '조명을 모두 껐다! 숲길 쪽에서 누가 투덜거린다.'); save(true); },
     camp1(e) { return this.camp(e); }, camp2(e) { return this.camp(e); }, camp3(e) { return this.camp(e); },

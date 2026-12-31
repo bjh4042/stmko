@@ -21,7 +21,7 @@ const Sky = {
   now(id) { // {k: 날씨, live: 실제 날씨인가}
     if (!this.outdoor(id)) return { k: 'clear', live: false }; if (S?.wx) return { k: S.wx, live: false }; const v = OPT.sky !== 0 && Date.now() - this.at < 108e5 && this.data?.[id]; if (v) return { k: v.k, live: true };
     // 받지 못했을 때는 여섯 시간마다 바뀌는 놀이 날씨. 모두에게 같은 날씨가 나온다
-    const h = Math.floor((Date.now() + 324e5) / 216e5); let x = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; x = Math.imul(x ^ (x >>> 13), 3266489917) >>> 0; x = ((x ^ (x >>> 16)) >>> 0) % 100; const wt = seasonNow() === '겨울' && !/^sea_|^dokdo|^jeju$|^daejeong|^gotjawal/.test(id); return { k: x < 65 ? 'clear' : x < 88 ? 'cloud' : wt ? 'snow' : 'rain', live: false };
+    const h = Math.floor((Date.now() + 324e5) / 216e5); let x = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; x = Math.imul(x ^ (x >>> 13), 3266489917) >>> 0; x = ((x ^ (x >>> 16)) >>> 0) % 100; const wt = seasonNow(id) === '겨울' && !/^sea_|^dokdo|^jeju$|^daejeong|^gotjawal/.test(id); return { k: x < 65 ? 'clear' : x < 88 ? 'cloud' : wt ? 'snow' : 'rain', live: false };
   },
   wet(id) { const n = this.now(id); if (n.k === 'rain' || n.k === 'heavy') return true; return !!(n.live && this.data[id].wet) || rnd() < .1; },
   // 해 뜨고 지는 때(한국 시각, 시간). 날짜와 자리로 셈한다
