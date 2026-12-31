@@ -14,9 +14,12 @@ const Sound = {
   cache: {}, bgm: null, name: '', want: '', live: false,
   // 생태몬 울음: 갈래마다 같은 소리라도 종마다 높낮이를 달리해 저마다의 목소리로 들리게 한다
   cry(m) { const n = cryOf(m), f = m.f || m; if (!OPT.snd || !this.live) return; let h = 7; for (const c of f) h = (h * 31 + c.charCodeAt(0)) >>> 0; const a = new Audio(U(`snd/${n}.mp3`)); a.preservesPitch = false; a.playbackRate = Math.max(.6, .86 + (h % 29) / 100 - (m.sg || 0) * .08); a.volume = .6; a.play().catch(() => {}); this.last = n; },
-  fx(n) { if (!OPT.snd || !this.live) return; const a = (this.cache[n] ||= new Audio(U(`snd/${n}.mp3`))); const b = a.paused ? a : a.cloneNode(); b.volume = 0.5; b.currentTime = 0; b.play().catch(() => {}); },
+  // 아이폰은 누르는 순간이 아닌 때(타이머) 낸 소리를 막는 일이 있다. 처음 누를 때 연 소리판(WebAudio)으로 내고, 못 쓰면 예전처럼 낸다
+  ctx: null, buf: {}, open() { try { const C = window.AudioContext || window.webkitAudioContext; if (!C || location.protocol === 'file:') return; if (!this.ctx) { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* 없는 기기 */ } this.ctx = new C(); } if (this.ctx.state !== 'running') this.ctx.resume?.()?.catch?.(() => {}); } catch { this.ctx = null; } },
+  pre(n) { if (!this.ctx || this.buf[n]) return; this.buf[n] = 1; fetch(U(`snd/${n}.mp3`)).then((r) => r.arrayBuffer()).then((b) => new Promise((ok, no) => this.ctx.decodeAudioData(b, ok, no))).then((b) => { this.buf[n] = b; }).catch(() => { this.buf[n] = 0; }); },
+  fx(n) { if (!OPT.snd || !this.live) return; const B = this.buf[n]; if (this.ctx?.state === 'running' && B && B !== 1) { const q = this.ctx.createBufferSource(), v = this.ctx.createGain(); q.buffer = B; v.gain.value = .5; q.connect(v); v.connect(this.ctx.destination); q.start(); return; } this.pre(n); const a = (this.cache[n] ||= new Audio(U(`snd/${n}.mp3`))); const b = a.paused ? a : a.cloneNode(); b.volume = 0.5; b.currentTime = 0; b.play().catch(() => {}); },
   music(n) { this.want = n; if (!this.live) return; if (this.name === n && this.bgm && !this.bgm.paused) return; this.name = n; const old = this.bgm; if (old) { let v = old.volume; const t = setInterval(() => { v -= 0.06; if (v <= 0) { old.pause(); clearInterval(t); } else old.volume = v; }, 40); } if (!n || !OPT.bgm) { this.bgm = null; return; } const a = new Audio(U(`snd/bgm_${n}.mp3`)); a.loop = true; a.volume = 0.32; a.play().catch(() => {}); this.bgm = a; },
-  wake() { if (this.live) return; this.live = true; this.music(this.want); },
+  wake() { this.open(); if (this.live) return; this.live = true; this.music(this.want); },
 };
 document.addEventListener('visibilitychange', () => { if (Sound.bgm) document.hidden ? Sound.bgm.pause() : OPT.bgm && Sound.bgm.play().catch(() => {}); });
 
@@ -38,7 +41,7 @@ addEventListener('keydown', (e) => {
 });
 addEventListener('keyup', (e) => { if (e.key === 'Shift') Input.run = false; const k = KEY[e.code]; if (DIRS.includes(k)) { Input.held = Input.held.filter((x) => x !== k); Input.dir = Input.held[Input.held.length - 1] || null; } });
 addEventListener('blur', () => { Input.held = []; Input.dir = null; Input.run = false; });
-addEventListener('pointerdown', () => Sound.wake(), true);
+addEventListener('pointerdown', () => Sound.wake(), true); for (const t of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(t, () => Sound.live && Sound.open(), true);
 function setupPad() {
   const pad = $('#pad'), d = $('#dpad'), knob = $('#dpad i'); const show = () => { pad.hidden = false; };
   if (matchMedia('(pointer:coarse)').matches) show(); addEventListener('touchstart', show, { once: true, passive: true });
