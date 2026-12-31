@@ -490,3 +490,9 @@ body.bigtext .talk{font-size:24px;line-height:1.55}body.bigtext .pick button{fon
 #place .sky{font-size:13.5px}#keys,#keys b{font-size:14px}.gtile small,.gwide small{font-size:14.5px}.grow .ty{font-size:14px}.gdrow small{font-size:13.5px}.gopt small{font-size:14px}.gmapkey,.gmapkey b{font-size:13px}
 @media(max-height:520px){#place .sky{font-size:13px}#battle .info.info .tys .ty{font-size:11.5px;padding:0 6px}#battle .info.info .r2,#battle .info.info .r2 span{font-size:14px}.gmap2 small,.gms p,.gms i,.gmaptop b,.gmaptop span{font-size:14px}.gwide small{font-size:14px}}
 .gmap2 .gmapkey{font-size:13px}
+
+/* 고향 고르기: 열여섯 칸이 한 화면에(12-31 10:16) */
+.cities.cities{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:min(14px,2.2vmin);height:calc(var(--vh,1vh)*62);max-height:440px}.cities .card{min-height:0;height:auto;padding:4px;justify-content:center}.cities .card b{font-size:21px}
+
+/* 첫 생태몬 넷을 한 화면에(12-31 10:19) */
+.four.four{display:grid;grid-template-columns:repeat(4,1fr);gap:min(14px,2.2vmin)}.four .card.card{padding:8px 4px;min-width:0}.four .card.card img:not(.tyi){width:min(180px,calc(var(--vh)*44),calc(var(--vw)*20));height:min(180px,calc(var(--vh)*44),calc(var(--vw)*20))}.four .card small{word-break:keep-all}
