@@ -1,0 +1,12 @@
+{
+ "id": "./", "name": "생태몬스터: 대한민국", "short_name": "생태몬스터", "lang": "ko",
+ "description": "생태몬과 함께 우리나라 열여섯 고장을 여행하는 모험 게임 (베타)",
+ "start_url": "./", "scope": "./", "display": "fullscreen", "display_override": ["fullscreen", "standalone"], "orientation": "landscape",
+ "background_color": "#2b4a35", "theme_color": "#2b4a35",
+ "icons": [
+  {"src": "app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "app/icon-m-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+  {"src": "app/icon-m-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}
