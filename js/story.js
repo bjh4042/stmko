@@ -21,7 +21,7 @@ function goalText() { if (!S) return ''; if (F('opening_done') && (far() || S.or
 function gnGoal() {
   if (!S) return ''; if (!F('met_rival')) return `${josa(S.rival.name, '과', '와')} 이야기해 보자`; if (!F('searching')) return '연구소로 들어가자'; if (!F('opening_done')) return `놀란 생태몬 찾기 ${O4().filter((s) => F('found_' + s)).length} / 4`;
   if (!F('learned_main')) return Field.map?.id === 'wetland' ? '보리와 할아버지의 말을 듣고 안내판을 읽은 뒤 문익점 연구원에게 가자' : '서쪽 숲길을 지나 우포늪으로 가자'; if (!F('agent1_done')) return '늪 동쪽 길을 막은 사람을 만나 보자'; if (!F('agent2_done')) return '수문 앞의 행동대원에게서 열쇠를 되찾자';
-  if (!F('wetland_restored')) return `물높이 맞추기: ${[['gate', '수문'], ['paddy', '마른 논'], ['shore', '얕은 물가']].map(([k, n]) => (F(k + '_ok') ? n + ' ✓' : n)).join(' · ')}`; if (!F('badge_gyeongnam')) return '늪 북쪽 나루에서 기다리는 지킴이 논개와 겨루자'; if (!F('ending_seen')) return '남쪽 나루의 보리에게 가 보자'; if (!F('hangyeol_seen')) return '우포늪 남쪽 길로 나가 보자';
+  if (!F('wetland_restored')) return `물높이 맞추기: ${[['gate', '수문'], ['paddy', '마른 논'], ['shore', '얕은 물가']].map(([k, n]) => (F(k + '_ok') ? n + ' ✓' : n)).join(' · ')}`; if (!F('badge_gyeongnam')) return '늪 북쪽 나루에서 기다리는 지킴이 우재룡과 겨루자'; if (!F('ending_seen')) return '남쪽 나루의 보리에게 가 보자'; if (!F('hangyeol_seen')) return '우포늪 남쪽 길로 나가 보자';
   if (!F('protect_on')) return '문익점 연구원의 부탁을 들어 보자'; if (!F('protect_done')) { const n = rest3().filter((s) => F('safe_' + s)).length; return n < rest3().length ? `보금자리 지키기 ${n} / ${rest3().length}` : '문익점 연구원에게 돌아가자'; } return '경남편을 마쳤어요! 기차를 타고 이웃 고장으로 가 보자';
 }
 function questList() {
@@ -30,7 +30,7 @@ function questList() {
   q.push({ kind: '이웃 부탁', name: '장대를 잃은 뱃사공', text: F('pole_done') ? '장대를 찾아 드렸다.' : F('pole_found') ? '우륵 할아버지께 장대를 드리자.' : F('pole_on') ? '늪 물가 세 곳에서 반짝이는 자리를 살펴보자.' : '우포늪의 뱃사공 우륵 할아버지에게 이야기를 듣자.', done: F('pole_done') });
   q.push({ kind: '생물 조사', name: '불가사리를 먹는 고둥', text: F('survey_done') ? '나팔고둥의 먹이를 알아냈다.' : F('conch_seen') ? '이순신 연구원에게 알려 주자.' : '바닷가 바위 웅덩이에서 나팔고둥을 찾아보자.', done: F('survey_done') });
   q.push({ kind: '옛이야기', name: '북을 매단 나무', text: F('drum_done') ? '북소리싹과 친구가 되었다.' : F('drum_on') ? `숲길에서 이야기 토막 모으기 ${[1, 2, 3].filter((i) => F('drum' + i)).length} / 3` : '숲길 동쪽의 곽재우 어르신을 찾아가자.', done: F('drum_done') });
-  if (F('errand_on')) q.push({ kind: '이웃 부탁', name: '꿀빵 심부름', text: F('errand_done') ? '꿀빵 꾸러미를 전하고 돌아왔다.' : F('errand_given') ? '파란 지붕 집 할머니께 돌아가자.' : '전망 탑 오른쪽의 이웃 아저씨께 꿀빵 꾸러미를 전하자.', done: F('errand_done') });
+  if (F('errand_on')) q.push({ kind: '이웃 부탁', name: '꿀빵 심부름', text: F('errand_done') ? '꿀빵 꾸러미를 전하고 돌아왔다.' : F('errand_given') ? '가게 옆 할머니께 돌아가자.' : '전망 탑 오른쪽의 이웃 아저씨께 꿀빵 꾸러미를 전하자.', done: F('errand_done') });
   if (F('busan_open')) q.push({ kind: '부산편', name: '눈고니가 내려앉을 갈대밭', text: busanGoal(), done: F('badge_busan') });
   if (F('ulsan_open')) q.push({ kind: '울산편', name: '까막둥이 잠드는 대숲', text: ulsanGoal(), done: F('badge_ulsan') });
   if (F('gb_open')) q.push({ kind: '경북편', name: '붉은모시가 돌아올 꽃밭', text: gbGoal(), done: F('badge_gb') });
@@ -98,7 +98,7 @@ const Story = {
     const D = DLG.learn; if (!F('learned_main')) { if (!(F('talk_bori') && F('talk_gp') && F('read_board'))) return sayN('도담 연구원', '안녕! 보리와 할아버지께 이야기를 듣고 안내판도 읽어 볼래?'); await play(D.slice(17)); setF('learned_main'); save(true); return; }
     if (F('protect_done')) return sayN('도담 연구원', '네 곳의 쉼터가 모두 조용해. 정말 고마워!'); const P = DLG.protect; if (F('hangyeol_seen') && !F('protect_on')) { await play(P.slice(1, 3)); setF('protect_on'); await say('', `${rest3().map((s) => ({ 담비: '숲길', 따오기: '우포늪', 나팔고둥: '바닷가', 독수리: '들판' }[s])).join(', ')}의 보금자리를 지키자.`); save(true); return; }
     if (F('protect_on')) { if (rest3().every((s) => F('safe_' + s))) { await line(P.find((i) => i.when?.includes('경남일 때'))); for (const s of rest3()) await join(s, 8); setF('protect_done'); save(true); return; } return sayN('도담 연구원', '행동대가 보금자리 앞에 있을 거야. 조심해!'); }
-    if (F('ending_seen')) return sayN('도담 연구원', '남쪽 길에 못 보던 어른이 서 계시더라.'); await sayN('도담 연구원', F('wetland_restored') ? '레벨 10쯤, 친구 셋이면 논개 님과 겨룰 만할 거야.' : F('gate_key') ? '물은 높은 곳에서 낮은 곳으로만 흘러. 막히면 힌트를 눌러 봐.' : '동쪽 수문 쪽을 살펴봐 줄래?');
+    if (F('ending_seen')) return sayN('도담 연구원', '남쪽 길에 못 보던 어른이 서 계시더라.'); await sayN('도담 연구원', F('wetland_restored') ? '레벨 10쯤, 친구 셋이면 우재룡 님과 겨룰 만할 거야.' : F('gate_key') ? '물은 높은 곳에서 낮은 곳으로만 흘러. 막히면 힌트를 눌러 봐.' : '동쪽 수문 쪽을 살펴봐 줄래?');
   },
   async agent1() { const D = DLG.cause; if (!F('learned_main')) return sayN('행동대원 1', D[0].text); await play(D.slice(0, 3)); if ((await duel('agent1')) !== 'win') return; await line(D[3]); await fade(true); setF('agent1_done'); Field.refresh(); await fade(false); save(true); },
   async agent2() { const D = DLG.cause; await play(D.slice(4, 9)); if ((await duel('agent2')) !== 'win') return; await line(D[9]); await fade(true); setF('agent2_done', 'gate_key'); Field.refresh(); await fade(false); Sound.fx('key'); await say('', '수문 열쇠를 얻었다! 수문과 논과 물가의 물높이를 맞추자.'); save(true); },
@@ -106,6 +106,7 @@ const Story = {
     const P = PUZ[id], D = DLG.restore; if (F(id + '_ok')) return say('', `${P.place}의 물높이가 알맞다.`); if (!F('gate_key')) return say('', '물길을 조절하는 곳이다. 열쇠가 있어야 열 수 있다.'); if (!F('try_' + id)) { setF('try_' + id); await play(D.filter((i) => i.place === P.place)); } if (!(await puzzleScreen(P))) return; setF(id + '_ok'); Sound.fx('win'); await play(D.filter((i) => i.place === { gate: '수문을 맞춘 뒤', paddy: '논을 맞춘 뒤', shore: '물가를 맞춘 뒤' }[id]));
     if (F('gate_ok') && F('paddy_ok') && F('shore_ok')) { await fade(true); setF('wetland_restored'); Field.refresh(); await wait(300); await fade(false); Sound.fx('key'); Sound.music('restore'); const off = await scene('restore'); await say('', '늪의 물빛이 맑아졌다. 물속에 작은 생태몬들이 보인다.'); await off(); await say('', '서쪽 갈대 울타리가 열렸다!'); await say('', '북쪽 나루에 누군가 나타났다.'); } save(true);
   },
+  async nongae() { await sayN('논개', '나는 논개. 진주의 논개와 이름이 같지. 이 누각에서 남강을 돌본단다.'); return sayN('논개', F('badge_gyeongnam') ? '우포늪의 재룡이에게 증표를 받았구나! 강도 늪도 한 물줄기란다. 고맙다.' : F('wetland_restored') ? '우포늪에 물이 돌아왔다지? 북쪽 나루에서 지킴이 우재룡이 기다릴 거다.' : '위쪽 숲길을 지나면 우포늪이야. 요즘 물이 줄어 걱정이구나.'); },
   async yeoul() {
     if (F('badge_gyeongnam')) return sayN('여울', '물길이 이어지듯 우리도 다시 만나겠지.'); const D = DLG.leader; if (!S.lost.yeoul) await play(D.slice(0, 5)); else await sayN('여울', D[4].text); const top = Math.max(...S.party.map((m) => m.lv)); if (top < 8 && !S.lost.hint) { S.lost.hint = 1; await line(D[5]); if (!(await ask('지금 겨룰까?', '겨룰래', '더 준비할래'))) return; } const r = await duel('yeoul', { soft: 1 });
     if (r !== 'win') { S.lost.yeoul = (S.lost.yeoul || 0) + 1; await line(D[9]); if (S.lost.yeoul >= 2) await line(D[10]); return toRest(); } await line(D[6]); await line(D[7]); setF('badge_gyeongnam'); Sound.fx('badge'); await badgeShow(); await line(D[8]); give('씨앗:개울물줄기', 1); Sound.fx('item'); await say('', '개울물줄기 씨앗을 받았다!'); save(true);

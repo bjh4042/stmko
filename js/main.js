@@ -38,7 +38,7 @@ let lastT = 0; function loop(t) { const dt = Math.min(.05, (t - lastT) / 1000 ||
 // 세로로 들고 있으면 한 번 알려 준다. 눕히지 않아도 화면은 이미 가로로 그려져 있다
 function turnTip() { if (!GS.rot) return; const d = el('<div class="turn"><i></i><b>휴대폰을 옆으로 눕혀 주세요</b><small>이 게임은 가로 화면으로만 해요</small></div>'); $('#game').append(d); setTimeout(() => { d.style.opacity = 0; }, 2600); setTimeout(() => d.remove(), 3200); }
 async function start() {
-  setupPad(); turnTip(); Sky.init(); Field.resize(); addEventListener('resize', () => Field.resize()); const fresh = await titleScreen(); await (window.PKE || 0); await fade(true); if (fresh) { if (S.home !== 'gn') { S.map = HOME[S.home].town; [S.x, S.y] = MAPS[S.map].start; S.face = 'right'; } else { S.x = 14; S.y = 11; S.face = 'right'; } } if (MAPS[S.map].rows[S.y]?.[S.x] === undefined || (S.flags.sk_surf ? '#HP' : '#HWP').includes(MAPS[S.map].rows[S.y][S.x])) Object.assign(S, S.rest);
+  setupPad(); turnTip(); Sky.init(); Field.resize(); addEventListener('resize', () => Field.resize()); const fresh = await titleScreen(); await (window.PKE || 0); await fade(true); if (fresh) { if (S.home !== 'gn') { S.map = HOME[S.home].town; [S.x, S.y] = MAPS[S.map].start; S.face = 'right'; } else { S.x = 14; S.y = 11; S.face = 'right'; } } if (MAPS[S.map].rows[S.y]?.[S.x] === undefined || (S.flags.sk_surf ? '#HPT' : '#HWPT').includes(MAPS[S.map].rows[S.y][S.x])) Object.assign(S, S.rest);
   await Field.load(S.map, S.x, S.y, S.face); await fade(false); if (fresh) await Story.begin(); else if (!F('met_rival')) await Story.begin(); else await Story.enter(S.map);
 }
 $('#fade').classList.remove('on'); requestAnimationFrame(loop); start();

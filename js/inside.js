@@ -26,7 +26,7 @@ Object.assign(Story, {
     const f = { face: U('img/f_granny.webp') }; if (F('errand_done')) return say('할머니', '덕분에 이웃과 정을 나눴구나. 고맙다, 얘야.', f);
     if (F('errand_given')) { setF('errand_done'); await say('할머니', '잘 전해 줬구나! 고맙다. 이건 심부름 값이란다.', f); S.money += pay(30); give('인절미'); Sound.fx('item'); await say('', '' + won(pay(30)) + '과 인절미를 받았다!'); return save(true); }
     if (!F('errand_on')) { setF('errand_on'); await say('할머니', '얘야, 이웃 아저씨께 이 꿀빵 꾸러미 좀 전해 주겠니?', f); Sound.fx('item'); return say('', '꿀빵 꾸러미를 맡았다. 전망 탑 오른쪽에 있는 이웃 아저씨께 가자.'); }
-    return say('할머니', '이웃 아저씨는 우리 집에서 남쪽으로 내려가면 전망 탑 오른쪽에 있단다. 부탁하마.', f);
+    return say('할머니', '이웃 아저씨는 여기서 남쪽으로 내려가면 전망 탑 오른쪽에 있단다. 부탁하마.', f);
   },
   async dad() {
     const f = { face: U('img/f_dad.webp') }; if (F('errand_on') && !F('errand_given')) { setF('errand_given'); await say('이웃 아저씨', '옆집 할머니가 보내셨다고? 잘 먹겠다고 전해 주렴!', f); return say('', '꿀빵 꾸러미를 전했다. 할머니께 돌아가자.'); }
