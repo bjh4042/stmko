@@ -1,13 +1,13 @@
 // 고장 골라 시작하기: 어느 고장에서든 같은 첫 이야기(story.js의 intro·incident·found·firstFriend)를 그 고장 연구소·연구원·스타팅 넷으로 치른다.
 // 레벨은 찾아간 차례(S.order)에 맞춘다(state.js lvShift). 경남에서 시작하면 예전 그대로다.
 const HOME = {
-  gn: { name: '창원', st: 'in_station', goal: () => gnGoal() },
+  gn: { name: '경남', st: 'in_station', goal: () => gnGoal() },
   busan: { name: '부산', town: 'busan', lab: 'in_blab', st: 'in_bstation', who: 'jangyeongsil', nm: '장영실 연구원', way: '을숙도 갈대밭 쪽', mons: ['큰고니', '갈매기', '고등어', '가는동자꽃'], goal: () => busanGoal() },
   ulsan: { name: '울산', town: 'ulsan', lab: 'in_ulab', st: 'in_ustation', who: 'choihyeonbae', nm: '최현배 연구원', way: '십리대숲 쪽', mons: ['구렁이', '물수리', '귀신고래', '황어'], goal: () => ulsanGoal() },
-  gb: { name: '경주', town: 'gyeongju', lab: 'in_glab', st: 'in_gstation', who: 'deokman', nm: '덕만 연구원', way: '첨성대 들판 쪽', mons: ['붉은점모시나비', '재두루미', '여우', '큰바다사자'], goal: () => gbGoal() } };
+  gb: { name: '경북', town: 'gyeongju', lab: 'in_glab', st: 'in_gstation', who: 'deokman', nm: '덕만 연구원', way: '첨성대 들판 쪽', mons: ['붉은점모시나비', '재두루미', '여우', '큰바다사자'], goal: () => gbGoal() } };
 // 기찻길 그물(사용자 12-25 확정, pilot/docs/REGIONS.md 1). 제주는 배로 오간다: 전남(목포·완도 등)과 경남(삼천포)에서만 배가 뜬다(2026-12 확인, 사용자 12-30 15:41). 부산·인천·여수에서는 제주 배가 없다
 const ADJ = { gn: ['busan', 'jn', 'jj'], busan: ['gn', 'ulsan'], ulsan: ['busan', 'gb'], gb: ['ulsan', 'dg'], dg: ['gb', 'dj', 'cb'], dj: ['dg', 'sj', 'jb'], sj: ['dj', 'cn', 'gg', 'cb'], cn: ['sj', 'jb', 'se'], jb: ['cn', 'dj', 'jn'], jn: ['jb', 'jj', 'gn'], jj: ['jn', 'gn'], ic: ['se'], se: ['ic', 'gg', 'cn'], gg: ['se', 'sj', 'gw'], gw: ['gg', 'cb'], cb: ['sj', 'dg', 'gw'] };
-const ARR = { gn: '창원역에 내렸다. 벚나무 길이 역 앞까지 이어진다.', busan: '부산역에 내렸다. 짭조름한 바닷바람이 분다.', ulsan: '태화강역에 내렸다. 강바람에 대나무 잎 스치는 소리가 실려 온다.', gb: '경주역에 내렸다. 멀리 둥근 언덕 같은 옛 무덤들이 보인다.', dg: '동대구역에 내렸다. 높은 산이 도시를 빙 둘러싸고 있다.', dj: '대전역에 내렸다. 갓 구운 빵 냄새가 역 앞까지 풍겨 온다.', sj: '세종에 내렸다. 넓은 호수 위로 바람이 불어온다.' };
+const ARR = { gn: '창원역에 내렸다. 벚나무 길이 역 앞까지 이어진다.', busan: '부산역에 내렸다. 짭조름한 바닷바람이 분다.', ulsan: '태화강역에 내렸다. 강바람에 대나무 잎 스치는 소리가 실려 온다.', gb: '안동역에 내렸다. 낙동강 물길을 따라 옛 기와집과 정자가 보인다.', dg: '동대구역에 내렸다. 높은 산이 도시를 빙 둘러싸고 있다.', dj: '대전역에 내렸다. 갓 구운 빵 냄새가 역 앞까지 풍겨 온다.', sj: '세종에 내렸다. 넓은 호수 위로 바람이 불어온다.' };
 window.addHome?.(HOME, ADJ); // 나머지 고장을 더한다
 for (const k in ADJ) ADJ[k] = ADJ[k].filter((r) => HOME[r]);
 // 찾아간 고장 차례. 옛 저장(경남에서 시작)에는 없을 수 있어 열린 고장으로 채운다

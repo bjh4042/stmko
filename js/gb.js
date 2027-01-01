@@ -3,7 +3,7 @@ Object.assign(SPR, { deokman: 'deokman', g_kid: 'kid', g_aunt: 'uaunt', gstaff: 
 Object.assign(FACE, { '이사부 지킴이': 'isabu', '덕만 연구원': 'deokman' });
 ['deokman', 'isabu'].forEach((k) => FULL.add(k));
 const FENCES = ['fence1', 'fence2', 'fence3'], DIRS4 = ['북', '서', '동', '남'];
-window.gbGoal = () => { if (!F('badge_ulsan') && !F('gb_open')) return ''; if (!F('gb_open')) return '태화강역에서 기차를 타면 경주로 갈 수 있어요'; if (!F('g_told')) return '경주 생태 연구소의 덕만 연구원과 이야기해 보자'; if (!F('cheomseong_restored')) { const n = FENCES.filter((k) => F('up_' + k)).length; return n < 3 ? `첨성대 들판의 꽃밭 울타리 세우기 ${n} / 3` : '들판 길의 행동대원과 겨루자'; } if (!F('compass_ok')) return '감포 바닷가의 방위 돌을 살펴보자'; if (!F('badge_gb')) return '감포의 이사부 지킴이와 겨루자'; return '경북편을 마쳤어요!'; };
+window.gbGoal = () => { if (!F('badge_ulsan') && !F('gb_open')) return ''; if (!F('gb_open')) return '태화강역에서 기차를 타면 경북으로 갈 수 있어요'; if (!F('g_told')) return '경북 생태 연구소의 덕만 연구원과 이야기해 보자'; if (!F('cheomseong_restored')) { const n = FENCES.filter((k) => F('up_' + k)).length; return n < 3 ? `첨성대 들판의 꽃밭 울타리 세우기 ${n} / 3` : '들판 길의 행동대원과 겨루자'; } if (!F('compass_ok')) return '감포 바닷가의 방위 돌을 살펴보자'; if (!F('badge_gb')) return '감포의 이사부 지킴이와 겨루자'; return '경북편을 마쳤어요!'; };
 Object.assign(Story, {
   async deokman() { const n = '덕만 연구원', f = { face: U('img/f_deokman.webp') };
     if (!F('g_told')) { await say(n, `${PCS()} 별자리처럼 반가운 소식이야.`, f); await say(n, '첨성대 들판 꽃밭에 사는 붉은모시가 요즘 통 보이지 않아. 애벌레가 먹는 기린초가 자꾸 밟힌대.', f); await say(n, '꽃밭 울타리가 쓰러져 있다는데, 서쪽 들판을 살펴봐 주겠니?', f); setF('g_told'); return save(true); }

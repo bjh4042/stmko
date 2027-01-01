@@ -6,7 +6,7 @@ if (MAPS.daegu && MON['수달']) {
   Object.assign(RGN, { daegu: 'dg', palgong: 'dg', geumho: 'dg' }); NLV.dg = 22; TLV.push(22);
   const CAMP = ['camp2', 'camp1', 'camp3'], CORD = { camp2: '전깃줄이 여기서 끝난다. 뒤로 이어진 조명은 없다.', camp1: '앞 조명에서 온 줄이 하나, 동쪽 조명으로 나가는 줄이 하나다.', camp3: '발전기에 바로 꽂혀 있다. 여기서 서쪽 조명으로 줄이 나간다.' };
   const TRACK = { track1: ['두 갈래로 갈라진 발굽 자국이 풀밭 쪽으로 이어진다.', '고라니'], track2: ['발가락 다섯에 물갈퀴 자국이 뚜렷하다. 물가로 이어진다.', '수달'], track3: ['세 갈래로 길게 갈라진 자국이 얕은 물가에 띄엄띄엄 찍혀 있다.', '재두루미'], track4: ['물갈퀴 자국 사이로 굵은 꼬리를 끈 줄이 길게 나 있다.', '수달'] }, TK = Object.keys(TRACK);
-  window.dgGoal = () => { if (!F('badge_gb') && !F('dg_open')) return ''; if (!F('dg_open')) return '경주역에서 기차를 타면 대구로 갈 수 있어요'; if (!F('d_told')) return '대구 생태 연구소의 이상화 연구원과 이야기해 보자'; if (!F('palgong_restored')) { const n = CAMP.filter((k) => F('off_' + k)).length; return n < 3 ? `팔공산 숲길의 캠핑 조명 끄기 ${n} / 3` : '숲길의 행동대원과 겨루자'; } if (!F('tracks_ok')) return `금호강 물가의 발자국 읽기 ${TK.filter((k) => F('read_' + k)).length} / 4`; if (!F('badge_dg')) return '금호강의 서상돈 지킴이와 겨루자'; return '대구편을 마쳤어요!'; };
+  window.dgGoal = () => { if (!F('badge_gb') && !F('dg_open')) return ''; if (!F('dg_open')) return '안동역에서 기차를 타면 대구로 갈 수 있어요'; if (!F('d_told')) return '대구 생태 연구소의 이상화 연구원과 이야기해 보자'; if (!F('palgong_restored')) { const n = CAMP.filter((k) => F('off_' + k)).length; return n < 3 ? `팔공산 숲길의 캠핑 조명 끄기 ${n} / 3` : '숲길의 행동대원과 겨루자'; } if (!F('tracks_ok')) return `금호강 물가의 발자국 읽기 ${TK.filter((k) => F('read_' + k)).length} / 4`; if (!F('badge_dg')) return '금호강의 서상돈 지킴이와 겨루자'; return '대구편을 마쳤어요!'; };
   const g0 = window.gbGoal; window.gbGoal = () => (F('badge_gb') ? dgGoal() : g0());
   Object.assign(Story, {
     async sanghwa() { const n = '이상화 연구원', f = { face: U('img/f_sanghwa.webp') };
