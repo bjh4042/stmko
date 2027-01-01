@@ -511,3 +511,29 @@ body.bigtext .talk{font-size:24px;line-height:1.55}body.bigtext .pick button{fon
 .skyway .sm{position:absolute;inset:0;transform:perspective(900px) rotateX(24deg);transform-origin:50% 60%}.skyway .sm i{position:absolute;left:0;top:0;width:210%;aspect-ratio:1/1;background-size:100% 100%;will-change:transform;-webkit-mask-image:linear-gradient(#0000,#000 9%,#000 94%,#0000);mask-image:linear-gradient(#0000,#000 9%,#000 94%,#0000)}
 .skyway canvas{position:absolute;inset:0;width:100%;height:100%}.skyway img{position:absolute;left:50%;top:40%;height:36%;transform:translate(-50%,-50%) scaleX(calc(var(--d,1)*-1));filter:drop-shadow(0 10px 6px #0003)}
 .skyway p{position:absolute;left:50%;bottom:6%;margin:0;transform:translateX(-50%);padding:8px 20px;border-radius:99px;background:#fff6e0ee;color:#4a3324;font-weight:800;white-space:nowrap}
+/* 제목 줄 폭(사용자 2027-01-01 22:27): 화면 테두리에 붙지 않게 줄여 본문과 나란히 */
+.sheet>header{align-self:center;width:calc(100% - clamp(28px,7vw,120px));max-width:1180px;margin-top:10px;box-sizing:border-box;flex:none}
+@media(max-height:520px){.sheet>header{width:calc(100% - clamp(28px,6vw,80px));margin-top:6px}}
+/* 체력 막대(사용자 22:30): 색이 초록→노랑→빨강으로 바뀌는 순간 그림을 처음 받느라 막대가 통째로 사라졌다. 밑에 같은 색을 깔고, 그림은 겨루기 시작 때 미리 받아 둔다 */
+#battle .info.info .hp i,#battle .info.info .hp i.m,#battle .info.info .hp i.l,#battle .info.info .xp i{border-radius:99px;background:linear-gradient(#a4d94a,#7cbf1d 55%,#5d9a14)}
+#battle .info.info .hp i.m{background:linear-gradient(#ffe27a,#fecb0f 55%,#dba000)}#battle .info.info .hp i.l{background:linear-gradient(#ff9a78,#f15233 55%,#c43a20)}
+#battle::after{content:'';position:absolute;width:1px;height:1px;opacity:.01;pointer-events:none;background:url(img/u_hpg.webp),url(img/u_hpy.webp),url(img/u_hpr.webp)}
+/* 겨루는 동안 가만히 숨 쉬고 몸을 살짝 흔드는 움직임(사용자 22:30, 거제도편처럼). 둘이 따로 논다 */
+@keyframes idle{0%,100%{translate:0 0;rotate:0deg}25%{translate:-.9% -.6%;rotate:-.9deg}50%{translate:0 -1.6%;rotate:0deg}75%{translate:.9% -.6%;rotate:.9deg}}
+#battle #foe img{animation:breath 2.4s ease-in-out infinite,idle 4.6s ease-in-out infinite}
+#battle #mine img{animation:breath 2.9s ease-in-out -.8s infinite,idle 5.4s ease-in-out -2s infinite}#battle #mine img.flip{animation-name:breathF,idle}
+#battle .mon.out img{animation-play-state:paused}
+/* 기기에서 움직임 줄이기를 켠 사람: 아예 멈추지 않고 아주 작게 숨만 쉰다 */
+@keyframes breathS{50%{scale:1.006 .988}}
+@media(prefers-reduced-motion:reduce){#battle #foe img,#battle #mine img,#battle #mine img.flip{animation:breathS 3.6s ease-in-out infinite!important}}
+/* 기술·도구·교대·물러나기 칸(사용자 22:30): 바깥 테두리와 사이를 띄운다 */
+#battle #bcmd#bcmd:not(.mv){padding:calc(var(--u)*3) calc(var(--u)*3.2) calc(var(--u)*2.8) calc(var(--u)*3.4);gap:calc(var(--u)*1.3) calc(var(--u)*1.5)}
+/* 몸집(사용자 22:43): 소형은 작게, 대형은 크게. 발 자리는 그대로 */
+#battle .mon{scale:var(--sz,1);transform-origin:50% 100%}
+/* 상대와 견준 속성(사용자 22:42) */
+.vs{display:inline-block;padding:0 .6em;margin-left:.35em;border-radius:1em;font-size:.82em;line-height:1.5;font-weight:700;color:#fff;background:#8d867b;white-space:nowrap}.vs.up{background:#2f8a4a}.vs.dn{background:#c2402f}
+/* 남은 친구 수는 상태창 옆(사용자 22:42) */
+#battle #foeInfo .pb{left:calc(100% + var(--u)*1.2);top:auto;bottom:calc(var(--u)*.6);border-radius:0 99px 99px 0}
+.dexn{font-size:.6em;color:#8a6a3c;font-weight:700}.gdrow em{white-space:nowrap}
+/* 겨루기 중 말풍선: 아래 빈 창과 겹쳐 두 겹으로 보이지 않게 말풍선만 남긴다(사용자 22:45) */
+body:has(#layer .talk) #battle #bbox{visibility:hidden}
