@@ -508,7 +508,7 @@ body.bigtext .talk{font-size:24px;line-height:1.55}body.bigtext .pick button{fon
 @keyframes waycut{0%{transform:scaleY(0)}14%{transform:none}86%{transform:none}100%{transform:scaleY(0)}}@keyframes wayline{to{transform:translateX(-340%)}}
 @keyframes wayin{0%{transform:translateX(-70vw)}28%{transform:translateX(0)}78%{transform:translateX(14px)}100%{transform:translateX(70vw)}}@keyframes wayin2{0%{transform:translate(50vw,-50%)}28%{transform:translate(0,-50%)}82%{transform:translate(-10px,-50%)}100%{transform:translate(-60vw,-50%)}}
 .skyway{position:absolute;inset:0;z-index:41;overflow:hidden;background:#7fc4e6;animation:skyin .25s ease both;transition:opacity .3s}.skyway.off{opacity:0}@keyframes skyin{from{opacity:0}}
-.skyway .sm{position:absolute;inset:0;transform:perspective(900px) rotateX(24deg);transform-origin:50% 60%}.skyway .sm i{position:absolute;left:0;top:0;width:210%;aspect-ratio:1/1;background-size:100% 100%;will-change:transform;-webkit-mask-image:linear-gradient(#0000,#000 9%,#000 94%,#0000);mask-image:linear-gradient(#0000,#000 9%,#000 94%,#0000)}
+.skyway .sm{position:absolute;inset:0;transform:perspective(900px) rotateX(24deg);transform-origin:50% 60%}.skyway .sm i{position:absolute;left:0;top:0;width:210%;aspect-ratio:3/2;background-size:100% 100%;will-change:transform;-webkit-mask-image:linear-gradient(#0000,#000 9%,#000 94%,#0000);mask-image:linear-gradient(#0000,#000 9%,#000 94%,#0000)}
 .skyway canvas{position:absolute;inset:0;width:100%;height:100%}.skyway img{position:absolute;left:50%;top:40%;height:36%;transform:translate(-50%,-50%) scaleX(calc(var(--d,1)*-1));filter:drop-shadow(0 10px 6px #0003)}
 .skyway p{position:absolute;left:50%;bottom:6%;margin:0;transform:translateX(-50%);padding:8px 20px;border-radius:99px;background:#fff6e0ee;color:#4a3324;font-weight:800;white-space:nowrap}
 /* 제목 줄 폭(사용자 2027-01-01 22:27): 화면 테두리에 붙지 않게 줄여 본문과 나란히 */
@@ -537,3 +537,10 @@ body.bigtext .talk{font-size:24px;line-height:1.55}body.bigtext .pick button{fon
 .dexn{font-size:.6em;color:#8a6a3c;font-weight:700}.gdrow em{white-space:nowrap}
 /* 겨루기 중 말풍선: 아래 빈 창과 겹쳐 두 겹으로 보이지 않게 말풍선만 남긴다(사용자 22:45) */
 body:has(#layer .talk) #battle #bbox{visibility:hidden}
+
+/* 지도 한 장에(사용자 2027-01-01 22:59): 스크롤 없이, 그림 비율 3:2 그대로 */
+.gm2{height:auto;align-items:stretch}.gmk{flex:none;height:min(calc(var(--vh)*var(--mh,67)),calc(var(--vw)*44));aspect-ratio:3/2;box-sizing:border-box}.gms{max-height:min(calc(var(--vh)*var(--mh,67)),calc(var(--vw)*44));box-sizing:border-box}
+.gmk .dot{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#fff;border:2px solid #24303f;box-sizing:border-box}.gmk .dot.cur{background:#e2483a}.gmk line.ld{stroke:#24303f;stroke-width:1.6;opacity:.75}.gmk line.r{stroke-width:3.4}
+.gmb{min-width:52px;min-height:34px;padding:1px 8px;font-size:15px}
+@media(max-height:520px){.gm2{--mh:68}.gmb{min-width:44px!important;min-height:28px!important;font-size:13px;padding:0 5px!important}.gmap2 .gmapkey{display:none}.gmap2{padding-bottom:12px}}
+.gmb::before{content:"";position:absolute;inset:-4px -6px}

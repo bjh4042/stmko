@@ -77,7 +77,7 @@ const Battle = {
       // 겨루기에 나와 기여한 친구만 경험치를 받는다(사용자 2027-01-01 22:53). 지켜본 친구 몫은 없앴다
       log = me.hp > 0 ? [] : []; if (me.hp > 0) rec(me.m);
     };
-    const foeTired = async () => { $('#foe').classList.add('out'); Sound.fx('faint'); await msg(wild ? `야생 ${josa(nF(), '은', '는')} 지쳐서 도망갔다!` : `상대 ${josa(nF(), '은', '는')} 지쳐서 복쌈지로 돌아갔다.`); await share(); $('#foeInfo').hidden = true; if (++fi < foes.length) { foe = mk(foes[fi]); used = 0; await enter(foe); await msg(`상대는 ${josa(nF(), '을', '를')} 내보냈다.`); return false; } return true; };
+    const foeTired = async () => { foe.m.hp = 0; draw(foe); /* 지친 친구 자리는 바로 꺼진다(사용자 2027-01-01 22:57) */ $('#foe').classList.add('out'); Sound.fx('faint'); await msg(wild ? `야생 ${josa(nF(), '은', '는')} 지쳐서 도망갔다!` : `상대 ${josa(nF(), '은', '는')} 지쳐서 복쌈지로 돌아갔다.`); await share(); $('#foeInfo').hidden = true; if (++fi < foes.length) { foe = mk(foes[fi]); used = 0; await enter(foe); await msg(`상대는 ${josa(nF(), '을', '를')} 내보냈다.`); return false; } return true; };
     const meTired = async () => { $('#mine').classList.add('out'); Sound.fx('faint'); sync(me); rec(me.m).tired = true; await msg(`${josa(nM(), '이', '가')} 지쳐서 복쌈지로 돌아왔다.`); if (!alive()) return true; const m = await chooseNext(true); me = mine(m); await enter(me); await msg(`부탁해, ${nM()}!`, 700); return false; };
     // 차례 반복
     let turn = 0; while (!result) {
