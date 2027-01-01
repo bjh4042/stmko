@@ -15,7 +15,7 @@ if (window.THM) for (const m of ['gangneung', 'odae', 'seorak']) Object.definePr
 // 철마다 바뀌는 바닥과 나무(12-31 10:15). 눈은 겨울에 실제로(또는 쉼터에서 고른) 눈이 올 때 쌓인다. 바닥 그림은 seasonmap.py, 나무는 treecut.py
 const SEAMAP = new Set(["gangneung", "odae", "seorak", "baengnyeong", "bangudae", "busan", "buyeo", "cheomseong", "chungju", "coast", "daegu", "daejeon", "daejeong", "daesup", "eulsuk", "field", "forest", "gampo", "ganghwa", "gapcheon", "geumgang", "geumho", "gotjawal", "gwangju", "gwangneung", "gyeongju", "hangang", "igidae", "incheon", "janggun", "jangtae", "jeju", "jeonju", "jirisan", "jungangtap", "maisan", "mangyeong", "namsan", "palgong", "saeneul", "sea_e", "sea_j", "sea_s", "sea_w", "sejong", "seoul", "sinan", "sinduri", "suwon", "town", "ulsan", "wetland", "yeoju", "yesan"]), STAG = { 봄: 'sp', 여름: 'su', 가을: 'au', 겨울: 'wi' };
 const snowy = (id) => seasonNow(id) === '겨울' && !!id && Sky.outdoor(id) && Sky.now(id).k === 'snow';
-window.groundTag = (id) => { if (!SEAMAP.has(id)) return ''; const t = snowy(id) ? 'sn' : STAG[seasonNow(id)]; return t === 'su' && id !== 'town' ? '' : '_' + t; };
+window.groundTag = (id) => { if (!SEAMAP.has(id)) return ''; const t = snowy(id) ? 'sn' : STAG[seasonNow(id)]; return t === 'su' ? '' : '_' + t; };
 const KINDT = { zelkova_cn: 'apple', zelkova_dg: 'apple', zelkova_cb: 'apple', zelkova_dj: 'meta', zelkova_se: 'ginkgo', zelkova_bs: 0, zelkova_jj: 0, zelkova_us: 0 }, HAS_SP = new Set(['zelkova', 'zelkova_gg', 'zelkova_ic', 'zelkova_jb', 'zelkova_sj', 'zelkova_dj', 'zelkova_se', 'willow']);
 window.treeArt = (n, id) => {
   const b = TH('o_', n), se = seasonNow(id), sn = snowy(id) || window.THM?.[id] === 'sn';

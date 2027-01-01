@@ -13,8 +13,8 @@ if (window.DJ_ON && MAPS.daejeon && MON['감돌고기']) {
   { const g0 = window.dgGoal; window.dgGoal = () => (F('badge_dg') ? djGoal() : g0()); }
   Object.assign(Story, {
     async hoyeonjae() { const n = '김호연재 연구원', f = { face: U('img/f_hoyeonjae.webp') };
-      if (!F('j_told')) { await say(n, `${PCS()} 시 한 수 짓고 싶을 만큼 반갑구나.`, f); await say(n, `갑천에는 돌 틈에 알을 낳는 ${josa(nameOf('감돌고기'), '이', '가')} 살아. 그런데 요즘 강물이 누렇게 흐려졌단다.`, f); await say(n, '누가 강바닥을 헤집고 흙탕 막이를 쳐 놓았대. 남쪽 물가를 살펴봐 주겠니?', f); setF('j_told'); return save(true); }
-      if (!F('gapcheon_restored')) return say(n, '갑천은 남쪽 길이야. 막이는 물이 흘러 나가는 아래쪽부터 걷어야 흙탕물이 한꺼번에 쏟아지지 않는단다.', f); if (!F('badge_dj')) return say(n, '물이 다시 맑아졌구나! 이제 떨림은 서쪽 장태산에서 와. 그늘지고 축축한 돌 틈을 눈으로만 살펴보렴.', f); return say(n, '대전의 증표도 얻었구나. 네가 걸은 길을 글로 남겨 두고 싶어.', f); },
+      if (!F('j_told')) { await say(n, `${PCS()} 시 한 수 짓고 싶을 만큼 반갑구나.`, f); await say(n, `갑천에는 돌 틈에 알을 낳는 ${josa(nameOf('감돌고기'), '이', '가')} 살아. 그런데 요즘 강물이 누렇게 흐려졌단다.`, f); await say(n, '누가 강바닥을 헤집고 흙탕 막이를 쳐 놓았대. 북쪽 물가를 살펴봐 주겠니?', f); setF('j_told'); return save(true); }
+      if (!F('gapcheon_restored')) return say(n, '갑천은 북쪽 길이야. 막이는 물이 흘러 나가는 아래쪽부터 걷어야 흙탕물이 한꺼번에 쏟아지지 않는단다.', f); if (!F('badge_dj')) return say(n, '물이 다시 맑아졌구나! 이제 떨림은 남쪽 장태산에서 와. 그늘지고 축축한 돌 틈을 눈으로만 살펴보렴.', f); return say(n, '대전의 증표도 얻었구나. 네가 걸은 길을 글로 남겨 두고 싶어.', f); },
     async mud(e) { if (!F('j_told')) return say('', '강을 가로질러 쳐 놓은 흙탕 막이다. 막이 안쪽 물이 누렇다.'); if (F('off_' + e.id)) return say('', '막이를 걷어 낸 자리다. 물이 다시 흐른다.'); await say('', MTX[e.id], { keep: true }); const c = await pick(['걷어 낸다', '그대로 둔다']); closeTalk(); if (c !== 0) return;
       if (MUD.find((k) => !F('off_' + k)) !== e.id) { Sound.fx('status'); return say('', '아래쪽에 아직 막이가 남아 있다. 여기부터 걷으면 흙탕물이 한꺼번에 쏟아진다. 물이 흘러 나가는 쪽부터 걷자.'); } setF('off_' + e.id); Sound.fx('ok'); Field.refresh(); const n = MUD.filter((k) => F('off_' + k)).length; await say('', n < 3 ? `막이를 걷어 냈다. 고여 있던 물이 천천히 빠진다. (${n} / 3)` : '막이를 모두 걷어 냈다! 물가 쪽에서 누가 소리친다.'); save(true); },
     mud1(e) { return this.mud(e); }, mud2(e) { return this.mud(e); }, mud3(e) { return this.mud(e); },
@@ -38,5 +38,5 @@ if (window.DJ_ON && MAPS.daejeon && MON['감돌고기']) {
   { const ah = window.addHome, ar = window.addRoute;
     window.addHome = (H, A) => { ah?.(H, A); H.dj = { name: '대전', town: 'daejeon', lab: 'in_jlab', st: 'in_jstation', who: 'hoyeonjae', nm: '김호연재 연구원', way: '갑천 물가 쪽', mons: ['긴꼬리딱새', '감돌고기', '이끼도롱뇽', '흰꼬리수리'], goal: () => djGoal() }; };
     window.addRoute = (R, V) => { ar?.(R, V); R.daejeon = { j_kid: [[5, 8], [10, 8], [3, 8]], j_sci: [[23, 10], [24, 8], [18, 11]] }; R.jangtae = { j_hiker: [[21, 14], [18, 14], [28, 14]] };
-      V.dj = { town: 'daejeon', at: [11, 7], out: [14, 23], door: [14, 5], f1: 'gapcheon', f1at: [13, 3], f2: 'jangtae', f2at: [28, 9], ok: 'gapcheon_restored', lead: 'chaeho', mons: ['백목련', '이끼도롱뇽'], come: ['대전이다! 빵 냄새가 여기까지 나.', '갑천 물이 흐려졌대. 남쪽으로 먼저 가 볼게.'], one: ['막이가 셋이나 쳐져 있어.', '물이 흘러 나가는 쪽부터 걷어야 할 것 같아.'], two: ['돌 틈이 넷 있어.', '들추지 말고 그늘이랑 물기만 잘 보자. 놀라면 안 되니까.'], last: '대전의 증표까지! 기차 오기 전에 한판 겨루자!' }; }; }
+      V.dj = { town: 'daejeon', at: [11, 7], out: [14, 23], door: [14, 5], f1: 'gapcheon', f1at: [13, 3], f2: 'jangtae', f2at: [28, 9], ok: 'gapcheon_restored', lead: 'chaeho', mons: ['백목련', '이끼도롱뇽'], come: ['대전이다! 빵 냄새가 여기까지 나.', '갑천 물이 흐려졌대. 북쪽으로 먼저 가 볼게.'], one: ['막이가 셋이나 쳐져 있어.', '물이 흘러 나가는 쪽부터 걷어야 할 것 같아.'], two: ['돌 틈이 넷 있어.', '들추지 말고 그늘이랑 물기만 잘 보자. 놀라면 안 되니까.'], last: '대전의 증표까지! 기차 오기 전에 한판 겨루자!' }; }; }
 }

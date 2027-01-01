@@ -1,7 +1,7 @@
 // 주민과 라이벌의 동선(사용자 12-25 22:51). 자세한 표는 pilot/docs/ROUTES.md
 // 주민: 낮에는 정해진 자리들을 차례로 걸어 다니고, 밤에는 첫 자리로 돌아가 쉰다. 곁에 가면 멈춰 선다. 문과 길목에는 멈추지 않는다.
 const ROUTE = {
-  town: { villager1: [[12, 20], [16, 20], [16, 13], [8, 13]], villager2: [[29, 34], [25, 34], [25, 26], [32, 26], [32, 34]], villager3: [[48, 12], [38, 13], [34, 12]], villager4: [[49, 32], [52, 27], [52, 23]], choichiwon: [[42, 38], [37, 35], [44, 35]] },
+  town: { villager1: [[12, 10], [4, 9], [11, 15]], villager2: [[15, 17], [14, 20], [14, 23]], villager3: [[9, 23], [14, 23], [20, 23]], villager4: [[26, 10], [20, 10], [24, 9]], choichiwon: [[16, 8], [22, 10], [18, 10]] },
   busan: { b_kid: [[5, 11], [3, 14], [9, 15]], b_aunt: [[23, 10], [23, 7], [17, 9]], b_uncle: [[18, 15], [25, 15], [22, 14]] },
   ulsan: { u_kid: [[5, 8], [10, 8], [3, 8]], u_aunt: [[23, 10], [24, 7], [18, 11]] },
   gyeongju: { g_kid: [[5, 8], [10, 8], [3, 8]], g_aunt: [[23, 10], [24, 7], [18, 11]] },
@@ -13,9 +13,12 @@ const RIV = {
   ulsan: { town: 'ulsan', at: [12, 7], out: [1, 10], door: [14, 5], f1: 'daesup', f1at: [27, 9], f2: 'bangudae', f2at: [3, 9], ok: 'daesup_restored', lead: 'parksangjin', mons: ['구렁이', '떼까마귀'],
     come: ['태화강역이야! 강이 정말 맑지?', '저녁마다 까막둥 떼가 하늘만 맴돈대. 대숲 쪽으로 먼저 가 볼게.'], one: ['밤인데 숲이 낮처럼 환해. 이러면 누구라도 못 자겠다.', '탐조등은 모두 셋이야. 나는 길가를 살필 테니 너는 숲 안쪽을 부탁해.'], two: ['바위 그림을 보니까 바다에서 시작해 뭍으로 올라오는 이야기 같아.', '안내판을 천천히 읽어 봐.'], last: '울산의 증표까지! 까막둥 떼 춤추는 거 나도 봤어. 겨루기로 축하하자!' },
   gb: { town: 'gyeongju', at: [11, 7], out: [1, 10], door: [14, 5], f1: 'cheomseong', f1at: [28, 9], f2: 'gampo', f2at: [3, 6], ok: 'cheomseong_restored', lead: 'isabu', mons: ['참외', '재두루미'],
-    come: ['여기가 탈춤으로 이름난 안동이래!', '첨성대 들판 꽃밭이 망가졌다더라. 서쪽으로 먼저 갈게.'], one: ['꽃밭 울타리가 셋이나 쓰러져 있어.', '붉은모시는 꽃밭이 조용해야 돌아온대. 밖에서만 고치자.'], two: ['방위 돌은 해 뜨는 쪽부터 생각하면 돼.', '이사부 지킴이는 힘보다 슬기를 본대. 파이팅!'], last: '경북의 증표를 얻었구나! 이제 우리 둘 다 꽤 단단해졌어. 제대로 겨뤄 볼까?' },
-  gn: { town: 'town', at: [10, 41], door: [7, 40], lead: 'yeoul', mons: ['잠자리', '다람쥐'], last: '우포늪이 되살아난 날, 잊지 못할 거야. 기차를 타기 전에 처음처럼 한판 겨루자!' } };
+    come: ['여기가 탈춤으로 이름난 안동이래!', '첨성대 들판 꽃밭이 망가졌다더라. 남쪽으로 먼저 갈게.'], one: ['꽃밭 울타리가 셋이나 쓰러져 있어.', '붉은모시는 꽃밭이 조용해야 돌아온대. 밖에서만 고치자.'], two: ['방위 돌은 해 뜨는 쪽부터 생각하면 돼.', '이사부 지킴이는 힘보다 슬기를 본대. 파이팅!'], last: '경북의 증표를 얻었구나! 이제 우리 둘 다 꽤 단단해졌어. 제대로 겨뤄 볼까?' },
+  gn: { town: 'town', at: [7, 8], door: [5, 6], lead: 'yeoul', mons: ['잠자리', '다람쥐'], last: '우포늪이 되살아난 날, 잊지 못할 거야. 기차를 타기 전에 처음처럼 한판 겨루자!' } };
 window.addRoute?.(ROUTE, RIV);
+// 길목 자리(pilot/tools/regate.py 2027-01-01): 라이벌이 들 어귀에 서는 칸과 마을에서 떠나는 칸
+const GATEPOS = {"f": {"eulsuk": [30, 15], "bangudae": [8, 18], "cheomseong": [11, 3], "palgong": [24, 18], "geumho": [26, 10], "jangtae": [20, 3], "gapcheon": [15, 16], "buyeo": [15, 3], "sinduri": [26, 8], "maisan": [3, 11], "mangyeong": [26, 16], "jirisan": [3, 12], "ganghwa": [26, 8], "namsan": [15, 3], "hangang": [26, 7], "gwangneung": [13, 18], "yeoju": [3, 9], "seorak": [3, 11], "saeneul": [15, 18], "jungangtap": [3, 8], "forest": [26, 39]}, "o": {"eulsuk": [1, 10], "igidae": [14, 23], "daesup": [1, 10], "bangudae": [9, 1], "cheomseong": [14, 23], "gampo": [28, 10], "palgong": [7, 1], "geumho": [1, 10], "jangtae": [14, 23], "gapcheon": [7, 1], "buyeo": [14, 23], "sinduri": [1, 10], "maisan": [28, 10], "mangyeong": [1, 10], "jirisan": [28, 10], "sinan": [14, 23], "baengnyeong": [1, 10], "ganghwa": [9, 1], "namsan": [14, 23], "hangang": [1, 10], "gwangneung": [9, 1], "yeoju": [28, 10], "seorak": [28, 10], "odae": [14, 23], "saeneul": [19, 1], "jungangtap": [28, 10], "forest": [1, 10], "field": [14, 23], "janggun": [1, 10], "geumgang": [14, 23], "gotjawal": [1, 10], "daejeong": [14, 23]}};
+for (const r in RIV) { const v = RIV[r]; if (GATEPOS.f[v.f1]) v.f1at = GATEPOS.f[v.f1]; if (GATEPOS.f[v.f2]) v.f2at = GATEPOS.f[v.f2]; if (GATEPOS.o[v.f1]) v.out = GATEPOS.o[v.f1]; }
 if (window.MAPFIX) for (const k in MAPFIX.R) ROUTE[k] = Object.assign(ROUTE[k] || {}, MAPFIX.R[k]);   // 다시 그린 들의 동선(mapfix.js)
 const rivNow = (map) => { // 지금 이 지도에 라이벌이 서 있을 자리
   if (!S?.rivalMon || !F('opening_done')) return null; for (const [r, v] of Object.entries(RIV)) { const badge = F(BK(r)), home = S.home || 'gn', open = r === home || F(r + '_open'), mid = v.ok && F(v.ok);
