@@ -52,3 +52,5 @@
     await say('', pickOne(HEY) + tip(id), f); return present(e, f);
   };
 }
+// 신두리: 이은 울타리는 이어진 그림으로 바뀐다(사용자 2027-01-01 22:48)
+{ const pl = window.propLive; window.propLive = (n, x, y) => { if (n === 'cnpa') { const e = mapOf(Field.map?.id)?.entities.find((q) => q.x === x && q.y === y); if (e) return { live: (d) => (F('ok_' + e.id) ? { ...d, n: 'cnpa_ok' } : d) }; } return pl ? pl(n, x, y) : undefined; }; }
