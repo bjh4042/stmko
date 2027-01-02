@@ -21,7 +21,8 @@ function makeMon(f, lv, wild) {
 }
 // 전에 만난 친구도 레벨 3의 첫 보조 기술을 알게 한다
 // 비생물 생태몬은 게임에서 뺐다(사용자 12-30). 전에 사귄 친구는 레벨 그대로 닮은 생물 친구로 바꾸고, 사라진 기술은 배울 수 있는 기술로 채운다
-function living(s) { const G = window.GONE || {}, L = [...(s.party || []), ...(s.box || [])]; for (const m of L) { if (G[m.f]) { m.f = G[m.f]; m.sg = Math.min(m.sg || 0, MON[m.f].stages.length - 1); if (m.hp > 0) m.hp = maxHp(m); m.mv = []; } if (!MON[m.f]) continue; m.mv = (m.mv || []).filter((x) => MOVE[x.id]); if (!m.mv.length) for (const id of MON[m.f].learn.filter((l) => l.level <= m.lv && MOVE[l.move]).slice(-4).map((l) => l.move)) m.mv.push({ id, pp: MOVE[id].pp }); } for (const f of Object.keys(s.dex || {})) if (!MON[f]) { const g = G[f]; if (g) s.dex[g] = Math.max(s.dex[g] || 0, s.dex[f]); delete s.dex[f]; } return s; }
+// 석송령은 2단계에서 3단계가 되었다(사용자 2027-01-02): 그전에 자란 석송영감은 석송영감 그대로 둔다
+function living(s) { const P = s.flags && !s.flags.pine3; if (P) { s.flags.pine3 = 1; for (const m of [...(s.party || []), ...(s.box || [])]) if (m.f === '석송령' && m.sg === 1) m.sg = 2; } const G = window.GONE || {}, L = [...(s.party || []), ...(s.box || [])]; for (const m of L) { if (G[m.f]) { m.f = G[m.f]; m.sg = Math.min(m.sg || 0, MON[m.f].stages.length - 1); if (m.hp > 0) m.hp = maxHp(m); m.mv = []; } if (!MON[m.f]) continue; m.mv = (m.mv || []).filter((x) => MOVE[x.id]); if (!m.mv.length) for (const id of MON[m.f].learn.filter((l) => l.level <= m.lv && MOVE[l.move]).slice(-4).map((l) => l.move)) m.mv.push({ id, pp: MOVE[id].pp }); } for (const f of Object.keys(s.dex || {})) if (!MON[f]) { const g = G[f]; if (g) s.dex[g] = Math.max(s.dex[g] || 0, s.dex[f]); delete s.dex[f]; } return s; }
 // 12-30 아침에 잠깐 팔던 물건: 없어진 것은 값(20,000원)을 돌려준다
 // 화폐는 원(2026-12-30). 저장되는 값은 예전 그대로이고 보일 때만 1 = 100원으로 바꾼다
 // 난이도(사용자 12-30 20:10): k 우리 생태몬의 공격·방어, r 경험치·돈. 옛 저장은 보통. 새로 시작할 때 한 번 고른다
@@ -47,7 +48,7 @@ const PCS = () => (badges() ? `방위 조각을 ${badges()}개나 되찾았구�
 const badges = () => (F('badge_gyeongnam') ? 1 : 0) + (F('badge_busan') ? 1 : 0) + (F('badge_ulsan') ? 1 : 0) + (F('badge_gb') ? 1 : 0) + (F('badge_dg') ? 1 : 0) + (F('badge_dj') ? 1 : 0) + (F('badge_sj') ? 1 : 0) + (window.NAT_ON && window.NSPEC ? NSPEC.filter((r) => F('badge_' + r.p)).length : 0);
 const alive = () => S.party.some((m) => m.hp > 0);
 const isNight = () => Sky.dark(window.Field?.map?.id || S.map) > .5;
-const newState = () => ({ version: 1, slot: 1, name: '나', gender: 'boy', rival: { name: '친구', gender: 'girl' }, starter: null, party: [], box: [], bag: {}, money: 0, flags: {}, dex: {}, map: 'town', x: MAPS.town.start[0], y: MAPS.town.start[1], face: 'up', tv: MAPS.town.rev, rest: { map: 'town', x: MAPS.town.start[0], y: MAPS.town.start[1] }, night: null, wx: null, time: 0, lost: {} });
+const newState = () => ({ version: 1, slot: 1, name: '나', gender: 'boy', rival: { name: '친구', gender: 'girl' }, starter: null, party: [], box: [], bag: {}, money: 0, flags: { pine3: 1 }, dex: {}, map: 'town', x: MAPS.town.start[0], y: MAPS.town.start[1], face: 'up', tv: MAPS.town.rev, rest: { map: 'town', x: MAPS.town.start[0], y: MAPS.town.start[1] }, night: null, wx: null, time: 0, lost: {} });
 let canSave = true;
 function save(quiet) { if (!S || !S.slot || window.NOSAVE) return; if (window.Field?.p) Object.assign(S, { map: Field.map.id, x: Field.p.x, y: Field.p.y, face: Field.p.face }); S.uid = uid; S.at = Date.now(); try { localStorage.setItem(SAVE + S.slot, JSON.stringify(S)); if (!quiet) { Sound.fx('save'); toast('저장했어요.'); } } catch { if (canSave) toast('이 브라우저에서는 저장할 수 없어요. 놀이는 할 수 있어요.', 3200); canSave = false; } }
 // 없어진 지도(창원의 두 집 등)에서 저장했으면 마지막 쉼터로
