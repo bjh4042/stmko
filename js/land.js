@@ -3,6 +3,7 @@
 const GS = { w: innerWidth, h: innerHeight, s: 1, rot: false, touch: false, iw: innerWidth,
   layout() {
     if (document.activeElement?.tagName === 'INPUT' && document.activeElement.type === 'text' && this.touch && Math.abs(innerWidth - this.iw) < 2) return; // 글자판이 올라와도 눕히지 않는다
+    if (window.visualViewport?.scale > 1.02) return; // 글을 키워 보는 동안에는 화면을 다시 짜지 않는다
     const w = innerWidth, h = innerHeight, t = matchMedia('(pointer:coarse)').matches, g = document.getElementById('game'), R = document.documentElement; this.iw = w; this.touch = t; this.rot = t && h > w;
     const L = this.rot ? h : w, H = this.rot ? w : h; this.s = t ? Math.min(1, L / 720, H / 360) : 1; this.w = L / this.s; this.h = H / this.s;
     g.style.cssText = t ? `inset:auto;left:0;top:0;width:${this.w}px;height:${this.h}px;transform-origin:0 0;transform:${this.rot ? `translateX(${w}px) rotate(90deg) ` : ''}scale(${this.s})` : '';

@@ -99,3 +99,6 @@ async function ask(text, a = '응', b = '아니') { await say('', text, { keep: 
 
 // 이야기 장면 그림을 화면 가득 보여 주고, 돌려준 함수로 거둔다
 async function scene(n) { await fade(true); const v = el(`<div class="scene" style="background-image:url(${U(`img/art_${n}.webp`)})"></div>`); $('#layer').prepend(v); document.body.classList.add('is-sheet'); await fade(false); return async () => { await fade(true); v.remove(); document.body.classList.remove('is-sheet'); await fade(false); }; }
+
+// 화면을 키운 동안에는 어디서든 다시 줄일 수 있게
+window.visualViewport?.addEventListener('resize', () => document.documentElement.classList.toggle('zoomed', visualViewport.scale > 1.02));
