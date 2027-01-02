@@ -45,12 +45,25 @@
   const face = (e) => ({ face: e.look && FULL ? U(`img/f_${e.look}.webp`) : null });
   // 하루에 한 사람에게 한 번만. 넷 가운데 한 번쯤 준다
   const present = async (e, f) => { const d = new Date().toDateString(); S.gf = S.gf || {}; for (const k in S.gf) if (S.gf[k] !== d) delete S.gf[k]; if (S.gf[e.id] === d) return; S.gf[e.id] = d; if (Math.random() > .28) return; const n = badges(), P = ['인절미', '인절미', '쑥떡', '삼베쌈지', ...(n > 0 ? ['식혜', '비단쌈지'] : []), ...(n > 1 ? ['약과'] : []), ...(n > 5 ? ['색동쌈지'] : [])], it = pickOne(P); await say('', '아, 이거 하나 가져갈래? 나는 넉넉하거든.', f); give(it, 1); Sound.fx('item'); await say('', `${josa(itemName(it), '을', '를')} 받았다!`); save(true); };
+  // 마을과 실내에 새로 온 사람들(사용자 2027-01-02 20:52). 자리는 pilot/tools/crowd.py
+  const SAY = {
+    street: ['장 보러 가는 길이야. 오늘은 된장찌개를 끓일까 해.', '저 골목 끝에 바람이 시원하게 통하는 데가 있어. 내가 좋아하는 자리야.', '아침마다 이 길을 한 바퀴 걸어. 걷다 보면 계절이 바뀌는 게 보여.', '버스를 놓쳤지 뭐야. 덕분에 천천히 걷는 중이야.', '우리 동네는 지붕마다 태양광판이 늘었어. 해가 좋은 날은 전기가 남는대.', '친구를 기다리는데 십 분째 안 와. 늘 그래.', '너도 생태몬 탐험가니? 우리 조카도 생태 수첩을 모은단다.', '자전거 타기 좋은 날이야. 강가까지 길이 이어져 있거든.', '빈 병을 가져다주고 오는 길이야. 모으니까 꽤 묵직하더라.', '어제 마을 도서관에서 책을 세 권이나 빌렸어. 벌써 한 권 다 읽었지.', '새로 생긴 나무 그늘 쉼터에 앉아 봤니? 한낮에도 시원하더라.', '지금 사진을 찍는 중이야. 하늘 빛깔이 정말 예쁘지 않니?', '나는 이 마을에서 나고 자랐어. 모르는 골목이 없지.', '이사 온 지 일주일밖에 안 됐어. 길을 외우는 중이야.', '탐험가들이 지나가면 괜히 나까지 마음이 설레.', '들에서 돌아오는 생태몬을 멀리서 봤어. 가만히 서서 보고만 왔지.', '역에서 기차 소리가 들리면 어디론가 떠나고 싶어져.', '숨이 찰 때는 잠깐 서서 구름을 봐. 나만의 비법이야.', '오늘 저녁에 식구들이랑 산책하기로 했어.', '동네 사람들이 모여 냇가를 치웠어. 물이 한결 맑아졌단다.'],
+    travel: ['표를 끊고 나니 마음이 놓이네. 창가 자리야!', '할머니 댁에 가는 길이야. 벌써 배가 고파.', '다음 기차까지 시간이 남았어. 대합실 구경이나 해야지.', '나는 기차에서 창밖을 보는 게 제일 좋아. 산이 지나가고 강이 지나가거든.', '출장을 다녀오는 길이야. 집에 가면 푹 잘 거야.', '노선도를 보면 갈아타지 않고 갈 수 있는 고장을 알 수 있어.', '친구를 마중 나왔어. 석 달 만이야!', '짐은 가볍게 꾸리는 게 좋아. 나는 늘 너무 많이 챙기지만.', '온 나라를 기차로 한 바퀴 도는 게 꿈이야.', '승강장에서는 노란 선 뒤로 한 걸음! 알지?'],
+    lab: ['견학 왔어! 연구원 선생님이 하는 일이 정말 많더라.', '나도 커서 생태몬을 연구하고 싶어.', '현미경으로 잎을 보니까 작은 방이 다닥다닥 붙어 있더라.', '여기 적힌 기록은 몇 해 동안 모은 거래. 대단하지?', '모르는 걸 물어보면 선생님이 눈을 반짝이면서 알려 주셔.', '수조 물은 온도까지 날마다 재서 적는대.'],
+    home: ['우리 집에 온 걸 환영해!', '숙제하다가 잠깐 쉬는 중이야.', '창가에 화분을 하나 새로 놓았어. 방이 환해졌지?', '조금 전까지 낮잠을 잤어. 꿈에 커다란 생태몬이 나왔지 뭐야.', '저녁은 다 같이 먹는 게 우리 집 약속이야.', '탐험 이야기 좀 들려줘. 어디까지 가 봤어?', '밖은 어때? 나갈까 말까 생각 중이야.', '이 집은 햇볕이 잘 들어서 겨울에도 포근해.'],
+    cafe: ['여기 대추차가 향긋해. 천천히 마시면 몸이 따뜻해져.', '창밖을 보면서 차를 마시면 시간 가는 줄 모르겠어.', '친구랑 만나기로 했는데 내가 먼저 왔어.', '책 읽기 좋은 자리를 찾았지.', '갓 구운 빵 냄새가 나서 그냥 지나칠 수가 없더라.', '나는 생강차, 언니는 유자차. 늘 똑같이 시켜.'],
+    tower: ['와, 저기 우리 집이 보여!', '높은 데서 보니까 길이 강물처럼 이어져 있어.', '계단으로 올라왔더니 다리가 후들거려.', '망원경을 들여다봐. 먼 데까지 또렷하게 보여.', '해 질 무렵에 오면 하늘이 더 고와.'],
+    garden: ['유리 지붕으로 햇살이 쏟아져. 겨울에도 여름 같아.', '잎이 내 얼굴보다 커! 비가 많이 오는 나라의 나무래.', '선인장은 잎이 가시로 바뀐 거래. 물을 아끼려고.', '흙냄새가 좋아서 자꾸 오게 돼.', '이름표를 하나씩 읽다 보면 한 시간이 금방이야.', '온실 안은 촉촉해서 안경에 김이 서려.'] };
   const last = {}; const tip = (id) => { let i; do i = rnd(TIP.length); while (i === last[id]); last[id] = i; return TIP[i]; };
   const tk = Story.talk; Story.talk = async function (e) {
-    const id = e.id || ''; if (!/^(vis|res)_/.test(id)) return tk.call(this, e); const f = face(e);
+    const id = e.id || ''; if (!/^(vis|res|fk)_/.test(id)) return tk.call(this, e); const f = face(e);
+    if (id.startsWith('fk_')) { const mid = id.slice(3, id.lastIndexOf('_')), k = +id.slice(id.lastIndexOf('_') + 1) || 0, A = AREA[mid], L = SAY[e.role] || null, n = (last[id] = (last[id] ?? -1) + 1), h = [...mid].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7);
+      await say('', !L ? tip(id) : n % 3 === 2 ? TIP[(h + k * 7 + n) % TIP.length] : n % 3 === 1 && A ? A[(k + n) % A.length][0] : L[(h % L.length + k * 3 + n) % L.length], f); return present(e, f); }
     if (id.startsWith('res_')) { const [, t, k] = id.split('_'), A = AREA[t] || AREA.town, q = A[+k % A.length][0]; if (!last[id]) { last[id] = -1; await say('', ({ home: '어서 와. 천천히 쉬었다 가렴. ', cafe: '어서 와! 따뜻한 차 한 잔 하고 갈래? ', flat: '어, 손님이네! 들어와. ' }[e.role] || '') + q, f); } else await say('', Math.random() < .4 ? q : tip(id), f); return present(e, f); }
     await say('', pickOne(HEY) + tip(id), f); return present(e, f);
   };
 }
 // 신두리: 이은 울타리는 이어진 그림으로 바뀐다(사용자 2027-01-01 22:48)
 { const pl = window.propLive; window.propLive = (n, x, y) => { if (n === 'cnpa') { const e = mapOf(Field.map?.id)?.entities.find((q) => q.x === x && q.y === y); if (e) return { live: (d) => (F('ok_' + e.id) ? { ...d, n: 'cnpa_ok' } : d) }; } return pl ? pl(n, x, y) : undefined; }; }
+// 연구소에 온 사람은 첫 이야기가 끝난 뒤에 나온다(숨은 자리를 막지 않게)
+HOOK.vis.push((e) => { if (/^fk_(lab|in_[a-z]+lab)_/.test(e.id)) return !!F('opening_done'); });

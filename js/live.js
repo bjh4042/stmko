@@ -22,7 +22,7 @@ const Live = {
   // 기차: 오른쪽에서 들어와 역에 섰다가 왼쪽으로 나간다
   update(F, dt) {
     const tr = this.train, c = this.cfg(F); if (tr) {
-      const W = DATA.layers.size.train.w, stop = c.train.stop * T, [c0, c1] = c.train.cross, L = c0 * T - 30, R = (c1 + 1) * T + 30, p = F.p, on = p && p.y >= c.train.y && p.y <= c.train.y + 1 && p.x >= c0 && p.x <= c1;
+      const W = DATA.layers.size.train.w, stop = c.train.stop * T - (W - 640) / 2, [c0, c1] = c.train.cross, L = c0 * T - 30, R = (c1 + 1) * T + 30, p = F.p, on = p && p.y >= c.train.y && p.y <= c.train.y + 1 && p.x >= c0 && p.x <= c1;
       if (tr.st === 'wait') { tr.t -= dt; if (tr.t <= 0 && !F.busy) { tr.st = 'in'; tr.x = F.map.w * T + 60; tr.v = 300; } }
       else if (tr.st === 'in') { const d = tr.x - stop; tr.v = Math.max(40, Math.min(300, d * 1.1)); if (on && tr.x > R && tr.x < R + 500) tr.v = Math.min(tr.v, Math.max(0, (tr.x - R - 40) * 2)); tr.x -= tr.v * dt; if (d < 2) { tr.x = stop; tr.st = 'stop'; tr.t = c.train.dwell || 7; } }
       else if (tr.st === 'stop') { tr.t -= dt; if (tr.t <= 0) { tr.st = 'out'; tr.v = 20; } }

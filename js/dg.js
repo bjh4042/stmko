@@ -1,7 +1,7 @@
 // 대구편(다섯째 고장): 팔공산 숲길의 캠핑 조명 끄기, 금호강 물가의 발자국 읽기, 서상돈 지킴이. 자료는 pilot/tools/dg.py
 // 자료(지도·생태몬)가 들어 있을 때만 켜진다. 그림이 없으면 게임에는 아무것도 보이지 않는다.
 if (MAPS.daegu && MON['수달']) {
-  Object.assign(SPR, { sanghwa: 'sanghwa', d_kid: 'boykid', d_aunt: 'baunt', d_fruit: 'v4', dstaff: 'ustaff', d_agent1: 'agentf', d_agent2: 'agent', d_hiker: 'hiker', d_angler: 'angler', sangdon: 'sangdon' });
+  Object.assign(SPR, { sanghwa: 'sanghwa', d_kid: 'boykid', d_aunt: 'baunt', d_fruit: 'dad', dstaff: 'ustaff', d_agent1: 'agentf', d_agent2: 'agent', d_hiker: 'hiker', d_angler: 'angler', sangdon: 'sangdon' });
   Object.assign(FACE, { '서상돈 지킴이': 'sangdon', '이상화 연구원': 'sanghwa', '산길 걷는 사람': 'hiker', '강가의 소리찌꾼': 'angler' }); ['sanghwa', 'sangdon'].forEach((k) => FULL.add(k));
   Object.assign(RGN, { daegu: 'dg', palgong: 'dg', geumho: 'dg' }); NLV.dg = 22; TLV.push(22);
   const CAMP = ['camp2', 'camp1', 'camp3'], CORD = { camp2: '전깃줄이 여기서 끝난다. 뒤로 이어진 조명은 없다.', camp1: '앞 조명에서 온 줄이 하나, 동쪽 조명으로 나가는 줄이 하나다.', camp3: '발전기에 바로 꽂혀 있다. 여기서 서쪽 조명으로 줄이 나간다.' };
