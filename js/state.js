@@ -33,7 +33,7 @@ function fixMoves(s) { living(s); for (const a of GONEI) if (s.bag?.[a]) { s.mon
 const seen = (f, v = 1) => { S.dex[f] = Math.max(S.dex[f] || 0, v); };
 function addMon(m) { seen(m.f, 2); if (S.party.length < 6) { S.party.push(m); return true; } S.box.push(m); return false; }
 const healAll = () => S.party.concat(S.box).forEach((m) => { m.hp = maxHp(m); m.st = null; m.mv.forEach((x) => (x.pp = MOVE[x.id].pp)); });
-const give = (id, n = 1) => { S.bag[id] = (S.bag[id] || 0) + n; if (S.bag[id] <= 0) delete S.bag[id]; };
+const give = (id, n = 1) => { S.bag[id] = (S.bag[id] || 0) + n; if (S.bag[id] <= 0) delete S.bag[id]; window.gotNote?.(id, n); };
 const F = (k) => !!S.flags[k], setF = (...k) => k.forEach((x) => (S.flags[x] = 1));
 const RGN = { forest: 'gn', wetland: 'gn', field: 'gn', coast: 'gn', cave: 'gn', busan: 'busan', eulsuk: 'busan', igidae: 'busan', dokdo: 'gb', ulsan: 'ulsan', daesup: 'ulsan', bangudae: 'ulsan', gyeongju: 'gb', cheomseong: 'gb', gampo: 'gb' }, NLV = { gn: 3, busan: 11, ulsan: 14, gb: 18 }, TLV = [3, 8, 13, 18], BK = (r) => (r === 'gn' ? 'badge_gyeongnam' : 'badge_' + r);
 const lvShift = (map) => { const h = S && S.home, r = RGN[map]; if (!h || !r) return 0; const o = S.order || [h], i = o.indexOf(r); return TLV[Math.min(TLV.length - 1, i < 0 ? o.length : i)] - NLV[r]; };

@@ -52,8 +52,9 @@ const Field = {
   // PC 단축키: 차림표를 거치지 않고 바로 연다
   hot(c) { if (!isPC() || this.busy || !this.p || this.p.mv || Battle.on || !F('opening_done')) return false; const f = { KeyP: partyScreen, KeyB: bagScreen, KeyJ: dexScreen, KeyQ: questScreen }[c]; if (!f) return false; this.auto = null; this.do(() => f()); return true; },
   // PC에서 마우스로 누른 곳까지 걸어간다. 사람이나 생태몬이면 곁에 가서 말을 건다
-  goTo(px, py) {
-    if (this.busy || !this.p || Battle.on || !this.cam) return; const c = this.cam, x = Math.floor((c.x + px / GS.w * c.w) / T), y = Math.floor((c.y + py / GS.h * c.h) / T), o = { x: this.p.x, y: this.p.y }; if (x === o.x && y === o.y) return;
+  goTo(px, py) { const c = this.cam; if (c) this.goCell(Math.floor((c.x + px / GS.w * c.w) / T), Math.floor((c.y + py / GS.h * c.h) / T)); },
+  goCell(x, y) {
+    if (this.busy || !this.p || Battle.on || !this.cam) return; const o = { x: this.p.x, y: this.p.y }; if (x === o.x && y === o.y) return;
     const hit = this.wild.find((w) => w.x === x && w.y === y) || this.ents.find((e) => ['npc', 'trainer', 'sign', 'rest', 'puzzle', 'shop', 'object'].includes(e.kind) && e.x === x && (e.y === y || e.y - 1 === y)) || (this.blocked(x, y) && this.entAt(x, y)); let path;
     if (hit) { path = null; for (const [a, b] of Object.values(VEC)) { const X = hit.x + a, Y = hit.y + b; if (X === o.x && Y === o.y) { path = []; break; } if (this.blocked(X, Y, 1)) continue; const q = this.pathTo(o, X, Y); if (q.length && (!path || q.length < path.length)) path = q; } if (!path) return; } else { if (this.solid(x, y, 1)) return; path = this.pathTo(o, x, y); if (!path.length) return; }
     this.auto = { path, hit, x: hit?.x ?? x, y: hit?.y ?? y };
