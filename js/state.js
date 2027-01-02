@@ -48,6 +48,7 @@ const PCS = () => (badges() ? `방위 조각을 ${badges()}개나 되찾았구�
 const badges = () => (F('badge_gyeongnam') ? 1 : 0) + (F('badge_busan') ? 1 : 0) + (F('badge_ulsan') ? 1 : 0) + (F('badge_gb') ? 1 : 0) + (F('badge_dg') ? 1 : 0) + (F('badge_dj') ? 1 : 0) + (F('badge_sj') ? 1 : 0) + (window.NAT_ON && window.NSPEC ? NSPEC.filter((r) => F('badge_' + r.p)).length : 0);
 const alive = () => S.party.some((m) => m.hp > 0);
 const isNight = () => Sky.dark(window.Field?.map?.id || S.map) > .5;
+const labDoor = (m) => m.entities.find((x) => x.kind === 'door' && /lab$/.test(x.id));
 const newState = () => ({ version: 1, slot: 1, name: '나', gender: 'boy', rival: { name: '친구', gender: 'girl' }, starter: null, party: [], box: [], bag: {}, money: 0, flags: { pine3: 1 }, dex: {}, map: 'town', x: MAPS.town.start[0], y: MAPS.town.start[1], face: 'up', tv: MAPS.town.rev, rest: { map: 'town', x: MAPS.town.start[0], y: MAPS.town.start[1] }, night: null, wx: null, time: 0, lost: {} });
 let canSave = true;
 function save(quiet) { if (!S || !S.slot || window.NOSAVE) return; if (window.Field?.p) Object.assign(S, { map: Field.map.id, x: Field.p.x, y: Field.p.y, face: Field.p.face }); S.uid = uid; S.at = Date.now(); try { localStorage.setItem(SAVE + S.slot, JSON.stringify(S)); if (!quiet) { Sound.fx('save'); toast('저장했어요.'); } } catch { if (canSave) toast('이 브라우저에서는 저장할 수 없어요. 놀이는 할 수 있어요.', 3200); canSave = false; } }
