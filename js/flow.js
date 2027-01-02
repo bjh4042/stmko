@@ -18,7 +18,7 @@
       g.globalAlpha = .7; g.strokeStyle = '#e9fbff'; g.lineWidth = 1.6; for (let a = 0; a < w * h / 5; a++) { const q = (t * .35 + a * .37) % 1, px = X + ((a * 97.3) % (ww - 50)) + 20, py = Y + ((a * 53.9) % (hh - 24)) + 14; g.globalAlpha = .55 * Math.sin(q * Math.PI); g.beginPath(); g.ellipse(px, py, 4 + q * 11, 1.5 + q * 3.6, 0, 0, 7); g.stroke(); } g.restore(); });
   };
   // 일을 마친 물건은 마친 뒤 그림으로
-  const KW = {"cnpb": 1.75, "jbpb": 1.04, "jnpa": 0.92, "jnpb": 1.0, "jjpb": 1, "gwpb": 1, "icpa": 0.9, "sepa": 1.0, "sepb": 1.01, "ggpb": 1.0, "cbpa": 1, "cbpb": 1.31, "jbpa": 1.15}, OK = new Set(Object.keys(KW)), P2 = { cn: 1, jb: 1, jn: 1, jj: 1, ic: 1, se: 1, gg: 1, gw: 1, cb: 1 };
+  const KW = {"cnpb": 1.75, "jbpb": 1.04, "jnpa": 0.92, "jnpb": 1.0, "jjpb": 1, "gwpb": 1, "icpa": 0.9, "sepa": 1, "sepb": 1.01, "ggpb": 1.0, "cbpa": 1, "cbpb": 1.13, "jbpa": 1.15}, OK = new Set(Object.keys(KW)), P2 = { cn: 1, jb: 1, jn: 1, jj: 1, ic: 1, se: 1, gg: 1, gw: 1, cb: 1 };
   const pl = window.propLive; window.propLive = (n, x, y) => { const m = Field.map?.id, e = (OK.has(n) || n === 'sluice' || n === 'gwpa') && mapOf(m)?.entities.find((q) => q.x === x && q.y === y); if (!e) return pl?.(n, x, y);
     if (n === 'sluice') return { live: (d) => (W[m]?.open(e.id) ? { ...d, n: 'sluice_on' } : d) }; const p = e.id.slice(0, 2), fin = () => F('ok_' + e.id) || (P2[p] && F('badge_' + p)); if (n === 'gwpa') return { live: (d) => (fin() ? null : d) }; return { live: (d) => (fin() ? { ...d, n: n + '_ok', s: { ...d.s, w: d.s.w * KW[n] } } : d) }; };
 }
